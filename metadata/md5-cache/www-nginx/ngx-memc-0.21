@@ -1,0 +1,16 @@
+BDEPEND=test? ( net-misc/memcached www-servers/nginx:*[http(-),nginx_modules_http_addition(-)] ) www-servers/nginx:=[modules(-)] test? ( dev-perl/Test-Nginx ) test? ( www-nginx/ngx-lua-module www-nginx/ngx-eval www-nginx/ngx-echo www-nginx/ngx-set-misc )
+DEFINED_PHASES=compile configure install postinst prepare test
+DEPEND=www-servers/nginx:=[modules(-)]
+DESCRIPTION=An extended version of the standard NGINX memcached module
+EAPI=9
+HOMEPAGE=https://github.com/openresty/memc-nginx-module
+INHERIT=nginx-module
+IUSE=test
+KEYWORDS=~amd64 ~arm64
+LICENSE=BSD-2
+RDEPEND=www-servers/nginx:=[modules(-)]
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/openresty/memc-nginx-module/archive/refs/tags/v0.21.tar.gz -> ngx-memc-0.21.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	nginx-module	bd36172a645386a122635a74da116b20
+_md5_=046dff453ade6de74c71bcbdbccb69c0
