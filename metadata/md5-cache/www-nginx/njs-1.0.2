@@ -1,0 +1,15 @@
+BDEPEND=virtual/pkgconfig www-servers/nginx:=[modules(-)]
+DEFINED_PHASES=compile configure install postinst prepare test
+DEPEND=dev-libs/quickjs-ng:= tools? ( dev-libs/libpcre2:= sys-libs/readline:= ) ssl? ( dev-libs/openssl:= ) xml? ( dev-libs/libxml2:= dev-libs/libxslt:= ) zlib? ( virtual/zlib:= ) www-servers/nginx:=[modules(-)]
+DESCRIPTION=A subset of JavaScript language to use in NGINX
+EAPI=9
+HOMEPAGE=https://github.com/nginx/njs https://nginx.org/en/docs/njs/
+INHERIT=nginx-module toolchain-funcs
+IUSE=tools +ssl +xml +zlib
+KEYWORDS=~amd64 ~arm64
+LICENSE=BSD-2
+RDEPEND=dev-libs/quickjs-ng:= tools? ( dev-libs/libpcre2:= sys-libs/readline:= ) ssl? ( dev-libs/openssl:= ) xml? ( dev-libs/libxml2:= dev-libs/libxslt:= ) zlib? ( virtual/zlib:= ) www-servers/nginx:=[modules(-)]
+SLOT=0
+SRC_URI=https://github.com/nginx/njs/archive/refs/tags/1.0.2.tar.gz -> njs-1.0.2.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	nginx-module	bd36172a645386a122635a74da116b20
+_md5_=bb519490eaf016c5e46a05b54ca37509
