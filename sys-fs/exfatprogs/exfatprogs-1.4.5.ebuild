@@ -18,12 +18,14 @@ else
 		verify-sig? ( https://github.com/${PN}/${PN}/releases/download/${PV}/${P}.tar.xz.asc )
 	"
 
-	KEYWORDS="amd64 ~arm64 ~loong ppc ppc64 ~riscv x86"
+	KEYWORDS="~amd64 ~arm64 ~loong ~ppc ~ppc64 ~riscv ~x86"
 	BDEPEND="verify-sig? ( sec-keys/openpgp-keys-hclee )"
 fi
 
 LICENSE="GPL-2"
 SLOT="0"
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 RDEPEND="
 	!sys-fs/exfat-utils
@@ -39,9 +41,4 @@ src_prepare() {
 	default
 
 	[[ ${PV} == *9999 ]] && eautoreconf
-}
-
-src_configure() {
-	# bash for https://github.com/exfatprogs/exfatprogs/pull/372
-	CONFIG_SHELL="${BROOT}"/bin/bash econf
 }
