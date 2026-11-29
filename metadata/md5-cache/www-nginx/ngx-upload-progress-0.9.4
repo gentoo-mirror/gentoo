@@ -1,0 +1,15 @@
+BDEPEND=www-servers/nginx:=[modules(-)]
+DEFINED_PHASES=compile configure install postinst prepare test
+DEPEND=www-servers/nginx:=[modules(-)]
+DESCRIPTION=An upload progress system for NGINX monitoring RFC1867 POST uploads
+EAPI=9
+HOMEPAGE=https://github.com/masterzen/nginx-upload-progress-module
+INHERIT=nginx-module
+KEYWORDS=~amd64 ~arm64
+LICENSE=BSD-2
+RDEPEND=www-servers/nginx:=[modules(-)]
+RESTRICT=test
+SLOT=0
+SRC_URI=https://github.com/masterzen/nginx-upload-progress-module/archive/refs/tags/v0.9.4.tar.gz -> ngx-upload-progress-0.9.4.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	nginx-module	bd36172a645386a122635a74da116b20
+_md5_=5939c9e6c7d95e3946123b70d6db3b81
