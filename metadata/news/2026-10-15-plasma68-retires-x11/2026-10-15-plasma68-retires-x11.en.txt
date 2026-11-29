@@ -1,7 +1,7 @@
 Title: KDE Plasma 6.8 retires X11 session
 Author: Andreas Sturmlechner <asturm@gentoo.org>
 Posted: 2026-10-15
-Revision: 2
+Revision: 3
 News-Item-Format: 2.0
 Display-If-Installed: kde-plasma/kwin-x11
 
@@ -35,9 +35,15 @@ Packages discontinued in KDE Plasma 6.8:
 Notes for the common case of users upgrading
 ============================================
 
-For users of a Plasma profile, no specific upgrade steps are necessary. After
-an upgrade to 6.8, there will be no more Plasma X11 session available, only
-Wayland. It may be a good time to revisit the Gentoo KDE Wiki[5], anyway.
+Make sure not to perform the update within an active Plasma X11 session.
+
+"Hot" upgrades can always lead to various unexpected runtime problems, from
+broken lockscreen to applications not being able to start as long as certain
+underlying libraries (Qt, KDE Frameworks) take their time to be built.
+
+When using a Plasma profile, there are no specific upgrade steps otherwise,
+but it may be a good time to revisit the Gentoo KDE Wiki page[5], anyway.
+After an upgrade to 6.8, there will be no more Plasma X11 session available.
 
 Plasma profile will simultaneously switch SDDM, the current default login
 manager for Plasma, to Wayland via USE="kwin" in gui-apps/sddm-gentoo-config
