@@ -8,8 +8,8 @@ EAPI=8
 CRATES="
 "
 
-RUST_MIN_VER="1.88.0"
-LLVM_COMPAT=( {17..22} )
+RUST_MIN_VER="1.89.0"
+LLVM_COMPAT=( {17..23} )
 inherit cargo flag-o-matic llvm-r2 multiprocessing
 
 DESCRIPTION="GNU coreutils rewritten in Rust"
