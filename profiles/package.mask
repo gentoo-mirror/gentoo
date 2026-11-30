@@ -161,61 +161,10 @@ dev-php/xdebug-handler
 dev-php/zetacomponents-Base
 dev-php/zetacomponents-ConsoleTools
 
-# David Seifert <soap@gentoo.org> (2026-10-24)
-# Upstream abandoned, GTK+2 based, blocks openssl-4 migration.
-# net-irc/zoitechat is a maintained GTK+3 fork, please switch to that.
-# Removal on 2026-11-23. Bug #977173.
-net-irc/hexchat
-
-# Michał Górny <mgorny@gentoo.org> (2026-10-22)
-# Not ported to py3.13.  No revdeps.
-# Removal on 2026-11-21.  Bug #952389.
-dev-python/pythondialog
-
-# Michał Górny <mgorny@gentoo.org> (2026-10-22)
-# Not ported to py3.13.  Ton of other bugs reported, including build
-# failures and a version bump request.
-# Removal on 2026-11-21.  Bug #952686.
-sci-mathematics/gsl-shell
-
-# Michał Górny <mgorny@gentoo.org> (2026-10-22)
-# Not ported to py3.13.  Indirectly depends on dev-python/sphinx that
-# dropped py3.12 support.
-# Removal on 2026-11-21.  Bug #956588.
-mail-client/alot
-
-# Sam James <sam@gentoo.org> (2026-10-22)
-# Replaced by importlib, no reverse dependencies (bug #984696). Removal
-# on 2026-11-22.
-dev-python/entrypoints
-
 # Sam James <sam@gentoo.org> (2026-10-20)
 # Breaks one of its major reverse dependencies, so mask for now as nothing
 # needs a newer version yet (bug #984580).
 >=app-text/podofo-1
-
-# Eli Schwartz <eschwartz@gentoo.org> (2026-10-18)
-# Unmaintained in gentoo, formally abandoned upstream in favor of
-# media-libs/libv4l[dvb]. Sources no longer available upstream.
-# Fails to build with modern gcc.
-# Removal on 2026-11-17.  Bug #969753.
-media-tv/linuxtv-dvb-apps
-
-# Michał Górny <mgorny@gentoo.org> (2026-10-13)
-# Part of removed dev-python/pyproject-fmt.  No revdeps left.
-# Removal on 2026-11-12.  Bug #984202.
-dev-python/toml-fmt-common
-
-# Michał Górny <mgorny@gentoo.org> (2026-10-13)
-# The package is bloated and hostile to downstream packaging.  The two
-# latest upstream releases don't build because of various issues.
-# Removal on 2026-11-12.  Bug #984201.
-media-gfx/fotema
-
-# Matt Jolly <kangie@gentoo.org> (2026-10-09)
-# Dropped upstream, use www-client/opera or www-client/opera-developer.
-# Removal on 2026-11-09. Bug #983935.
-www-client/opera-beta
 
 # Volkmar W. Pogatzki <gentoo@pogatzki.net> (2026-10-08)
 # Blocks removal of vulnerable old slot of dev-java/commons-lang:3.6
