@@ -15,29 +15,33 @@ SRC_URI="https://archive.xfce.org/src/xfce/${PN}/${PV%.*}/${P}.tar.xz"
 LICENSE="LGPL-2+ GPL-2+"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~sparc ~x86"
-IUSE="gtk-doc +introspection startup-notification system-info vala wayland X"
+IUSE="gtk-doc +introspection system-info vala wayland X"
 REQUIRED_USE="
 	|| ( wayland X )
 	vala? ( introspection )
 "
 
 DEPEND="
-	>=dev-libs/glib-2.72.0
-	>=x11-libs/gdk-pixbuf-2.42.8
-	>=x11-libs/gtk+-3.24.0:3[introspection?,wayland?,X?]
-	>=xfce-base/libxfce4util-4.17.2:=[introspection?,vala?]
-	>=xfce-base/xfconf-4.12.0:=
-	introspection? ( >=dev-libs/gobject-introspection-1.82.0-r2 )
+	>=dev-libs/glib-2.80.0
+	>=x11-libs/gdk-pixbuf-2.42.10
+	>=x11-libs/gtk+-3.24.41:3[introspection?,wayland?,X?]
+	>=xfce-base/libxfce4util-4.20.0:=[introspection?,vala?]
+	>=xfce-base/xfconf-4.20.0:=
+	introspection? (
+		>=dev-libs/gobject-introspection-1.82.0-r2
+	)
 	system-info? (
-		>=dev-libs/libgudev-232
-		>=gnome-base/libgtop-2.24.0
-		>=media-libs/libepoxy-1.2
+		>=dev-libs/libgudev-238
+		>=gnome-base/libgtop-2.41.3
+		>=media-libs/libepoxy-1.5.10
+	)
+	wayland? (
+		dev-libs/wayland
 	)
 	X? (
 		>=x11-libs/libICE-1.0.10
 		>=x11-libs/libSM-1.2.3
-		>=x11-libs/libX11-1.6.7
-		startup-notification? ( >=x11-libs/startup-notification-0.4 )
+		>=x11-libs/libX11-1.8.7
 	)
 "
 RDEPEND="
@@ -45,14 +49,24 @@ RDEPEND="
 "
 DEPEND+="
 	x11-base/xorg-proto
+	wayland? (
+		>=dev-libs/wayland-protocols-1.45
+	)
 "
 BDEPEND="
 	dev-build/xfce4-dev-tools
 	dev-util/glib-utils
 	>=sys-devel/gettext-0.19.8
 	virtual/pkgconfig
-	gtk-doc? ( dev-util/gtk-doc )
-	vala? ( $(vala_depend) )
+	gtk-doc? (
+		dev-util/gtk-doc
+	)
+	vala? (
+		$(vala_depend)
+	)
+	wayland? (
+		dev-util/wayland-scanner
+	)
 "
 
 src_configure() {
@@ -63,7 +77,6 @@ src_configure() {
 		$(meson_feature X x11)
 		$(meson_feature wayland)
 		$(meson_feature X session-management)
-		$(meson_feature startup-notification)
 		$(meson_feature system-info libgtop)
 		$(meson_feature system-info epoxy)
 		$(meson_feature system-info gudev)
