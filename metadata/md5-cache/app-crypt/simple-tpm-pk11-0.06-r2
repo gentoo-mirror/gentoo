@@ -7,9 +7,9 @@ HOMEPAGE=https://github.com/ThomasHabets/simple-tpm-pk11
 INHERIT=autotools
 KEYWORDS=~amd64
 LICENSE=Apache-2.0
-RDEPEND=app-crypt/tpm-tools[pkcs11] app-crypt/trousers dev-libs/opencryptoki[tpm] dev-libs/openssl:= || ( >=net-misc/openssh-9.3_p1-r1 >=net-misc/openssh-contrib-9.3_p1[-X509] )
+RDEPEND=app-crypt/tpm-tools[pkcs11] app-crypt/trousers dev-libs/opencryptoki[tpm] dev-libs/openssl:= >=net-misc/openssh-9.3_p1-r1
 RESTRICT=test
 SLOT=0
 SRC_URI=https://github.com/ThomasHabets/simple-tpm-pk11/archive/0.06.tar.gz -> simple-tpm-pk11-0.06.tar.gz
 _eclasses_=gnuconfig	b4fa4889c6f586d6b069215a86dd9e53	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	libtool	6a96cd90e5da8c7c615015479f46f1a4	autotools	0bc520f407fb0152b3e41189803c83f7
-_md5_=c9fa45ef1089a91784dc287998dae29b
+_md5_=c4631ff1f560c04ba77e6daacb7610e7
