@@ -18,7 +18,7 @@ if [[ ${KDE_BUILD_TYPE} == release ]]; then
 		MY_PV="${PV/_/-}"
 		MY_P="${PN}-${MY_PV}"
 		if [[ ${MY_P} == ${P} ]] ; then
-			SRC_URI="mirror://kde/stable/${PN}/${PV}/${P}.tar.xz"
+			SRC_URI="mirror://kde/stable/${PN}/${PV:0:5}/${P}.tar.xz"
 		else
 			SRC_URI="mirror://kde/unstable/${PN}/${MY_PV}/${MY_P}.tar.xz"
 		fi
@@ -110,6 +110,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-5.3.0-tests-optional.patch
 	"${FILESDIR}"/${PN}-5.2.2-fftw.patch # bug 913518
 	"${FILESDIR}"/${PN}-6.0.5-pyqt6.11-sip13.8.patch # bug 974789
+	"${FILESDIR}"/${P}-fix-memleak-and-crash.patch # in 6.0 branch
 )
 if [[ -n ${PATCHSET} ]]; then
 	PATCHES+=( "${WORKDIR}/${PATCHSET}" )
