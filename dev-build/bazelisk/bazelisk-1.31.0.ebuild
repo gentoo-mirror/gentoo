@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit go-module
 
@@ -11,13 +11,17 @@ HOMEPAGE="https://github.com/bazelbuild/bazelisk/"
 SRC_URI="
 	https://github.com/bazelbuild/${PN}/archive/refs/tags/v${PV}.tar.gz
 		-> ${P}.gh.tar.gz
-	https://dev.gentoo.org/~xgqt/distfiles/deps/${P}-deps.tar.xz
+	https://dev.gentoo.org/~xgqt/distfiles/deps/${PN}-1.31.0-deps.tar.xz
 "
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="amd64 arm64"
+KEYWORDS="~amd64 ~arm64"
 IUSE="+bazel-symlink"
+
+BDEPEND="
+	>=dev-lang/go-1.27.3
+"
 
 DOCS=( CONTRIBUTING.md README.md )
 
