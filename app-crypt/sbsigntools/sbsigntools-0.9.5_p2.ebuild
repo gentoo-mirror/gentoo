@@ -4,17 +4,19 @@
 EAPI=8
 
 MY_PN="${PN::-1}"
-MY_P="${P%_p*}"
+# 0.9.5 + next branch
+COMMIT="e965eb53181eaec62b3676fbff2c4b26c8aa9031"
 
 inherit autotools toolchain-funcs
 
 DESCRIPTION="Utilities for signing and verifying files for UEFI Secure Boot"
 HOMEPAGE="https://git.kernel.org/cgit/linux/kernel/git/jejb/sbsigntools.git/"
 SRC_URI="
-	https://git.kernel.org/pub/scm/linux/kernel/git/jejb/${PN}.git/snapshot/${MY_P}.tar.gz
+	https://git.kernel.org/pub/scm/linux/kernel/git/jejb/${PN}.git/snapshot/${PN}-${COMMIT}.tar.gz
+		-> ${P}.tar.gz
 	https://dev.gentoo.org/~tamiko/distfiles/${MY_PN}-0.8-ccan.tar.gz
 "
-S="${WORKDIR}/${MY_P}"
+S="${WORKDIR}/${PN}-${COMMIT}"
 
 LICENSE="GPL-3 LGPL-3 LGPL-2.1 CC0-1.0"
 SLOT="0"
@@ -38,7 +40,6 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}"/${PN}-0.9.4-no-werror.patch
 	"${FILESDIR}"/${PN}-0.9.5-binutils-2.46.patch
-	"${FILESDIR}"/${PN}-0.9.5-openssl-provider.patch
 )
 
 src_prepare() {
