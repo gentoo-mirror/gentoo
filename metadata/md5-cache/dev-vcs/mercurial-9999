@@ -1,16 +1,16 @@
-BDEPEND=dev-python/docutils[python_targets_python3_12(-)?,python_targets_python3_13(-)?,python_targets_python3_14(-)?] rust? ( || ( >=dev-lang/rust-bin-1.90.0:* >=dev-lang/rust-1.90.0:* ) ) python_targets_python3_12? ( dev-lang/python:3.12[threads(+)] ) python_targets_python3_13? ( dev-lang/python:3.13[threads(+)] ) python_targets_python3_14? ( dev-lang/python:3.14[threads(+)] ) >=dev-python/gpep517-16[python_targets_python3_12(-)?,python_targets_python3_13(-)?,python_targets_python3_14(-)?] dev-python/setuptools[python_targets_python3_12(-)?,python_targets_python3_13(-)?,python_targets_python3_14(-)?] dev-vcs/mercurial
+BDEPEND=dev-python/docutils[python_targets_python3_12(-)?,python_targets_python3_13(-)?,python_targets_python3_14(-)?,python_targets_python3_15(-)?] rust? ( || ( >=dev-lang/rust-bin-1.90.0:* >=dev-lang/rust-1.90.0:* ) ) python_targets_python3_12? ( dev-lang/python:3.12[threads(+)] ) python_targets_python3_13? ( dev-lang/python:3.13[threads(+)] ) python_targets_python3_14? ( dev-lang/python:3.14[threads(+)] ) python_targets_python3_15? ( dev-lang/python:3.15[threads(+)] ) >=dev-python/gpep517-16[python_targets_python3_12(-)?,python_targets_python3_13(-)?,python_targets_python3_14(-)?,python_targets_python3_15(-)?] dev-python/setuptools[python_targets_python3_12(-)?,python_targets_python3_13(-)?,python_targets_python3_14(-)?,python_targets_python3_15(-)?] dev-vcs/mercurial
 DEFINED_PHASES=compile configure install postinst postrm prepare setup test unpack
-DEPEND=emacs? ( >=app-editors/emacs-23.1:* ) python_targets_python3_12? ( dev-lang/python:3.12[threads(+)] ) python_targets_python3_13? ( dev-lang/python:3.13[threads(+)] ) python_targets_python3_14? ( dev-lang/python:3.14[threads(+)] )
+DEPEND=emacs? ( >=app-editors/emacs-23.1:* ) python_targets_python3_12? ( dev-lang/python:3.12[threads(+)] ) python_targets_python3_13? ( dev-lang/python:3.13[threads(+)] ) python_targets_python3_14? ( dev-lang/python:3.14[threads(+)] ) python_targets_python3_15? ( dev-lang/python:3.15[threads(+)] )
 DESCRIPTION=Scalable distributed SCM
 EAPI=8
 HOMEPAGE=https://www.mercurial-scm.org/
 INHERIT=shell-completion cargo elisp-common distutils-r1 mercurial flag-o-matic multiprocessing
-IUSE=+chg emacs gpg tk rust debug python_targets_python3_12 python_targets_python3_13 python_targets_python3_14 debug
+IUSE=+chg emacs gpg tk rust debug python_targets_python3_12 python_targets_python3_13 python_targets_python3_14 python_targets_python3_15 debug
 LICENSE=GPL-2+
 PROPERTIES=live
-RDEPEND=dev-python/zstandard[python_targets_python3_12(-)?,python_targets_python3_13(-)?,python_targets_python3_14(-)?] app-misc/ca-certificates gpg? ( app-alternatives/gpg ) tk? ( dev-lang/tk ) python_targets_python3_12? ( dev-lang/python:3.12[threads(+)] ) python_targets_python3_13? ( dev-lang/python:3.13[threads(+)] ) python_targets_python3_14? ( dev-lang/python:3.14[threads(+)] )
-REQUIRED_USE=|| ( python_targets_python3_12 python_targets_python3_13 python_targets_python3_14 )
+RDEPEND=dev-python/zstandard[python_targets_python3_12(-)?,python_targets_python3_13(-)?,python_targets_python3_14(-)?,python_targets_python3_15(-)?] app-misc/ca-certificates gpg? ( app-alternatives/gpg ) tk? ( dev-lang/tk ) python_targets_python3_12? ( dev-lang/python:3.12[threads(+)] ) python_targets_python3_13? ( dev-lang/python:3.13[threads(+)] ) python_targets_python3_14? ( dev-lang/python:3.14[threads(+)] ) python_targets_python3_15? ( dev-lang/python:3.15[threads(+)] )
+REQUIRED_USE=|| ( python_targets_python3_12 python_targets_python3_13 python_targets_python3_14 python_targets_python3_15 )
 RESTRICT=test
 SLOT=0
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	shell-completion	42587a281b8b546975e45fad82edcb50	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	rust	d2da4aa614adc34eea872ca9a6173d0a	rust-toolchain	76468983281b0a7fc167ca224f84ecfd	cargo	f37054abdadccfe8287ecf965ef5748f	elisp-common	af0b23d31469d538d402c81481e6343e	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	out-of-source-utils	8e5093bd27b7f541a1913271f25d633a	multibuild	83db098a835f71feb71761f72a694aa2	multilib	fc812e8eb2170022c28272d80a1f9e77	ninja-utils	d063ea1900a793f93eb095010d6d9156	python-utils-r1	e45154171a34e8f14a1ea13f5202ce7b	python-r1	5fdca77e34fc9af7d6eb47689f33f6bf	distutils-r1	b6c87bbd4ee32d60dd49ff276fb08c92	mercurial	9e06bff641bb0973cb01433349874681
-_md5_=63643717915ed1e3a0cc665130ff26ee
+_md5_=ce992413fb287959d2657efce45e397e
