@@ -6,10 +6,10 @@ EAPI=8
 HOMEPAGE=https://gitlab.freedesktop.org/wlroots/wlroots/-/tree/master/tinywl
 INHERIT=toolchain-funcs verify-sig
 IUSE=verify-sig
-KEYWORDS=amd64 ~arm arm64 ~loong ppc64 ~riscv ~x86
+KEYWORDS=amd64 ~arm arm64 ~loong ppc64 ~riscv x86
 LICENSE=CC0-1.0
 RDEPEND=dev-libs/wayland x11-libs/libxkbcommon =gui-libs/wlroots-0.20*:= !gui-libs/wlroots[tinywl(-)]
 SLOT=0
 SRC_URI=https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/0.20.0/downloads/wlroots-0.20.0.tar.gz https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/0.20.0/downloads/wlroots-0.20.0.tar.gz.sig
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	verify-sig	f0b3a8c93ad67e5137bbf53281fed014
-_md5_=a794eeee878fb4a1e812efbfb9b3b5bf
+_md5_=58120a48cf47fe4274241b662ddd15cf
