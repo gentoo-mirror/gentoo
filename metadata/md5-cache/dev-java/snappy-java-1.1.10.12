@@ -1,0 +1,15 @@
+DEFINED_PHASES=compile install preinst prepare pretend setup test unpack
+DEPEND=>=virtual/jdk-1.8:* dev-java/osgi-core:0 app-arch/snappy >=dev-libs/bitshuffle-0.5.2 test? ( >=dev-java/ant-1.10.15-r1:0[junit4] >=dev-java/commons-io-2.21.0:0 >=dev-java/commons-lang-3.20.0-r1:0 >=dev-java/plexus-classworlds-2.9.0:0 >=dev-java/xerial-core-2.1:0 ) >=dev-java/java-config-2.2.0-r3 source? ( app-arch/zip ) test? ( dev-java/junit:4 )
+DESCRIPTION=Snappy compressor/decompressor for Java
+EAPI=8
+HOMEPAGE=https://github.com/xerial/snappy-java/
+INHERIT=edo check-reqs java-pkg-2 java-pkg-simple toolchain-funcs
+IUSE=doc source test
+KEYWORDS=~amd64 ~arm64 ~ppc64
+LICENSE=Apache-2.0
+RDEPEND=>=virtual/jre-1.8:* dev-java/osgi-core:0 app-arch/snappy >=dev-libs/bitshuffle-0.5.2 >=dev-java/java-config-2.2.0-r3 source? ( app-arch/zip )
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/xerial/snappy-java/archive/v1.1.10.12.tar.gz -> snappy-java-1.1.10.12.tar.gz test? ( https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-common/3.3.5/hadoop-common-3.3.5.jar )
+_eclasses_=edob	357e125b8c5cad0deccb625e537ea831	edo	e472083829a6e7ff43a197cf536728a2	check-reqs	12ab9d3fc16bfe1f87c6fb652324b57c	java-utils-2	4fa0be92748bc228f31bd845d285d7f9	java-pkg-2	438c2725ea326202d7fc1eb31af76813	java-pkg-simple	e77da02b8784b3f0dab3a74228f7f82c	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
+_md5_=1ca6bd70bc2d6d667e5e03efb6bd592c
