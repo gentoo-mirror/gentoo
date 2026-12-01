@@ -3,7 +3,7 @@
 
 EAPI=8
 
-RUST_MIN_VER="1.93"
+RUST_MIN_VER="1.98.0"
 
 inherit cargo greadme shell-completion systemd
 
@@ -16,38 +16,52 @@ LICENSE="MIT"
 # Dependent crate licenses
 # - openssl for ring crate
 LICENSE+="
-	Apache-2.0 BSD Boost-1.0 CDLA-Permissive-2.0 ISC MIT MPL-2.0 openssl
-	Unicode-3.0 ZLIB
+	Apache-2.0 BSD Boost-1.0 CC0-1.0 CDLA-Permissive-2.0 ISC MIT MPL-2.0 openssl
+	Unicode-3.0 WTFPL-2 ZLIB
 "
 SLOT="0"
-KEYWORDS="amd64 ~arm64 ~riscv"
-IUSE="+client +daemon server system-sqlite test +sync"
+KEYWORDS="~amd64 ~arm64 ~riscv"
+IUSE="ai +client +daemon server system-sqlite test +sync"
 RESTRICT="!test? ( test )"
 REQUIRED_USE="
 	|| ( client server )
+	ai? ( client )
 	sync? ( client )
 	test? ( client server sync )
 "
-DEPEND="system-sqlite? ( dev-db/sqlite:3 )"
-RDEPEND="${DEPEND}
+DEPEND="
+	app-arch/zstd
+	system-sqlite? ( dev-db/sqlite:3 )
+	dev-libs/openssl:=
+"
+RDEPEND="
+	${DEPEND}
 	server? ( acct-user/atuin )
 "
-BDEPEND="test? ( dev-db/postgresql )"
+BDEPEND="
+	test? ( dev-db/postgresql )
+	virtual/pkgconfig
+"
 
-QA_FLAGS_IGNORED="usr/bin/${PN}"
+QA_FLAGS_IGNORED="usr/bin/${PN}*"
 
 GREADME_DISABLE_AUTOFORMAT=1
 
 DOCS=( CONTRIBUTING.md CONTRIBUTORS README.md )
 
 src_configure() {
+	export OPENSSL_NO_VENDOR=1
+	export ZSTD_SYS_USE_PKG_CONFIG=1
 	# Using system-sqlite has a negative performance impact
 	# see https://bugs.gentoo.org/959120
 	use system-sqlite && export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 	local myfeatures=(
 		$(usev client)
-		$(usev daemon)
 		$(usev sync)
+		"clipboard"
+		$(usev daemon)
+		$(usev ai)
+		"pty-proxy"
 	)
 	cargo_src_configure --no-default-features
 }
