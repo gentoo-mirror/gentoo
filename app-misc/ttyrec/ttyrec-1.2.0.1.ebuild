@@ -1,7 +1,7 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 inherit toolchain-funcs
 
@@ -12,17 +12,21 @@ S="${WORKDIR}/ovh-${P}"
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="~alpha amd64 ppc ppc64 ~sparc x86"
+KEYWORDS="~alpha ~amd64 ~ppc ~ppc64 ~sparc ~x86"
 IUSE="+zstd"
 
 RDEPEND="zstd? ( app-arch/zstd:= )"
 DEPEND="${RDEPEND}"
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-1.1.7.1-flags.patch
+	"${FILESDIR}"/${PN}-1.2.0.0-flags.patch
 )
 
 src_configure() {
 	tc-export CC
 	NO_STATIC_ZSTD=1 NO_ZSTD=$(usev !zstd 1) econf
+}
+
+src_test() {
+	emake test
 }
