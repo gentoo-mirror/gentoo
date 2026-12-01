@@ -9,7 +9,7 @@ K_SECURITY_UNSUPPORTED=1
 EXTRAVERSION="-${PN}/-*"
 
 K_EXP_GENPATCHES_NOUSE=1
-K_GENPATCHES_VER=53
+K_GENPATCHES_VER=74
 K_DEBLOB_AVAILABLE=0
 K_WANT_GENPATCHES="base extras"
 
@@ -19,7 +19,7 @@ detect_arch
 
 MY_P=$(ver_cut 4-)
 MY_P="stable_${MY_P/p/}"
-#COMMIT=789af262fb268b2006099a096faf4a383592ce1b
+#COMMIT=
 #MY_P=${COMMIT}
 
 DESCRIPTION="Raspberry Pi kernel sources"
@@ -29,19 +29,24 @@ SRC_URI="
 	${GENPATCHES_URI}
 "
 
-KEYWORDS="arm arm64"
+KEYWORDS="~arm ~arm64"
 
 PATCHES=("${FILESDIR}"/${PN}-6.1.21-gentoo-kconfig.patch)
 
 UNIPATCH_EXCLUDE="
 	10*
 	15*
+	1600
 	1700
+	1710
 	1730
 	1740
+	1741
 	1801
 	2000
 	201*
+	2050
+	2400
 	2700
 	2800
 	29*

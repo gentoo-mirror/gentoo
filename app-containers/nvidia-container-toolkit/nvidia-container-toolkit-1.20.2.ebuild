@@ -5,7 +5,7 @@ EAPI=8
 
 EGO_PN="github.com/NVIDIA/${PN}"
 
-inherit go-module
+inherit flag-o-matic go-module systemd
 
 DESCRIPTION="NVIDIA container runtime toolkit"
 HOMEPAGE="https://github.com/NVIDIA/nvidia-container-toolkit"
@@ -33,11 +33,25 @@ RDEPEND="
 "
 
 # go.mod requires a newer Go than go-module.eclass guarantees (bug 976194)
-BDEPEND=">=dev-lang/go-1.25.0"
+BDEPEND=">=dev-lang/go-1.26.0"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-1.19.0-no-prestrip.patch"
 )
+
+src_prepare() {
+	default
+	# grep lives in /bin on split-usr
+	sed -i 's|/usr/bin/grep|grep|g' deployments/systemd/nvidia-cdi-refresh.service || die
+}
+
+src_configure() {
+	# -fno-plt causes NVML symbols to be resolved before go-nvml can dlopen libnvidia-ml.so.1.
+	filter-flags -fno-plt
+	# Gentoo enables immediate binding by default; NVML requires lazy binding.
+	append-ldflags -Wl,-z,lazy
+	go-module_src_configure
+}
 
 src_compile() {
 	emake binaries
@@ -52,6 +66,10 @@ src_install() {
 		nvidia-ctk
 	insinto "/etc/nvidia-container-runtime"
 	doins "${FILESDIR}/config.toml"
+
+	systemd_dounit deployments/systemd/nvidia-cdi-refresh.{path,service}
+	insinto "/etc/nvidia-container-toolkit"
+	doins deployments/systemd/nvidia-cdi-refresh.env
 }
 
 pkg_postinst() {
@@ -62,4 +80,8 @@ pkg_postinst() {
 	elog "You may need to edit your /etc/nvidia-container-runtime/config.toml"
 	elog "file before running ${PN} for the first time."
 	elog "For details, please see the NVIDIA docker manual page."
+	elog
+	elog "To regenerate the CDI specification on boot and on driver or toolkit"
+	elog "upgrades, enable both systemd units:"
+	elog "systemctl enable nvidia-cdi-refresh.path nvidia-cdi-refresh.service"
 }
