@@ -40,7 +40,7 @@ CP_DEPEND="
 	>=dev-java/jna-5.18.1:0
 	>=dev-java/lzma-26.03:0
 	dev-java/lzmajio:0
-	>=dev-java/pebble-3.1.6:0
+	>=dev-java/pebble-3.1.6:3.1.6
 "
 
 DEPEND="
@@ -189,6 +189,7 @@ src_test() {
 		-Dtest.l10npath_test="freenet/l10n/"
 		-Dtest.l10npath_main="freenet/l10n/"
 		--enable-native-access=ALL-UNNAMED
+		-Djdk.reflect.allowNonSerializableConstruction=true # JDK-8393262
 	)
 	local vm_version="$(java-config -g PROVIDES_VERSION)"
 	if ver_test "${vm_version}" -ge 17; then
