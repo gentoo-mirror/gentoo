@@ -1,0 +1,16 @@
+BDEPEND=virtual/pkgconfig llvm_slot_20? ( llvm-core/clang:20 llvm-core/llvm:20 ) llvm_slot_21? ( llvm-core/clang:21 llvm-core/llvm:21 ) llvm_slot_22? ( llvm-core/clang:22 llvm-core/llvm:22 ) llvm_slot_23? ( llvm-core/clang:23 llvm-core/llvm:23 ) llvm_slot_24? ( llvm-core/clang:24 llvm-core/llvm:24 )
+DEFINED_PHASES=compile configure install prepare setup test
+DEPEND=>=dev-libs/libffi-3:= >=dev-libs/openssl-3:= >=sys-libs/ncurses-6:= >=sys-libs/readline-8:=
+DESCRIPTION=Open source Lisp dialect based on LLVM
+EAPI=8
+HOMEPAGE=https://picolisp.com/wiki/ https://github.com/picolisp/pil21/
+INHERIT=llvm-r2 shell-completion
+IUSE=+llvm_slot_23 llvm_slot_20 llvm_slot_21 llvm_slot_22 llvm_slot_24
+KEYWORDS=~amd64 ~x86
+LICENSE=MIT
+RDEPEND=>=dev-libs/libffi-3:= >=dev-libs/openssl-3:= >=sys-libs/ncurses-6:= >=sys-libs/readline-8:=
+REQUIRED_USE=^^ ( llvm_slot_20 llvm_slot_21 llvm_slot_22 llvm_slot_23 llvm_slot_24 )
+SLOT=0/pil21
+SRC_URI=https://software-lab.de/picoLisp-26.9.tgz
+_eclasses_=llvm-utils	e7edb4086e31c8537574b263d899f826	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	multilib	fc812e8eb2170022c28272d80a1f9e77	llvm-r2	9f39e8a89f8a2df22f02ed5f22714a13	shell-completion	42587a281b8b546975e45fad82edcb50
+_md5_=0092c4b826033d94356cd1d3a780da70

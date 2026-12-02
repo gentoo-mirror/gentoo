@@ -1,12 +1,12 @@
-BDEPEND=app-emacs/persist app-emacs/request >=app-editors/emacs-27.1:* >=dev-vcs/git-1.8.2.1[curl]
+BDEPEND=>=app-emacs/compat-31 >=app-emacs/persist-0.8 >=app-emacs/tp-0.8 app-emacs/request >=app-editors/emacs-28.1:* >=dev-vcs/git-1.8.2.1[curl]
 DEFINED_PHASES=compile configure info install postinst postrm prepare setup test unpack
 DESCRIPTION=Emacs client for Mastodon, federated microblogging social network
-EAPI=8
+EAPI=9
 HOMEPAGE=https://codeberg.org/martianh/mastodon.el/
 INHERIT=elisp git-r3
 LICENSE=GPL-3+
 PROPERTIES=live
-RDEPEND=app-emacs/persist app-emacs/request >=app-editors/emacs-27.1:*
+RDEPEND=>=app-emacs/compat-31 >=app-emacs/persist-0.8 >=app-emacs/tp-0.8 app-emacs/request >=app-editors/emacs-28.1:*
 SLOT=0
 _eclasses_=elisp-common	af0b23d31469d538d402c81481e6343e	elisp	46292cd5379143164fb87df42b872e5f	git-r3	e6c2f983e006e805160436c75a0c1562
-_md5_=9e451e5b510e47da0f6f5f4b2acc3af3
+_md5_=033d44fa1ea825126881e188f48bc1af
