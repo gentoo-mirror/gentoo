@@ -1,22 +1,39 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
 inherit autotools desktop flag-o-matic toolchain-funcs
 
-CANON_REL="08"
-DL_ID="8/0100007658/25"
+# To get the latest download URL, go to the homepage below, select any printer,
+# copy the download link for the driver that matches the description below. The
+# link will look something like this:
+#
+# https://pdisp01.c-wss.com/gdl/WWUFORedirectTarget.do?id=MDEwMDAwNzY1ODUx&cmp=ABX&lang=EN
+#
+# `MDEwMDAwNzY1ODUx` here is a Base64-encoded `010000765851`, where `0100007658`
+# is the Content ID for the UFR II Linux driver (always the same) and `51` is a
+# sequential release number for that Content ID (changes with each version).
+#
+# As the name of the endpoint suggests, this URL will redirect. Run it through
+# `curl -vL` to get the direct URL. Then, update the values below.
+#
+# Note that both of these URLs will die after a while.
+
+CID_REV="51" # Content ID revision
+P_REV="05"   # Package revision
+
 MY_PV="${PV//\./}"
 
 DESCRIPTION="Canon UFR II / LIPSLX Printer Driver for Linux"
 HOMEPAGE="https://www.canon-europe.com/support/products/imagerunner/"
-SRC_URI="https://gdlp01.c-wss.com/gds/${DL_ID}/linux-UFRII-drv-v${MY_PV}-uken-${CANON_REL}.tar.gz"
+SRC_URI="https://gdlp01.c-wss.com/gds/8/0100007658/${CID_REV}/linux-UFRII-drv-v${MY_PV}-m17n-${P_REV}.tar.gz"
+
+S="${WORKDIR}/linux-UFRII-drv-v${MY_PV}-m17n/Sources"
 
 LICENSE="Canon-UFR-II GPL-2 MIT"
 SLOT="0"
 KEYWORDS="-* ~amd64 ~x86"
-IUSE=""
 
 DEPEND="dev-libs/atk
 	dev-libs/glib:2
@@ -33,13 +50,12 @@ DEPEND="dev-libs/atk
 RDEPEND="${DEPEND}
 	!net-print/cndrvcups-common-lb
 	!net-print/cndrvcups-lb"
+BDEPEND="sys-devel/gettext"
 
 HTML_DOCS=(
-	"${WORKDIR}"/linux-UFRII-drv-v${MY_PV}-uken/Documents/README-ufr2-${PV//0}xUK.html
-	"${WORKDIR}"/linux-UFRII-drv-v${MY_PV}-uken/Documents/UsersGuide-ufr2-UK.html
+	"${WORKDIR}"/linux-UFRII-drv-v${MY_PV}-m17n/Documents/uk_eng/README-ufr2-${PV//0}xUK.html
+	"${WORKDIR}"/linux-UFRII-drv-v${MY_PV}-m17n/Documents/uk_eng/UsersGuide-ufr2-UK.html
 )
-
-S="${WORKDIR}/linux-UFRII-drv-v${MY_PV}-uken/Sources"
 
 common_op() {
 	local i
@@ -81,8 +97,8 @@ pkg_setup() {
 
 src_unpack() {
 	unpack ${A}
-	cd "${WORKDIR}/linux-UFRII-drv-v${MY_PV}-uken/Sources/" || die
-	unpack ./${P}-1.tar.gz
+	cd "${WORKDIR}/linux-UFRII-drv-v${MY_PV}-m17n/Sources/" || die
+	unpack ./${P}-1.05.tar.xz
 }
 
 src_prepare() {
@@ -96,6 +112,10 @@ src_prepare() {
 
 	common_op sed -i -e 's/configure.in/configure.ac/' configure.ac || die
 	driver_op sed -i -e 's/configure.in/configure.ac/' configure.ac || die
+
+	# https://bugs.gentoo.org/931847
+	common_op sed -i -e "s|dir = /usr/lib/cups/|dir = /usr/$(get_libdir)/cups/|" Makefile.am || die
+	driver_op sed -i -e "s|dir = /usr/lib/cups/|dir = /usr/$(get_libdir)/cups/|" Makefile.am || die
 
 	# This should work with autoreconf
 	export "LIBS=-lgtk-x11-2.0 -lgobject-2.0 -lglib-2.0 -lgmodule-2.0"
@@ -116,6 +136,19 @@ src_prepare() {
 	sed -i -e "s/AR = ar/AR = $(tc-getAR)/g" ./cnrdrvcups-common-${PV}/buftool/Makefile.in || die
 
 	eapply -d "${S}/cnrdrvcups-lb-${PV}" -- "${FILESDIR}/${PN}-fix-the-cast-error.patch"
+
+	# Make will complain about these files missing
+	pushd "${S}/cnrdrvcups-lb-${PV}/cngplp/files" || die
+	cp CNRCUPSBX510Z{S,K}.res || die
+	cp CNRCUPSBX540Z{S,K}.res || die
+	cp CNRCUPSBX570Z{S,K}.res || die
+	cp CNRCUPSBX710Z{S,K}.res || die
+	cp CNRCUPSBX770Z{J,K}.res || die
+	cp CNRCUPSCJ1128FZ{S,K}.res || die
+	cp CNRCUPSCJ1128PZ{S,K}.res || die
+	cp CNRCUPSLBP101Z{S,K}.res || die
+	cp CNRCUPSMF102Z{S,K}.res || die
+	popd || die
 }
 
 src_configure() {
@@ -133,7 +166,7 @@ src_install() {
 	driver_op emake DESTDIR="${D}" install COMMON_SUFFIX=2
 
 	insinto /usr/share/cups
-	doins "${S}"/cnrdrvcups-common-${PV}/Rule/canon-laser-printer_ufr2.usb-quirks
+	doins "${S}"/cnrdrvcups-common-${PV}/Rule/canon-laser-printer.usb-quirks
 
 	if use amd64; then
 		cd "${S}"/lib/libs64/intel/ || die "failed to switch into libs64"
