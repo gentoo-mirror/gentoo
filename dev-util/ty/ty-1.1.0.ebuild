@@ -15,7 +15,7 @@ CRATES="
 	anstyle-parse@0.2.7
 	anstyle-parse@1.0.0
 	anstyle-query@1.1.4
-	anstyle-svg@0.1.11
+	anstyle-svg@1.1.1
 	anstyle-wincon@3.0.10
 	anstyle@1.0.14
 	anyhow@1.0.104
@@ -23,8 +23,6 @@ CRATES="
 	arc-swap@1.9.3
 	argfile@1.0.0
 	arrayvec@0.7.8
-	attribute-derive-macro@0.11.0
-	attribute-derive@0.11.0
 	autocfg@1.5.0
 	bit-set@0.8.0
 	bit-vec@0.8.0
@@ -42,7 +40,7 @@ CRATES="
 	cfg-if@1.0.4
 	cfg_aliases@0.2.1
 	chacha20@0.10.0
-	char_str@0.0.4
+	char_str@0.0.5
 	clap@4.6.7
 	clap_builder@4.6.7
 	clap_complete@4.5.58
@@ -51,7 +49,6 @@ CRATES="
 	clap_derive@4.6.7
 	clap_lex@1.0.0
 	clearscreen@5.0.0
-	collection_literals@1.0.2
 	colorchoice@1.0.4
 	colored@3.1.1
 	compact_str@0.10.0
@@ -100,37 +97,36 @@ CRATES="
 	foldhash@0.2.0
 	form_urlencoded@1.2.2
 	fs-err@3.3.0
-	fsevent-sys@4.1.0
 	funty@2.0.0
 	futures-core@0.3.32
 	futures-task@0.3.32
 	futures-util@0.3.32
 	gen-lsp-types@0.11.0
 	generic-array@0.14.7
-	get-size-derive2@0.11.1
-	get-size2@0.11.1
+	get-size-derive2@0.12.0
+	get-size2@0.12.0
 	getrandom@0.2.16
 	getrandom@0.3.4
 	getrandom@0.4.2
 	glob@0.3.4
-	globset@0.4.20
+	globset@0.4.21
 	hashbrown@0.14.5
 	hashbrown@0.15.5
 	hashbrown@0.17.1
 	hashlink@0.12.0
 	heck@0.5.0
 	html-escape@0.2.13
-	icu_collections@2.3.0
-	icu_locale_core@2.3.0
-	icu_normalizer@2.3.0
-	icu_normalizer_data@2.3.0
-	icu_properties@2.3.0
-	icu_properties_data@2.3.0
-	icu_provider@2.3.1
+	icu_collections@2.4.0
+	icu_locale_core@2.4.0
+	icu_normalizer@2.4.0
+	icu_normalizer_data@2.4.0
+	icu_properties@2.4.0
+	icu_properties_data@2.4.0
+	icu_provider@2.4.0
 	id-arena@2.3.0
 	idna@1.1.0
 	idna_adapter@1.2.1
-	ignore@0.4.33
+	ignore@0.4.34
 	indexmap@2.14.2
 	indicatif@0.18.6
 	indoc@2.0.8
@@ -138,7 +134,6 @@ CRATES="
 	inotify@0.11.0
 	insta-cmd@0.7.0
 	insta@1.49.0
-	interpolator@0.5.0
 	intrusive-collections@0.10.1
 	inventory@0.3.24
 	is-macro@0.3.8
@@ -165,10 +160,8 @@ CRATES="
 	litemap@0.8.0
 	lock_api@0.4.14
 	lock_api@0.5.0
-	log@0.4.34
+	log@0.4.35
 	lsp-server@0.10.0
-	manyhow-macros@0.14.1
-	manyhow@0.14.1
 	matchers@0.2.0
 	matchit@0.9.2
 	memchr@2.8.3
@@ -180,8 +173,10 @@ CRATES="
 	nom@7.1.3
 	normalize-line-endings@0.3.0
 	notify-types@2.0.0
-	notify@8.2.0
+	notify@8.2.1
 	nu-ansi-term@0.50.1
+	objc2-core-foundation@0.3.2
+	objc2-core-services@0.3.2
 	objc2-encode@4.1.0
 	objc2@0.6.3
 	object@0.39.1
@@ -191,7 +186,6 @@ CRATES="
 	ordermap@1.2.2
 	os_pipe@1.2.2
 	os_str_bytes@7.1.1
-	parking_lot@0.12.5
 	parking_lot@0.13.0
 	parking_lot_core@0.10.0
 	parking_lot_core@0.9.12
@@ -220,14 +214,11 @@ CRATES="
 	prettyplease@0.2.37
 	proc-macro-error-attr2@2.0.0
 	proc-macro-error2@2.0.1
-	proc-macro-utils@0.10.0
 	proc-macro2@1.0.107
 	psm@0.1.32
-	quick-xml@0.41.0
+	quick-xml@0.42.0
 	quickcheck@1.1.0
 	quickcheck_macros@1.2.0
-	quote-use-macros@0.9.0
-	quote-use@0.9.0
 	quote@1.0.47
 	r-efi@5.3.0
 	r-efi@6.0.0
@@ -252,9 +243,9 @@ CRATES="
 	rustix@1.1.5
 	rustversion@1.0.22
 	ryu@1.0.20
-	salsa-macro-rules@0.28.6
-	salsa-macros@0.28.6
-	salsa@0.28.6
+	salsa-macro-rules@0.28.7
+	salsa-macros@0.28.7
+	salsa@0.28.7
 	same-file@1.0.6
 	schemars@1.2.3
 	schemars_derive@1.2.3
@@ -273,12 +264,12 @@ CRATES="
 	shellexpand@3.1.2
 	shlex@2.0.1
 	similar@2.7.0
-	similar@3.2.0
+	similar@3.2.1
 	siphasher@1.0.1
 	slab@0.4.12
-	smallvec@1.16.3
-	snapbox-macros@1.0.0
-	snapbox@1.0.0
+	smallvec@1.16.4
+	snapbox-macros@1.1.0
+	snapbox@1.2.2
 	stable_deref_trait@1.2.0
 	stacker@0.1.25
 	static_assertions@1.1.0
@@ -290,20 +281,21 @@ CRATES="
 	syn@2.0.119
 	syn@3.0.9
 	synstructure@0.13.2
+	synstructure@0.14.0
 	tap@1.0.1
 	tempfile@3.27.0
 	terminal_size@0.4.4
 	terminfo@0.9.0
-	test-case-core@3.4.0
-	test-case-macros@3.4.0
-	test-case@3.4.0
+	test-case-core@3.4.1
+	test-case-macros@3.4.1
+	test-case@3.4.1
 	thin-vec@0.2.21
 	thiserror-impl@2.0.21
 	thiserror@2.0.21
 	thread_local@1.1.9
 	tikv-jemalloc-sys@0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7
 	tikv-jemallocator@0.6.1
-	tinystr@0.8.4
+	tinystr@0.8.5
 	tinyvec@1.10.0
 	tinyvec_macros@0.1.1
 	toml@1.1.8+spec-1.1.0
@@ -329,7 +321,7 @@ CRATES="
 	utf8-width@0.1.7
 	utf8_iter@1.0.4
 	utf8parse@0.2.2
-	uuid@1.28.0
+	uuid@1.29.0
 	version-ranges@0.1.1
 	version_check@0.9.5
 	vte@0.14.1
@@ -384,15 +376,15 @@ CRATES="
 	writeable@0.6.4
 	wyz@0.5.1
 	yansi@1.0.1
-	yoke-derive@0.8.2
-	yoke@0.8.3
+	yoke-derive@0.8.4
+	yoke@0.8.4
 	zerofrom-derive@0.1.6
 	zerofrom@0.1.6
 	zeroize@1.9.1
 	zeroize_derive@1.5.0
 	zerotrie@0.2.5
-	zerovec-derive@0.11.6
-	zerovec@0.11.8
+	zerovec-derive@0.11.7
+	zerovec@0.11.9
 	zip@9.5.1
 	zlib-rs@0.5.5
 	zmij@1.0.10
