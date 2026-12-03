@@ -779,10 +779,10 @@ app-emulation/wine-vanilla:samba - Pull in net-fs/samba with winbind for NTLM au
 app-emulation/wine-vanilla:sdl - Enable gamepad support using media-libs/libsdl2
 app-emulation/wine-vanilla:wow64 - Enable the "new" wow64 mode that allows running 32bit applications without 32bit ELF multilib by mapping to 64bit calls. Generally works well with wine-11.0 or newer, but may or may not have a small perforamce impact or other issues. If USE=mingw is set, still need the default abi_x86_32 set on dev-util/mingw64-toolchain but that can be done even with /no-multilib/ profiles. This can also be enabled on arm64 to allow running x86 applications via binary translation.
 app-emulation/winetricks:rar - Pull in app-arch/unrar for extraction of rar-compressed game files
-app-emulation/xe-guest-utilities:xenstore - Use xenstore binaries bundled by Citrix instead of building app-emulation/xen-tools
+app-emulation/xe-guest-utilities:xenstore - Install the bundled xenstore command line client (xenstore-read, xenstore-write, ...) instead of using the one from app-emulation/xen-tools
 app-emulation/xen:boot-symlinks - Symlink xen.gz variants in /boot, disable on fat filesystems
 app-emulation/xen:flask - Enable the Flask XSM module from NSA
-app-emulation/xen:uefi - Adds UEFI boot support, requires LDFLAG -melf_x86_64 for amd64
+app-emulation/xen:uefi - Build and install xen.efi for direct UEFI boot
 app-emulation/xen-tools:api - Build the C libxenapi bindings
 app-emulation/xen-tools:flask - Enable the Flask XSM module from NSA
 app-emulation/xen-tools:hvm - Enable support for hardware based virtualization (VT-x,AMD-v)
