@@ -33,7 +33,7 @@ BDEPEND="
 	verify-sig? ( sec-keys/openpgp-keys-ollybetts )
 "
 
-DOCS=( AUTHORS HACKING PLATFORMS README NEWS )
+DOCS=( AUTHORS HACKING README NEWS )
 
 src_configure() {
 	tc-export_build_env BUILD_CC
