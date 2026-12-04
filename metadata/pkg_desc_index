@@ -3202,7 +3202,7 @@ app-shells/tcsh 6.24.15 6.24.16: Enhanced version of the Berkeley C shell (csh)
 app-shells/thefuck 3.32-r2: Magnificent app which corrects your previous console command
 app-shells/ugit 0.4.5.1: PowerShell wrapper for git, automate repos and output git as objects
 app-shells/yash 2.61: Yash is a POSIX-compliant command line shell
-app-shells/zoxide 0.9.4-r1 0.9.6-r1 0.9.7 0.9.8 0.9.9 0.10.0: A smarter cd command for your terminal
+app-shells/zoxide 0.9.4-r1 0.9.6-r1 0.9.7 0.9.8 0.9.9 0.10.0 0.11.0: A smarter cd command for your terminal
 app-shells/zsh 5.9-r7 5.9.1 5.9.2 9999: UNIX Shell similar to the Korn shell
 app-shells/zsh-completions 0.34.0 0.35.0 0.36.0 9999: Additional completion definitions for Zsh
 app-shells/zsh-syntax-highlighting 0.8.0 9999: Fish shell like syntax highlighting for zsh
@@ -5366,7 +5366,7 @@ dev-lang/fennel 1.4.2-r1 1.6.1: Lisp-like language that compiles to Lua
 dev-lang/fpc 3.2.2: Free Pascal Compiler
 dev-lang/fuzion 0.092: A language with a focus on simplicity, safety and correctness
 dev-lang/gdl 1.0.4-r4 1.0.6 1.1.3: GNU Data Language
-dev-lang/gforth 0.7.3-r2: GNU Forth is a fast and portable implementation of the ANSI Forth language
+dev-lang/gforth 0.7.3-r2 1.0.2: GNU Forth is a fast and portable implementation of the ANSI Forth language
 dev-lang/ghc 9.0.2-r4 9.2.8 9.8.4-r1: The Glasgow Haskell Compiler
 dev-lang/gleam 1.13.0 1.14.0: A friendly language for building type-safe, scalable systems!
 dev-lang/gnucobol 3.2-r2: A free/libre COBOL compiler
@@ -5706,7 +5706,7 @@ dev-libs/libevent 2.1.12-r1 2.1.13 2.2.1-r3 2.2.1-r4 2.2.2 9999: Library to exec
 dev-libs/libezV24 0.1.1-r3: Library that provides an easy API to Linux serial ports
 dev-libs/libf2c 20240130: Library that converts FORTRAN to C source
 dev-libs/libfastjson 1.2304.0-r1 1.2609.0: Fork of the json-c library, which is optimized for liblognorm processing
-dev-libs/libffi 3.4.8-r3 3.5.1 3.5.2 3.6.0 3.7.0 3.7.1 3.8.0 3.8.1 9999: Portable, high level programming interface to various calling conventions
+dev-libs/libffi 3.4.8-r3 3.5.1 3.5.2 3.6.0 3.7.0 3.7.1 3.8.0 3.8.1 3.8.2 9999: Portable, high level programming interface to various calling conventions
 dev-libs/libffi-compat 3.2.1-r3 3.3-r2: a portable, high level programming interface to various calling conventions
 dev-libs/libfido2 1.17.0: Provides library functionality for FIDO 2.0
 dev-libs/libfilezilla 0.56.1 0.57.0: C++ library offering some basic functionality for platform-independent programs
@@ -10986,7 +10986,7 @@ dev-util/elf_diff 0.7.1: Tool to compare ELF binaries
 dev-util/elfkickers 3.2-r1: Collection of programs to manipulate ELF files: sstrip, rebind, elfls, elftoc
 dev-util/elfshaker 0.9.0_p20250803: Stores binary objects efficiently
 dev-util/esbuild 0.25.1 0.25.2 0.25.5 0.27.3: A modern, extremely fast, JavaScript and CSS bundler and minifier
-dev-util/fj-cli 0.5.0 0.6.0: CLI tool for Forgejo
+dev-util/fj-cli 0.6.0 0.7.0: CLI tool for Forgejo
 dev-util/flatpak-builder 1.4.8 1.4.10-r2 1.4.12: Tool to build flatpaks from source
 dev-util/flawfinder 2.0.20: Examines C/C++ source code for security flaws
 dev-util/fq 0.15.1 0.16.0 0.17.0: Tool for working with binary data (app-misc/jq for binary formats)
@@ -12965,7 +12965,7 @@ media-fonts/inconsolata-hellenic 1.19-r1: Hellenisation of the wonderful, monosp
 media-fonts/inconsolata-lgc 1.3.0: Modified version of Inconsolata Hellenic adding the Cyrillic alphabet
 media-fonts/intel-one-mono 1.4.0: Intel One Mono font family
 media-fonts/intlfonts 1.4.2: International X11 fixed fonts
-media-fonts/iosevka 30.1.2 31.8.0 32.0.0 32.2.1 32.3.0 32.3.1 32.4.0 33.0.1 33.2.4 33.2.8 33.3.6 34.1.0 34.3.0 34.8.1: Slender typeface for code, from code
+media-fonts/iosevka 30.1.2 31.8.0 32.0.0 32.2.1 32.3.0 32.3.1 32.4.0 33.0.1 33.2.4 33.2.8 33.3.6 34.1.0 34.3.0 34.8.1 34.9.2: Slender typeface for code, from code
 media-fonts/ipaex 004.01: Japanese IPA extended TrueType fonts
 media-fonts/ipamonafont 1.0.8: Hacked version of IPA fonts, which is suitable for browsing 2ch
 media-fonts/ja-ipafonts 003.03: TrueType fonts developed by Japanese Information-technology Promotion Agency
@@ -17449,7 +17449,7 @@ sys-apps/pcsc-tools 1.7.4 1.7.5: PC/SC Architecture smartcard tools
 sys-apps/pick 4.0.0-r1: A fuzzy search tool for the command-line
 sys-apps/pkgcore 0.12.48 0.12.50 0.12.51 9999: a framework for package management
 sys-apps/pkgcraft-tools 0.0.31-r2 9999: pkgcraft-based tools for Gentoo
-sys-apps/plocate 1.1.23 1.1.24: Posting locate is a much faster locate
+sys-apps/plocate 1.1.23 1.1.24 1.1.25: Posting locate is a much faster locate
 sys-apps/pmount 0.9.99_alpha-r7 0.9.99_alpha-r8: Policy based mounter that gives the ability to mount removable devices as a user
 sys-apps/pnputils 0.1-r1: Plug and Play BIOS utilities
 sys-apps/policycoreutils 3.11 9999: SELinux core utilities

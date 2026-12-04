@@ -1,0 +1,14 @@
+DEFINED_PHASES=compile configure install postinst postrm prepare
+DEPEND=dev-libs/ffcall dev-libs/libltdl dev-libs/wayland media-libs/freetype media-libs/harfbuzz:= media-libs/libglvnd media-libs/libpulse media-libs/libwebp:= media-libs/opus sci-geosciences/gpsd:= sys-apps/texinfo sys-libs/binutils-libs:= virtual/zlib:= x11-libs/libX11 x11-libs/libXext x11-libs/libxkbcommon x11-libs/libXrandr emacs? ( >=app-editors/emacs-23.1:* )
+DESCRIPTION=GNU Forth is a fast and portable implementation of the ANSI Forth language
+EAPI=9
+HOMEPAGE=https://www.gnu.org/software/gforth
+INHERIT=elisp-common
+IUSE=+check emacs
+KEYWORDS=~amd64 ~arm ~arm64 ~ppc ~riscv ~x86 ~x64-macos
+LICENSE=GPL-3
+RDEPEND=dev-libs/ffcall dev-libs/libltdl dev-libs/wayland media-libs/freetype media-libs/harfbuzz:= media-libs/libglvnd media-libs/libpulse media-libs/libwebp:= media-libs/opus sci-geosciences/gpsd:= sys-apps/texinfo sys-libs/binutils-libs:= virtual/zlib:= x11-libs/libX11 x11-libs/libXext x11-libs/libxkbcommon x11-libs/libXrandr emacs? ( >=app-editors/emacs-23.1:* )
+SLOT=0
+SRC_URI=https://net2o.de/gforth-dist/Snapshots/1.0.2/gforth-1.0.2.tar.xz
+_eclasses_=elisp-common	af0b23d31469d538d402c81481e6343e
+_md5_=73077708523c07faa9c207824cff2ba9
