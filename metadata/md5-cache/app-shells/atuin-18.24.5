@@ -6,7 +6,7 @@ EAPI=8
 HOMEPAGE=https://atuin.sh https://github.com/atuinsh/atuin
 INHERIT=cargo greadme shell-completion systemd
 IUSE=ai +client +daemon server system-sqlite test +sync debug
-KEYWORDS=~amd64 ~arm64 ~riscv
+KEYWORDS=amd64 ~arm64 ~riscv
 LICENSE=MIT Apache-2.0 BSD Boost-1.0 CC0-1.0 CDLA-Permissive-2.0 ISC MIT MPL-2.0 openssl Unicode-3.0 WTFPL-2 ZLIB
 RDEPEND=app-arch/zstd system-sqlite? ( dev-db/sqlite:3 ) dev-libs/openssl:= server? ( acct-user/atuin )
 REQUIRED_USE=|| ( client server ) ai? ( client ) sync? ( client ) test? ( client server sync )
@@ -14,4 +14,4 @@ RESTRICT=!test? ( test )
 SLOT=0
 SRC_URI=https://github.com/atuinsh/atuin/archive/refs/tags/v18.24.5.tar.gz -> atuin-18.24.5.tar.gz https://github.com/gentoo-crate-dist/atuin/releases/download/v18.24.5/atuin-18.24.5-crates.tar.xz
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	rust	d2da4aa614adc34eea872ca9a6173d0a	rust-toolchain	76468983281b0a7fc167ca224f84ecfd	cargo	f37054abdadccfe8287ecf965ef5748f	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	greadme	97db08517f5884d208c65bf80a547e93	shell-completion	42587a281b8b546975e45fad82edcb50	systemd	a964c0cbe818b5729da1dbfcee5be861
-_md5_=f17ebb8799ba39dd84dea86c3425ff24
+_md5_=c1d2acf930029387c211e0842b58426a
