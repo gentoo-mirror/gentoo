@@ -1,10 +1,11 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
 inherit cmake
 
+MY_PV=v$(ver_cut 2-4)
 MY_P=${PN}$(ver_cut 1)-v$(ver_cut 2-4)
 
 case ${PV} in
@@ -21,7 +22,7 @@ esac
 
 DESCRIPTION="Toolkit for simulation of passage of particles through matter"
 HOMEPAGE="https://geant4.web.cern.ch/"
-SRC_URI="https://geant4-data.web.cern.ch/geant4-data/releases/${MY_P}.tar.gz"
+SRC_URI="https://gitlab.cern.ch/geant4/geant4/-/archive/${MY_PV}/${MY_P}.tar.bz2"
 
 S="${WORKDIR}/${MY_P}"
 
@@ -44,7 +45,7 @@ REQUIRED_USE="
 RDEPEND="
 	dev-libs/expat
 	>=sci-physics/clhep-2.4.7.1:2=[threads?,static-libs(+)?]
-	data? ( ~sci-physics/geant-data-4.11.4 )
+	data? ( ~sci-physics/geant-data-4.11.5 )
 	doc? ( app-doc/geant-docs )
 	gdml? ( dev-libs/xerces-c:= )
 	hdf5? ( sci-libs/hdf5:=[threads?] )
@@ -59,13 +60,10 @@ RDEPEND="
 		dev-qt/qt3d:6
 		dev-qt/qtbase:6[gui,opengl?,widgets]
 	)
+	tbb? ( dev-cpp/tbb:= )
 	vtk? ( sci-libs/vtk:=[qt6] )
 "
 DEPEND="${RDEPEND}"
-
-PATCHES=(
-	"${FILESDIR}"/${PN}-4.11.0.2-musl-avoid-execinfo.patch
-)
 
 src_configure() {
 	local mycmakeargs=(
