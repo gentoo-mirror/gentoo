@@ -1,0 +1,17 @@
+BDEPEND=app-text/dos2unix
+DEFINED_PHASES=compile configure install postinst postrm prepare setup test
+DEPEND=>=dev-haskell/boring-0.2.2:=[profile?] <dev-haskell/boring-0.3:=[profile?] >=dev-haskell/fin-0.3.1:=[profile?] <dev-haskell/fin-0.4:=[profile?] >=dev-haskell/indexed-traversable-0.1.4:=[profile?] <dev-haskell/indexed-traversable-0.2:=[profile?] >=dev-lang/ghc-9.0.2:= >=dev-haskell/hashable-1.4.4.0:=[profile?] <dev-haskell/hashable-1.6:=[profile?] >=dev-haskell/quickcheck-2.14.2:=[profile?] <dev-haskell/quickcheck-2.20:=[profile?] adjunctions? ( distributive? ( >=dev-haskell/adjunctions-4.4.2:=[profile?] <dev-haskell/adjunctions-4.5:=[profile?] ) ) distributive? ( >=dev-haskell/distributive-0.6.2:=[profile?] <dev-haskell/distributive-0.7:=[profile?] ) semigroupoids? ( >=dev-haskell/semigroupoids-6.0.1:=[profile?] <dev-haskell/semigroupoids-6.1:=[profile?] ) >=dev-haskell/cabal-3.4.1.0 test? ( >=dev-haskell/inspection-testing-0.5.0.3 <dev-haskell/inspection-testing-0.7 ) hscolour? ( dev-haskell/hscolour )
+DESCRIPTION=Vec: length-indexed (sized) list
+EAPI=8
+HOMEPAGE=https://github.com/phadej/vec
+INHERIT=haskell-cabal
+IUSE=+adjunctions +distributive +semigroupoids doc hscolour profile test
+KEYWORDS=~amd64 ~arm64 ~ppc64 ~riscv ~x86
+LICENSE=BSD
+RDEPEND=>=dev-haskell/boring-0.2.2:=[profile?] <dev-haskell/boring-0.3:=[profile?] >=dev-haskell/fin-0.3.1:=[profile?] <dev-haskell/fin-0.4:=[profile?] >=dev-haskell/indexed-traversable-0.1.4:=[profile?] <dev-haskell/indexed-traversable-0.2:=[profile?] >=dev-lang/ghc-9.0.2:= >=dev-haskell/hashable-1.4.4.0:=[profile?] <dev-haskell/hashable-1.6:=[profile?] >=dev-haskell/quickcheck-2.14.2:=[profile?] <dev-haskell/quickcheck-2.20:=[profile?] adjunctions? ( distributive? ( >=dev-haskell/adjunctions-4.4.2:=[profile?] <dev-haskell/adjunctions-4.5:=[profile?] ) ) distributive? ( >=dev-haskell/distributive-0.6.2:=[profile?] <dev-haskell/distributive-0.7:=[profile?] ) semigroupoids? ( >=dev-haskell/semigroupoids-6.0.1:=[profile?] <dev-haskell/semigroupoids-6.1:=[profile?] ) dev-lang/ghc:=[profile?]
+REQUIRED_USE=adjunctions? ( distributive )
+RESTRICT=!test? ( test )
+SLOT=0/0.5.1.1
+SRC_URI=https://hackage.haskell.org/package/vec-0.5.1.1/vec-0.5.1.1.tar.gz
+_eclasses_=multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ghc-package	8e4f6eb2d0e798049f6fcaf3b84c0d4a	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	multilib	fc812e8eb2170022c28272d80a1f9e77	haskell-cabal	1138de808f4356a4380a4f7cc6d4d8a3
+_md5_=2182173555407652e3db23dae334ca91
