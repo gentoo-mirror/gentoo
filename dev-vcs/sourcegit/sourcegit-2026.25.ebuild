@@ -3,28 +3,26 @@
 
 EAPI=8
 
-DOTNET_PKG_COMPAT="10.0"
+DOTNET_PKG_COMPAT="11.0"
 NUGETS="
 avalonia.angle.windows.natives@2.1.25547.20250602
-avalonia.buildservices@0.0.28
 avalonia.buildservices@11.3.2
-avalonia.controls.colorpicker@11.3.15
+avalonia.controls.colorpicker@11.3.22
 avalonia.controls.datagrid@11.3.13
-avalonia.desktop@11.3.15
-avalonia.diagnostics@11.3.15
-avalonia.fonts.inter@11.3.15
-avalonia.freedesktop@11.3.15
-avalonia.native@11.3.15
-avalonia.remote.protocol@11.0.0
-avalonia.remote.protocol@11.3.15
-avalonia.skia@11.0.0
-avalonia.skia@11.3.15
-avalonia.themes.fluent@11.3.15
-avalonia.themes.simple@11.3.15
-avalonia.win32@11.3.15
-avalonia.x11@11.3.15
-avalonia@11.0.0
-avalonia@11.3.15
+avalonia.desktop@11.3.22
+avalonia.diagnostics@11.3.22
+avalonia.fonts.inter@11.3.22
+avalonia.freedesktop@11.3.22
+avalonia.native@11.3.22
+avalonia.remote.protocol@11.3.18
+avalonia.remote.protocol@11.3.22
+avalonia.skia@11.3.22
+avalonia.themes.fluent@11.3.22
+avalonia.themes.simple@11.3.22
+avalonia.win32@11.3.22
+avalonia.x11@11.3.22
+avalonia@11.3.18
+avalonia@11.3.22
 azure.ai.openai@2.9.0-beta.1
 azure.core@1.51.1
 bitmiracle.libtiff.net@2.4.660
@@ -33,11 +31,7 @@ harfbuzzsharp.nativeassets.linux@8.3.1.1
 harfbuzzsharp.nativeassets.macos@8.3.1.1
 harfbuzzsharp.nativeassets.webassembly@8.3.1.1
 harfbuzzsharp.nativeassets.win32@8.3.1.1
-harfbuzzsharp@7.3.0.3
 harfbuzzsharp@8.3.1.1
-livechartscore.skiasharpview.avalonia@2.0.0
-livechartscore.skiasharpview@2.0.0
-livechartscore@2.0.0
 microcom.runtime@0.11.0
 microsoft.bcl.asyncinterfaces@10.0.2
 microsoft.build.tasks.git@1.1.1
@@ -51,24 +45,21 @@ microsoft.extensions.options@10.0.3
 microsoft.extensions.primitives@10.0.3
 microsoft.sourcelink.common@1.1.1
 microsoft.sourcelink.github@1.1.1
-microsoft.sourcelink.github@10.0.201
-onigwrap@1.0.10
+onigwrap@1.0.11
 openai@2.10.0
 pfim@0.11.4
-skiasharp.harfbuzz@2.88.9
 skiasharp.nativeassets.linux@2.88.9
 skiasharp.nativeassets.macos@2.88.9
 skiasharp.nativeassets.webassembly@2.88.9
 skiasharp.nativeassets.win32@2.88.9
 skiasharp@2.88.9
-stbimagesharp@2.30.15
+stbimagesharp@2.30.16
 system.clientmodel@1.10.0
 system.clientmodel@1.9.0
-system.componentmodel.annotations@4.5.0
 system.memory.data@10.0.1
 system.memory.data@10.0.3
-textmatesharp.grammars@2.0.2
-textmatesharp@2.0.2
+textmatesharp.grammars@2.0.4
+textmatesharp@2.0.4
 tmds.dbus.protocol@0.21.3
 "
 
@@ -79,18 +70,16 @@ HOMEPAGE="https://github.com/sourcegit-scm/sourcegit/"
 
 if [[ "${PV}" == *9999* ]] ; then
 	inherit git-r3
-
 	EGIT_REPO_URI="https://github.com/sourcegit-scm/${PN}"
 else
-	AVALONIA_EDIT_COMMIT="77f960a4e61fe3d73fd40a8f6d3b4d4f9ea12027"
+	AVALONIA_EDIT_COMMIT="ddf00a91dc0da29b85c79b85c9583860213a99ff"
 	SRC_URI="
 		https://github.com/sourcegit-scm/${PN}/archive/v${PV}.tar.gz
 			-> ${P}.gh.tar.gz
 		https://github.com/love-linger/AvaloniaEdit/archive/${AVALONIA_EDIT_COMMIT}.tar.gz
 			-> AvaloniaEdit-${AVALONIA_EDIT_COMMIT}.snapshot.gh.tar.gz
 	"
-
-	KEYWORDS="amd64"
+	KEYWORDS="~amd64"
 fi
 
 SRC_URI+=" ${NUGET_URIS} "
