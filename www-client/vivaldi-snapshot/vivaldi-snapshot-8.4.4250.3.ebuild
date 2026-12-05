@@ -3,7 +3,7 @@
 
 EAPI=8
 
-CHROMIUM_VERSION="158"
+CHROMIUM_VERSION="160"
 CHROMIUM_LANGS="
 	af
 	am
@@ -144,9 +144,6 @@ src_prepare() {
 
 	# Decompress the docs.
 	gunzip usr/share/doc/${PF}/changelog.gz || die
-
-	# The appdata directory is deprecated.
-	mv usr/share/{appdata,metainfo}/ || die
 
 	# Remove cron job for updating from Debian repos.
 	rm etc/cron.daily/${PN} ${VIVALDI_HOME}/cron/${PN} || die
