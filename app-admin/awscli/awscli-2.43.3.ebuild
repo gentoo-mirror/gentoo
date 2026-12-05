@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=standalone
-PYTHON_COMPAT=( python3_{12..15} )
+PYTHON_COMPAT=( python3_{14..15} )
 
 inherit distutils-r1 shell-completion
 
@@ -22,7 +22,7 @@ S=${WORKDIR}/${MY_P}
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="amd64 arm64 ~ppc64 ~riscv x86"
+KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 
 RDEPEND="
 	dev-python/certifi[${PYTHON_USEDEP}]
@@ -31,7 +31,7 @@ RDEPEND="
 	>=dev-python/ruamel-yaml-0.15.0[${PYTHON_USEDEP}]
 	>=dev-python/prompt-toolkit-3.0.24[${PYTHON_USEDEP}]
 	>=dev-python/distro-1.5.0[${PYTHON_USEDEP}]
-	>=dev-python/awscrt-0.36.2[${PYTHON_USEDEP}]
+	>=dev-python/awscrt-0.38.1[${PYTHON_USEDEP}]
 	>=dev-python/python-dateutil-2.1[${PYTHON_USEDEP}]
 	>=dev-python/jmespath-0.7.1[${PYTHON_USEDEP}]
 	>=dev-python/urllib3-1.25.4[${PYTHON_USEDEP}]
@@ -67,6 +67,9 @@ src_prepare() {
 		# backport from dev-python/botocore (don't get me started
 		# on the bundled forks here)
 		"${FILESDIR}/${PN}-2.38.5-py315.patch"
+
+		# prevent attempting to access the Internet during build
+		"${FILESDIR}/${PN}-2.40.3-internet.patch"
 	)
 
 	distutils-r1_src_prepare
@@ -83,7 +86,15 @@ src_prepare() {
 	rm awscli/botocore/cacert.pem || die
 }
 
+src_compile() {
+	# part of disabling Internet access
+	local -x GENTOO_BUILD=1
+	distutils-r1_src_compile
+}
+
 python_test() {
+	unset http_proxy https_proxy
+
 	local -x TZ=UTC
 
 	local EPYTEST_DESELECT=(
@@ -94,7 +105,16 @@ python_test() {
 		tests/unit/customizations/emr/test_emr_utils.py::TestEMRutils::test_which_with_existing_command
 		tests/unit/customizations/emr/test_emr_utils.py::TestEMRutils::test_which_with_non_existing_command
 		tests/unit/customizations/wizard/test_app.py
+		# cloudformation functional tests leak YAML 1.1 bool resolvers
+		# into ruamel global state, order-dependent with xdist
+		tests/unit/customizations/wizard/test_core.py::TestPlanner::test_can_prompt_for_conditional_values_false
+		tests/unit/customizations/wizard/test_core.py::TestPlanner::test_can_prompt_for_conditional_values_true
+		tests/unit/customizations/wizard/test_core.py::TestPlanner::test_can_set_default_yes_no_value
 		tests/unit/test_compat.py::TestGetPreferredEncoding::test_getpreferredencoding_with_env_var
+		tests/unit/customizations/s3/test_factory.py::TestMaxAttemptsBounds::test_upper_bound_matches_what_awscrt_accepts
+		# reads part of the CA bundle for testing
+		# TODO: patch it to use certs from the system bundle instead
+		tests/unit/customizations/amplifygen3/deploy/test_readiness.py::TestOpenerFor
 	)
 
 	case ${EPYTHON} in

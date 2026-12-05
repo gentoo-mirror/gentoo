@@ -24,7 +24,7 @@ RDEPEND="
 	<dev-python/bibtexparser-3[${PYTHON_USEDEP}]
 	>=dev-python/bibtexparser-2.1.0[${PYTHON_USEDEP}]
 	>=dev-python/feedparser-6.0.12[${PYTHON_USEDEP}]
-	>=dev-python/httpx2-2.12.0[${PYTHON_USEDEP}]
+	>=dev-python/httpx2-2.18.0[${PYTHON_USEDEP}]
 	<dev-python/pylatexenc-3[${PYTHON_USEDEP}]
 	>=dev-python/pylatexenc-2.10[${PYTHON_USEDEP}]
 	>=dev-python/whenever-0.10.0[${PYTHON_USEDEP}]
@@ -34,9 +34,6 @@ BDEPEND="
 	>=dev-python/trove-classifiers-2024.7.2[${PYTHON_USEDEP}]
 	test? (
 		dev-python/ipython[${PYTHON_USEDEP}]
-		>=dev-python/pytz-2025.2[${PYTHON_USEDEP}]
-		dev-python/python-dateutil[${PYTHON_USEDEP}]
-		>=dev-python/tzdata-2025.2[${PYTHON_USEDEP}]
 	)
 "
 
