@@ -75,12 +75,6 @@ if [[ -z ${_LLVM_SOURCE_TYPE+1} ]]; then
 				24.0.0_pre20261128)
 					EGIT_COMMIT=765cd7a687f1325e8f7c2b1dc46de9c1facf578e
 					;;
-				24.0.0_pre20261121)
-					EGIT_COMMIT=0c41652846ac0771141157712a31b6ff29e78a0c
-					;;
-				24.0.0_pre20261115)
-					EGIT_COMMIT=5c34792296df2e9e880198205282b17f4d210fbe
-					;;
 				*)
 					die "Unknown snapshot: ${PV}"
 					;;
@@ -197,7 +191,7 @@ case ${LLVM_MAJOR} in
 		;;
 	*)
 		ALL_LLVM_EXPERIMENTAL_TARGETS=(
-			ARC CSKY M68k Xtensa
+			ARC CSKY M68k PISA Xtensa
 		)
 		ALL_LLVM_PRODUCTION_TARGETS=(
 			AArch64 AMDGPU ARM AVR BPF DirectX Hexagon Lanai LoongArch
@@ -296,15 +290,6 @@ llvm.org_set_globals() {
 		LLVM_MANPAGE_DIST=
 		if [[ ${_LLVM_SOURCE_TYPE} == tar && ${PV} != *_rc* ]]; then
 			case ${PV} in
-				16*)
-					LLVM_MANPAGE_DIST="llvm-16.0.4-manpages.tar.bz2"
-					;;
-				17*)
-					LLVM_MANPAGE_DIST="llvm-17.0.1-manpages.tar.bz2"
-					;;
-				1[89]*)
-					LLVM_MANPAGE_DIST="llvm-${LLVM_MAJOR}.1.0-manpages.tar.bz2"
-					;;
 				2[0-1]*)
 					LLVM_MANPAGE_DIST="llvm-${LLVM_MAJOR}.1.0-manpages.tar.xz"
 					;;
