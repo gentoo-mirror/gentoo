@@ -10,7 +10,7 @@ inherit ecm frameworks.kde.org python-single-r1
 DESCRIPTION="Framework based on Gettext for internationalizing user interface text"
 
 LICENSE="LGPL-2+"
-KEYWORDS="~amd64 ~arm64 ~loong ~ppc64 ~riscv ~x86"
+KEYWORDS="amd64 arm64 ~loong ppc64 ~riscv ~x86"
 IUSE=""
 
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
@@ -27,6 +27,10 @@ DEPEND="${COMMON_DEPEND}
 RDEPEND="${COMMON_DEPEND}
 	app-text/iso-codes
 "
+
+PATCHES=(
+	"${FILESDIR}/${P}-revert-QmlIntegration-in-public-link-interface.patch" # in 6.33
+)
 
 CMAKE_SKIP_TESTS=(
 	# bug 876496
