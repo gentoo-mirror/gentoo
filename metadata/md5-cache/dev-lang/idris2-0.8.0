@@ -1,0 +1,17 @@
+BDEPEND=doc? ( dev-python/sphinx-rtd-theme ) test-full? ( dev-scheme/chez[threads] dev-scheme/racket[threads] net-libs/nodejs )
+DEFINED_PHASES=compile configure install prepare pretend setup test
+DEPEND=dev-libs/gmp:= chez? ( dev-scheme/chez:=[threads] ) racket? ( dev-scheme/racket:=[threads] )
+DESCRIPTION=Purely functional programming language with first class types
+EAPI=8
+HOMEPAGE=https://idris-lang.org/
+INHERIT=check-reqs dot-a toolchain-funcs
+IUSE=+chez doc minimal racket test-full
+KEYWORDS=~amd64 ~x86
+LICENSE=BSD
+RDEPEND=dev-libs/gmp:= chez? ( dev-scheme/chez:=[threads] ) racket? ( dev-scheme/racket:=[threads] )
+REQUIRED_USE=^^ ( chez racket )
+RESTRICT=strip
+SLOT=0
+SRC_URI=https://github.com/idris-lang/Idris2/archive/v0.8.0.tar.gz -> idris2-0.8.0.tar.gz
+_eclasses_=check-reqs	12ab9d3fc16bfe1f87c6fb652324b57c	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	dot-a	e5200fe17cfd2ed6fa66edd80201763a
+_md5_=d7e865789ba9058a4eb6d000be102e24
