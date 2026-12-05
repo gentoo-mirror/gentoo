@@ -65,7 +65,8 @@ BDEPEND="
 # @DEFAULT_UNSET
 # @DESCRIPTION:
 # Used with USE=secureboot.  Should be set to the path of the private
-# key in PEM format to use, or a PKCS#11 URI.
+# key in PEM format to use, or a PKCS#11 URI.  With OpenSSL 4, PKCS#11
+# URIs require dev-libs/pkcs11-provider.
 # If unspecified the following locations are tried in order:
 # - /etc/portage/secureboot.pem
 # - /var/lib/sbctl/keys/db/db.{key,pem} (from app-crypt/sbctl)
@@ -85,10 +86,89 @@ BDEPEND="
 # Default if unset: sbsign
 : "${SECUREBOOT_SIGN_TOOL:=sbsign}"
 
+# @ECLASS_VARIABLE: SECUREBOOT_SIGN_GNUPGHOME
+# @USER_VARIABLE
+# @DEFAULT_UNSET
+# @DESCRIPTION:
+# Used with USE=secureboot and a PKCS#11 SECUREBOOT_SIGN_KEY provided
+# by a module that talks to gpg-agent, such as app-crypt/scute.  Can be
+# set to the GnuPG home directory of a gpg-agent that the user started
+# before the build.  The agent keeps the token unlocked, so the PIN is
+# only entered once instead of once per signing process.
+#
+# The eclass exports it as GNUPGHOME and allows writes to it in the
+# sandbox.  Signing in pkg_setup and src_install runs as root, so the
+# agent must be reachable for root, either by running it as root with
+# this home directory, or via an Assuan socket redirection file named
+# S.gpg-agent in this directory.  kernel-build.eclass also signs the
+# in-tree modules in src_test, which runs as the portage user with
+# FEATURES=userpriv; the agent must then be reachable for that user
+# too, and the directory writable by it, as gpgsm takes lock files
+# there.
+#
+# While the token is unlocked, any process that can reach the agent can
+# sign without entering the PIN.  scute also sends "SCD LEARN --force"
+# to the agent, which may rewrite the agent's card stubs, so a dedicated
+# agent is preferable to the user's own one.
+#
+# Default if unset: MODULES_SIGN_GNUPGHOME
+: "${SECUREBOOT_SIGN_GNUPGHOME:=${MODULES_SIGN_GNUPGHOME}}"
+
 if [[ -z ${_SECUREBOOT_ECLASS} ]]; then
 _SECUREBOOT_ECLASS=1
 
 inherit linux-info
+
+# @FUNCTION: _secureboot_check_keypair
+# @USAGE: <key> <cert>
+# @INTERNAL
+# @DESCRIPTION:
+# Check that <key>, a PEM file or PKCS#11 URI, and the PEM certificate
+# <cert> exist and belong together.  Compares public keys instead of
+# signing anything, which would cost a PIN or touch on a hardware token.
+_secureboot_check_keypair() {
+	local key=${1} cert=${2} key_args=() key_pub cert_pub
+
+	if [[ ${key} == pkcs11:* ]]; then
+		# OpenSSL 4 removed the ENGINE API
+		if has_version -b ">=dev-libs/openssl-4"; then
+			# Load default first: without a property query, OpenSSL uses
+			# the first registered implementation, and pkcs11-provider
+			# also offers digests if the PKCS#11 module does, which would
+			# route hashing through the module.
+			key_args=( -provider default -provider pkcs11 )
+		else
+			key_args=( -engine pkcs11 -inform ENGINE )
+		fi
+	else
+		# Without it, pkey also accepts DER, which signing tools reject
+		key_args=( -inform PEM )
+	fi
+
+	# Re-encode with the default provider only: pkcs11-provider exports
+	# PKCS#1 instead of SubjectPublicKeyInfo, and libp11's ENGINE may
+	# print diagnostics to stdout, which the PEM reader skips.
+	key_pub=$(openssl pkey "${key_args[@]}" -in "${key}" -pubout |
+		openssl pkey -pubin -pubout) || return 1
+	cert_pub=$(openssl x509 -inform PEM -in "${cert}" -noout -pubkey) || return 1
+	[[ ${key_pub} == "${cert_pub}" ]]
+}
+
+# @FUNCTION: _secureboot_setup_gnupghome
+# @USAGE: <variable name>
+# @INTERNAL
+# @DESCRIPTION:
+# If the named variable is set, export its value as GNUPGHOME and allow
+# writes to it in the sandbox, see SECUREBOOT_SIGN_GNUPGHOME.
+_secureboot_setup_gnupghome() {
+	local var=${1}
+	[[ -n ${!var} ]] || return 0
+
+	[[ -d ${!var} ]] || die "${var}=${!var} is not a directory"
+	export GNUPGHOME=${!var}
+	# gpgsm takes lock files there; carried over into later phases
+	addwrite "${GNUPGHOME}"
+}
 
 # @FUNCTION: secureboot_pkg_setup
 # @DESCRIPTION:
@@ -100,6 +180,8 @@ secureboot_pkg_setup() {
 	# If we are merging a binary then the files in this binary
 	# are already signed, no need to check the variables.
 	if [[ ${MERGE_TYPE} != binary ]]; then
+		_secureboot_setup_gnupghome SECUREBOOT_SIGN_GNUPGHOME
+
 		if [[ -z ${SECUREBOOT_SIGN_KEY} ]]; then
 			# No key specified, try some usual suspects
 			linux-info_pkg_setup
@@ -196,18 +278,8 @@ secureboot_pkg_setup() {
 		fi
 
 		# Sanity check: fail early if key/cert in DER format or does not exist
-		local openssl_args=(
-			-inform PEM -in "${SECUREBOOT_SIGN_CERT}"
-			-noout -nocert
-		)
-		if [[ ${SECUREBOOT_SIGN_KEY} == pkcs11:* ]]; then
-			openssl_args+=( -engine pkcs11 -keyform ENGINE -key "${SECUREBOOT_SIGN_KEY}" )
-		else
-			openssl_args+=( -keyform PEM -key "${SECUREBOOT_SIGN_KEY}" )
-		fi
-
-		openssl x509 "${openssl_args[@]}" ||
-			die "Secure Boot signing certificate or key not found or not PEM format."
+		_secureboot_check_keypair "${SECUREBOOT_SIGN_KEY}" "${SECUREBOOT_SIGN_CERT}" ||
+			die "Secure Boot signing certificate or key not found, not PEM format, or not matching."
 	fi
 }
 
@@ -243,7 +315,16 @@ secureboot_sign_efi_file() {
 					"--cert=${SECUREBOOT_SIGN_CERT}"
 				)
 				if [[ ${SECUREBOOT_SIGN_KEY} == pkcs11:* ]]; then
-					args+=( "--engine=pkcs11" )
+					# 0.9.5_p1 replaced --engine with --provider
+					if has_version -b ">=app-crypt/sbsigntools-0.9.5_p1"; then
+						# Upstream sbsign loads only the providers given,
+						# which disables the implicit default provider.
+						# Load it first, or pkcs11-provider may also
+						# take over hashing.
+						args+=( "--provider=default" "--provider=pkcs11" )
+					else
+						args+=( "--engine=pkcs11" )
+					fi
 				fi
 
 				"${EPREFIX}/usr/bin/sbsign" "${input_file}" "${args[@]}"
@@ -254,7 +335,12 @@ secureboot_sign_efi_file() {
 					"--certificate=${SECUREBOOT_SIGN_CERT}"
 				)
 				if [[ ${SECUREBOOT_SIGN_KEY} == pkcs11:* ]]; then
-					args+=( "--private-key-source=engine:pkcs11" )
+					# OpenSSL 4 removed the ENGINE API
+					if has_version -b ">=dev-libs/openssl-4"; then
+						args+=( "--private-key-source=provider:pkcs11" )
+					else
+						args+=( "--private-key-source=engine:pkcs11" )
+					fi
 				fi
 
 				"${EPREFIX}/usr/lib/systemd/systemd-sbsign" sign "${input_file}" "${args[@]}"

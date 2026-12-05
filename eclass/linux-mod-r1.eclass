@@ -236,6 +236,11 @@ fi
 # eclass unsets the variable after use to mitigate the issue (notably
 # for shared binary packages), but use this with care.
 #
+# With OpenSSL 3 and newer, sign-file loads PKCS#11 keys through the
+# "pkcs11" provider (dev-libs/pkcs11-provider) and ignores
+# KBUILD_SIGN_PIN for them.  Pass the PIN in the URI (pin-value= or
+# pin-source=) or in the provider configuration instead.
+#
 # Default if unset: kernel CONFIG_MODULE_SIG_KEY's value which itself
 # defaults to certs/signing_key.pem
 
@@ -248,6 +253,15 @@ fi
 # If path is relative (e.g. "certs/name.x509"), it is assumed to be
 # relative to the kernel build directory being used.
 : "${MODULES_SIGN_CERT:=certs/signing_key.x509}"
+
+# @ECLASS_VARIABLE: MODULES_SIGN_GNUPGHOME
+# @USER_VARIABLE
+# @DEFAULT_UNSET
+# @DESCRIPTION:
+# Used with USE=modules-sign and a PKCS#11 MODULES_SIGN_KEY provided by
+# a module that talks to gpg-agent, such as app-crypt/scute.  Can be set
+# to the GnuPG home directory of an already running gpg-agent, see
+# SECUREBOOT_SIGN_GNUPGHOME in secureboot.eclass for details.
 
 # @ECLASS_VARIABLE: MODULES_KERNEL_MAX
 # @DEFAULT_UNSET
@@ -783,6 +797,14 @@ _modules_prepare_sign() {
 		_modules_sign_die "the private key '${MODULES_SIGN_KEY}' was not found"
 	[[ -f ${MODULES_SIGN_CERT} ]] ||
 		_modules_sign_die "the public key certificate '${MODULES_SIGN_CERT}' was not found"
+
+	if [[ -n ${MODULES_SIGN_GNUPGHOME} ]]; then
+		[[ -d ${MODULES_SIGN_GNUPGHOME} ]] ||
+			_modules_sign_die "MODULES_SIGN_GNUPGHOME '${MODULES_SIGN_GNUPGHOME}' is not a directory"
+		export GNUPGHOME=${MODULES_SIGN_GNUPGHOME}
+		# gpgsm takes lock files there; carried over into later phases
+		addwrite "${GNUPGHOME}"
+	fi
 }
 
 # @FUNCTION: _modules_prepare_toolchain
