@@ -7,18 +7,23 @@ inherit go-env go-module
 
 DESCRIPTION="Tool for working with binary data (app-misc/jq for binary formats)"
 HOMEPAGE="https://github.com/wader/fq"
-SRC_URI="https://github.com/wader/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz"
-SRC_URI+=" https://dev.gentoo.org/~sam/distfiles/${CATEGORY}/${PN}/${P}-deps.tar.xz"
+SRC_URI="
+	https://github.com/wader/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz
+	https://github.com/gentoo-golang-dist/fq/releases/download/v${PV}/${P}-vendor.tar.xz
+"
 
 LICENSE="MIT BSD-2"
 # Dependent licenses
 LICENSE+=" BSD BSD-2 MIT"
 SLOT="0"
-KEYWORDS="amd64 ~arm ~arm64"
+KEYWORDS="~amd64 ~arm ~arm64"
 IUSE="test"
 RESTRICT="!test? ( test )"
 
-BDEPEND="test? ( dev-tcltk/expect )"
+BDEPEND="
+	>=dev-lang/go-1.25.0:=
+	test? ( dev-tcltk/expect )
+"
 
 src_unpack() {
 	default
@@ -33,7 +38,6 @@ src_prepare() {
 	default
 
 	# Don't unconditionally (and therefore twice) build tests
-	# TODO: upstream
 	sed -i -e 's/all: test fq/all: fq/' Makefile || die
 }
 
