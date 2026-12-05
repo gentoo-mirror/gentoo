@@ -15,6 +15,10 @@ S="${WORKDIR}/munt-${MY_P}/mt32emu"
 LICENSE="LGPL-2.1"
 SLOT="0"
 KEYWORDS="~amd64 ~ppc ~ppc64 ~x86"
+IUSE="test"
+RESTRICT="!test? ( test )"
+
+DEPEND="test? ( dev-cpp/doctest )"
 
 PATCHES=( "${FILESDIR}"/${PN}-2.6.1-docs.patch )
 
@@ -24,6 +28,7 @@ src_configure() {
 	local mycmakeargs=(
 		-DLIB_INSTALL_DIR="${libdir}"
 		-Dlibmt32emu_PKGCONFIG_INSTALL_PREFIX="${libdir}"
+		-DBUILD_TESTING=$(usex test)
 	)
 
 	cmake_src_configure
