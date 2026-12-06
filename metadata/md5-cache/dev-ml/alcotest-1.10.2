@@ -1,0 +1,16 @@
+BDEPEND=>=dev-ml/dune-3.17 dev-lang/ocaml dev-ml/dune
+DEFINED_PHASES=compile configure install test
+DEPEND=dev-ml/astring:= >=dev-ml/cmdliner-1.2:=[ocamlopt?] dev-ml/fmt:=[ocamlopt?] dev-ml/re:=[ocamlopt?] async? ( dev-ml/async:=[ocamlopt?] dev-ml/async_kernel:=[ocamlopt?] >=dev-ml/async_unix-0.15.0:=[ocamlopt?] dev-ml/base:=[ocamlopt?] >=dev-ml/core-0.15.0:=[ocamlopt?] >=dev-ml/core_unix-0.15.0:=[ocamlopt?] ) lwt? ( dev-ml/logs:=[lwt,ocamlopt?] dev-ml/lwt:=[ocamlopt?] ) mirage? ( dev-ml/duration:=[ocamlopt?] dev-ml/mirage-clock:=[ocamlopt?] ) dev-lang/ocaml:=[ocamlopt?] dev-ml/dune:=
+DESCRIPTION=A lightweight and colourful test framework
+EAPI=8
+HOMEPAGE=https://github.com/mirage/alcotest/
+INHERIT=dune
+IUSE=async lwt mirage +ocamlopt
+KEYWORDS=~amd64 ~arm ~arm64 ~ppc ~ppc64 ~x86
+LICENSE=ISC
+RDEPEND=dev-ml/astring:= >=dev-ml/cmdliner-1.2:=[ocamlopt?] dev-ml/fmt:=[ocamlopt?] dev-ml/re:=[ocamlopt?] async? ( dev-ml/async:=[ocamlopt?] dev-ml/async_kernel:=[ocamlopt?] >=dev-ml/async_unix-0.15.0:=[ocamlopt?] dev-ml/base:=[ocamlopt?] >=dev-ml/core-0.15.0:=[ocamlopt?] >=dev-ml/core_unix-0.15.0:=[ocamlopt?] ) lwt? ( dev-ml/logs:=[lwt,ocamlopt?] dev-ml/lwt:=[ocamlopt?] ) mirage? ( dev-ml/duration:=[ocamlopt?] dev-ml/mirage-clock:=[ocamlopt?] ) dev-lang/ocaml:=[ocamlopt?] dev-ml/dune:=
+REQUIRED_USE=mirage? ( lwt )
+SLOT=0/1.10.2
+SRC_URI=https://github.com/mirage/alcotest/archive/1.10.2.tar.gz -> alcotest-1.10.2.tar.gz
+_eclasses_=edob	357e125b8c5cad0deccb625e537ea831	edo	e472083829a6e7ff43a197cf536728a2	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	dune	44a9750279aef8579ebe983de0bf61e7
+_md5_=c44b27ab830a3e03fb0d4d8abd5f9fa6
