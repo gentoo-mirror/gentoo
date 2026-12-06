@@ -56,9 +56,12 @@ EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
 src_prepare() {
+	distutils-r1_src_prepare
+
 	# upstream lower bounds are meaningless
 	sed -i -e 's:>=[0-9.]*::' pyproject.toml || die
-	distutils-r1_src_prepare
+	# remove sbom nonsense
+	sed -i -e '/build\.hooks\.python-sbom/d' pyproject.toml || die
 }
 
 python_test() {
@@ -81,6 +84,8 @@ python_test() {
 	local EPYTEST_IGNORE=(
 		# requires devpi*
 		tests/test_provision.py
+		# requires tools/
+		tests/docs/test_manpage.py
 	)
 
 	local -x TMPDIR=/tmp
