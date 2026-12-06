@@ -5954,7 +5954,6 @@ net-fs/netatalk:shadow - Add shadow support
 net-fs/netatalk:ssl - Use dev-libs/openssl to provide DHX User Access Modules. These are not used with most recent versions of OS X and can be kept disabled without risks.
 net-fs/netatalk:tracker - Add support for spotlight like tracker
 net-fs/nfs-utils:junction - Enable NFS junction support in nfsref
-net-fs/nfs-utils:ldap - Add ldap support
 net-fs/nfs-utils:libmount - Link mount.nfs with libmount
 net-fs/nfs-utils:nfsdctl - Build 'nfsdctl' utility to control nfsd.
 net-fs/nfs-utils:nfsv3 - Enable support for NFSv2 and NFSv3
@@ -6046,10 +6045,11 @@ net-im/bitlbee:purple - Use libpurple instead of the built-in IM protocol suppor
 net-im/bitlbee:twitter - Enable Twitter protocol support
 net-im/coturn:mongodb - Enable support for the mongodb database
 net-im/coturn:redis - Enable support for the redis database
-net-im/dino:gpg - Enable OpenPGP encryption plugin
+net-im/dino:gpg - Enable OpenPGP encryption
 net-im/dino:http - Enable HTTP file upload plugin
 net-im/dino:notification-sound - notification sounds plugin
-net-im/dino:omemo - Enable OMEMO encryption plugin
+net-im/dino:omemo - Enable OMEMO encryption
+net-im/dino:openssl - Use dev-libs/openssl instead of net-libs/gnutls as crypto backend
 net-im/dino:rtp - Enable Audio/Video calls over XMPP using RTP
 net-im/ejabberd:captcha - Support for CAPTCHA Forms (XEP-158) on registration
 net-im/ejabberd:full-xml - Use XML features in XMPP stream (ex: CDATA), requires XML compliant clients
