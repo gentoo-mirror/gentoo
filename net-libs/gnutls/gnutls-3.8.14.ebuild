@@ -4,7 +4,7 @@
 EAPI=8
 
 VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/gnutls.asc
-inherit libtool multilib-minimal verify-sig
+inherit libtool linux-info multilib-minimal verify-sig
 
 DESCRIPTION="Secure communications library implementing the SSL, TLS and DTLS protocols"
 HOMEPAGE="https://www.gnutls.org/"
@@ -18,7 +18,7 @@ LICENSE="GPL-3 LGPL-2.1+"
 # <libgnutls.so number>.<libgnutlsxx.so number>
 SLOT="0/30.30"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
-IUSE="brotli +cxx dane doc examples +idn nls +openssl pkcs11 +post-quantum sslv2 sslv3"
+IUSE="brotli +cxx dane doc examples +idn ktls nls +openssl pkcs11 +post-quantum sslv2 sslv3"
 IUSE+=" systemtap static-libs test test-full +tls-heartbeat tools zlib zstd"
 REQUIRED_USE="test-full? ( cxx dane doc examples idn nls openssl pkcs11 tls-heartbeat tools )"
 RESTRICT="!test? ( test )"
@@ -39,6 +39,7 @@ RDEPEND="
 "
 DEPEND="
 	${RDEPEND}
+	test? ( >=dev-util/cmocka-1.0.1[${MULTILIB_USEDEP}] )
 	test-full? ( sys-libs/libseccomp )
 	systemtap? ( dev-debug/systemtap )
 "
@@ -68,11 +69,17 @@ QA_CONFIG_IMPL_DECL_SKIP=(
 	static_assert
 )
 
+pkg_setup() {
+	if use ktls ; then
+		CONFIG_CHECK="~TLS ~TLS_DEVICE"
+		ERROR_TLS="You will be unable to offload TLS to kernel because CONFIG_TLS is not set!"
+		ERROR_TLS_DEVICE="You will be unable to offload TLS to kernel because CONFIG_TLS_DEVICE is not set!"
+		linux-info_pkg_setup
+	fi
+}
+
 src_prepare() {
 	default
-
-	# bug #520818
-	export TZ=UTC
 
 	use doc && HTML_DOCS+=( doc/gnutls.html )
 
@@ -80,15 +87,6 @@ src_prepare() {
 	# confusingly ignoring our ca-certificates and more importantly
 	# fails to compile in certain configurations
 	sed -i -e 's/__APPLE__/__NO_APPLE__/' lib/system/certs.c || die
-
-	# Fails with some combinations of USE="brotli zlib zstd"
-	# https://gitlab.com/gnutls/gnutls/-/issues/1721
-	# https://gitlab.com/gnutls/gnutls/-/merge_requests/1980
-	cat <<-EOF > tests/system-override-compress-cert.sh || die
-	#!/bin/sh
-	exit 77
-	EOF
-	chmod +x tests/system-override-compress-cert.sh || die
 
 	elibtoolize
 }
@@ -126,6 +124,7 @@ multilib_src_configure() {
 		$(multilib_native_use_enable tools)
 		$(use_enable cxx)
 		$(use_enable dane libdane)
+		$(use_enable ktls)
 		$(use_enable nls)
 		$(use_enable openssl openssl-compatibility)
 		$(use_enable sslv2 ssl2-support)
