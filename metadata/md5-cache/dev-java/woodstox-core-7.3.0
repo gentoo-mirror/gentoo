@@ -1,0 +1,15 @@
+DEFINED_PHASES=compile install preinst prepare setup test
+DEPEND=dev-java/bnd-annotation:0 dev-java/msv:0 dev-java/osgi-core:0 dev-java/relaxng-datatype:0 dev-java/stax2-api:0 >=virtual/jdk-11:* dev-java/xsdlib:0 test? ( >=dev-java/asm-9.10.1:0 >=dev-java/byte-buddy-1.18.4:0 >=dev-java/mockito-5.21.0:0 ) >=dev-java/java-config-2.2.0-r3 source? ( app-arch/zip ) test? ( dev-java/junit:5 ) test? ( dev-java/junit:5 )
+DESCRIPTION=An XML processor that implements Stax (JSR-173), SAX2 and Stax2 APIs
+EAPI=9
+HOMEPAGE=https://github.com/FasterXML/woodstox
+INHERIT=java-pkg-2 java-pkg-simple junit5
+IUSE=doc source test
+KEYWORDS=~amd64 ~arm64 ~ppc64
+LICENSE=Apache-2.0
+RDEPEND=dev-java/bnd-annotation:0 dev-java/msv:0 dev-java/osgi-core:0 dev-java/relaxng-datatype:0 dev-java/stax2-api:0 >=virtual/jre-1.8:* >=dev-java/java-config-2.2.0-r3 source? ( app-arch/zip )
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/FasterXML/woodstox/archive/woodstox-core-7.3.0.tar.gz
+_eclasses_=java-utils-2	4fa0be92748bc228f31bd845d285d7f9	java-pkg-2	438c2725ea326202d7fc1eb31af76813	java-pkg-simple	e77da02b8784b3f0dab3a74228f7f82c	junit5	0858cedbc14b1e574952835f5ddc6ded
+_md5_=75d1ac16ce6b3f70c2e57080d64c047a
