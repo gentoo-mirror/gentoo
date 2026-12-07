@@ -1,0 +1,13 @@
+BDEPEND=virtual/pkgconfig doc? ( app-text/doxygen )
+DEFINED_PHASES=compile configure install
+DEPEND=>=app-pda/libimobiledevice-glue-1.3.0:= >=app-pda/libplist-2.3:= >=app-pda/libtatsu-1.0.3:= >=app-pda/libusbmuxd-2.0.2:= gnutls? ( dev-libs/libgcrypt:0 >=dev-libs/libtasn1-1.1 >=net-libs/gnutls-2.2.0 ) !gnutls? ( dev-libs/openssl:0= ) readline? ( sys-libs/readline:= )
+DESCRIPTION=Support library to communicate with Apple iPhone/iPod Touch devices
+EAPI=9
+HOMEPAGE=https://libimobiledevice.org/
+IUSE=doc gnutls readline
+KEYWORDS=~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~s390 ~x86
+LICENSE=GPL-2+ LGPL-2.1+
+RDEPEND=>=app-pda/libimobiledevice-glue-1.3.0:= >=app-pda/libplist-2.3:= >=app-pda/libtatsu-1.0.3:= >=app-pda/libusbmuxd-2.0.2:= gnutls? ( dev-libs/libgcrypt:0 >=dev-libs/libtasn1-1.1 >=net-libs/gnutls-2.2.0 ) !gnutls? ( dev-libs/openssl:0= ) readline? ( sys-libs/readline:= )
+SLOT=0/1.0-6
+SRC_URI=https://github.com/libimobiledevice/libimobiledevice/releases/download/1.4.0/libimobiledevice-1.4.0.tar.bz2
+_md5_=fd96abecb5a0323f1ff39b305e8c7859
