@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 eapi9-ver optfeature systemd
 
@@ -19,13 +19,17 @@ S=${WORKDIR}/${MY_P}
 
 LICENSE="GPL-3+"
 SLOT="0"
-KEYWORDS="~amd64 ~arm ~x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~x86"
+
+PATCHES=(
+	"${FILESDIR}"/0001-fix-not-working-skip-for-ldap3-dependency-on-import.patch
+)
 
 RDEPEND="
 	>=acct-user/radicale-0-r2
 	acct-group/radicale
 	dev-python/defusedxml[${PYTHON_USEDEP}]
-	dev-python/libpass[${PYTHON_USEDEP}]
+	>=dev-python/libpass-1.9.6[${PYTHON_USEDEP}]
 	dev-python/vobject[${PYTHON_USEDEP}]
 	sys-apps/util-linux
 "
@@ -37,6 +41,7 @@ BDEPEND="
 	)
 "
 
+EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
 RDIR=/var/lib/"${PN}"
@@ -96,4 +101,6 @@ pkg_postinst() {
 	optfeature "bcrypt password hashing" dev-python/bcrypt
 	optfeature "argon2 password hashing" dev-python/argon2-cffi
 	optfeature "PAM authentication" dev-python/python-pam
+	optfeature "HTTP server alternative" dev-python/cheroot
+	optfeature "HTTP server alternative" dev-python/hypercorn
 }
