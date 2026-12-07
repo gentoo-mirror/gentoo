@@ -19,7 +19,7 @@ SRC_URI="
 # Apache-2.0 for gcem
 LICENSE="Apache-2.0 LGPL-2.1+"
 SLOT="0/3"
-KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
+KEYWORDS="~amd64 ~arm64 ~ppc ~ppc64 ~x86"
 IUSE="alsa dbus debug doc ipv6 jack ladspa openmp oss pipewire portaudio pulseaudio +readline sdl +sndfile systemd threads"
 
 BDEPEND="
@@ -45,13 +45,12 @@ DEPEND="
 	sndfile? ( media-libs/libsndfile[${MULTILIB_USEDEP}] )
 	systemd? ( sys-apps/systemd )
 "
-RDEPEND="${DEPEND}"
+RDEPEND="
+	${DEPEND}
+	media-sound/fluid-soundfont
+"
 
 DOCS=( AUTHORS CONTRIBUTING.md README.md THANKS TODO doc/fluidsynth-v20-devdoc.txt )
-
-PATCHES=(
-	"${FILESDIR}"/${PN}-2.5.2-big-endian.patch
-)
 
 pkg_pretend() {
 	[[ ${MERGE_TYPE} != binary ]] && use openmp && tc-check-openmp
@@ -78,7 +77,6 @@ src_configure() {
 		-Denable-ipv6=$(usex ipv6)
 		-Denable-jack=$(usex jack)
 		-Denable-ladspa=$(usex ladspa)
-		-Denable-libinstpatch=OFF # deprecated
 		-Denable-midishare=OFF # http://midishare.sourceforge.net/
 		-Denable-network=ON
 		-Denable-openmp=$(usex openmp)
