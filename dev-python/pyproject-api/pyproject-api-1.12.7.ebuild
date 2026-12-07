@@ -23,6 +23,7 @@ RDEPEND="
 	>=dev-python/packaging-26.3[${PYTHON_USEDEP}]
 "
 BDEPEND="
+	>=dev-python/hatch-fancy-pypi-readme-25.1[${PYTHON_USEDEP}]
 	>=dev-python/hatch-vcs-0.3.0[${PYTHON_USEDEP}]
 	test? (
 		>=dev-python/setuptools-70.1.0[${PYTHON_USEDEP}]
@@ -32,3 +33,9 @@ BDEPEND="
 
 EPYTEST_PLUGINS=( pytest-mock )
 distutils_enable_tests pytest
+
+src_prepare() {
+	distutils-r1_src_prepare
+
+	sed -i -e '/build\.hooks\.python-sbom/d' pyproject.toml || die
+}

@@ -17,7 +17,7 @@ HOMEPAGE="
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="amd64 arm64 ~x86"
+KEYWORDS="~amd64 ~arm64 ~x86"
 
 RDEPEND="
 	dev-python/typing-extensions[${PYTHON_USEDEP}]
@@ -26,18 +26,22 @@ RDEPEND="
 EPYTEST_PLUGINS=( pytest-asyncio )
 distutils_enable_tests pytest
 
-EPYTEST_IGNORE=(
-	docs
-	_python_utils_tests/test_logger.py
-	python_utils/loguru.py
-)
-
-EPYTEST_DESELECT=(
-	# fragile
-	_python_utils_tests/test_time.py::test_timeout_generator
-)
-
 python_prepare_all() {
 	sed -i -e '/--cov/d' pyproject.toml || die
 	distutils-r1_python_prepare_all
+}
+
+python_test() {
+	local EPYTEST_IGNORE=(
+		docs
+		_python_utils_tests/test_logger.py
+		python_utils/loguru.py
+	)
+
+	local EPYTEST_DESELECT=(
+		# fragile
+		_python_utils_tests/test_time.py::test_timeout_generator
+	)
+
+	epytest -s
 }
