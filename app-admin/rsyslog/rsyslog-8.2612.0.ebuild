@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{13..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 
 inherit autotools flag-o-matic linux-info python-any-r1 systemd
 
@@ -13,13 +13,11 @@ HOMEPAGE="https://www.rsyslog.com/
 
 if [[ "${PV}" == *9999* ]] ; then
 	EGIT_REPO_URI="https://github.com/rsyslog/${PN}"
-
 	inherit git-r3
 else
 	SRC_URI="https://github.com/${PN}/${PN}/archive/refs/tags/v${PV}.tar.gz
 		-> ${P}.gh.tar.gz"
-
-	KEYWORDS="~amd64 arm arm64 ~hppa ~ppc64 ~riscv ~x86"
+	KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~ppc64 ~riscv ~x86"
 fi
 
 LICENSE="GPL-3 LGPL-3 Apache-2.0"
@@ -441,7 +439,6 @@ pkg_config() {
 			--load-ca-privkey "${CERTDIR}/${PN}_ca.privkey.pem" \
 			--template "${T}/${PF}.$$" &>/dev/null
 		chmod 400 "${CERTDIR}/${PN}_${CN}.cert.pem"
-
 	else
 		einfo "Found existing ${CERTDIR}/${PN}_ca.cert.pem, skipping CA and SERVER creation."
 	fi
