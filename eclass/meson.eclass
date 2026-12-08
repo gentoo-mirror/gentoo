@@ -44,15 +44,38 @@ _MESON_ECLASS=1
 inherit flag-o-matic multiprocessing ninja-utils python-utils-r1 sysroot toolchain-funcs
 [[ ${EAPI} != 7 ]] && inherit rust-toolchain
 
-BDEPEND=">=dev-build/meson-1.2.3
-	${NINJA_DEPEND}
-"
+# @ECLASS_VARIABLE: _MESON_MIN_ECLASS_VER
+# @INTERNAL
+# @DESCRIPTION:
+# lowest version of meson supported by eclass
+_MESON_MIN_ECLASS_VER=1.2.3
+
+# @ECLASS_VARIABLE: MESON_MIN_VER
+# @PRE_INHERIT
+# @DEFAULT_UNSET
+# @DESCRIPTION:
+# Lowest Meson version supported by the package.
 
 # @ECLASS_VARIABLE: BUILD_DIR
 # @DEFAULT_UNSET
 # @DESCRIPTION:
 # Build directory, location where all generated files should be placed.
 # If this isn't set, it defaults to ${WORKDIR}/${P}-build.
+
+# @ECLASS_VARIABLE: MESON_BACKEND
+# @PRE_INHERIT
+# @DESCRIPTION:
+# Meson backend generator to use. Must be either "ninja" or "none". The latter
+# can be used if the ebuild has no effective src_compile (zero build edges).
+: "${MESON_BACKEND:=ninja}"
+
+# @ECLASS_VARIABLE: MESON_USE_PKGCONFIG
+# @PRE_INHERIT
+# @DESCRIPTION:
+# Meson packages typically use pkg-config almost exclusively for dependency
+# lookup. By default, add virtual/pkgconfig to BDEPEND. Set to "NO" to disable
+# if a package does not have any dependencies to look up.
+: "${MESON_USE_PKGCONFIG:=YES}"
 
 # @ECLASS_VARIABLE: MESON_VERBOSE
 # @USER_VARIABLE
@@ -93,6 +116,42 @@ BDEPEND=">=dev-build/meson-1.2.3
 # @DEFAULT_UNSET
 # @DESCRIPTION:
 # Array of tests that should be skipped.
+
+_meson_set_globals() {
+	debug-print-function ${FUNCNAME} "$@"
+
+	local ninjadep= pkgconfigdep=
+
+	if [[ -n ${MESON_MIN_VER} ]]; then
+		if ver_test "${_MESON_MIN_ECLASS_VER}" -gt "${MESON_MIN_VER}"; then
+			eqawarn "\${MESON_MIN_VER} is not greater than ${_MESON_MIN_ECLASS_VER}, using eclass defaults"
+			MESON_MIN_VER="${_MESON_MIN_ECLASS_VER}"
+		fi
+	else
+		MESON_MIN_VER="${_MESON_MIN_ECLASS_VER}"
+	fi
+
+	case ${MESON_BACKEND} in
+		ninja) ninjadep="${NINJA_DEPEND}" ;;
+		none) ;;
+		*) die "invalid MESON_BACKEND value '${MESON_BACKEND}' (permitted values are 'ninja' and 'none')";;
+	esac
+
+	case ${MESON_USE_PKGCONFIG} in
+		YES) pkgconfigdep="virtual/pkgconfig" ;;
+		NO) ;;
+		*) die "invalid MESON_USE_PKGCONFIG value '${MESON_USE_PKGCONFIG}' (permitted values are 'YES' and 'NO')";;
+	esac
+
+
+	BDEPEND="
+		>=dev-build/meson-${MESON_MIN_VER}
+		${ninjadep}
+		${pkgconfigdep}
+	"
+}
+_meson_set_globals
+unset -f _meson_set_globals
 
 # @FUNCTION: _meson_format_array
 # @INTERNAL
@@ -461,6 +520,19 @@ setup_meson_src_configure() {
 		"${ltoflags[@]}"
 	)
 
+	if [[ ${MESON_BACKEND} != ninja ]]; then
+		# Nondefault backend, so override it. In theory we could also skip
+		# setting up toolchain files, since the purpose of the *none* backend
+		# (the only other one currently supported) is for packages that have no
+		# compile phase (e.g. pure data install).  However this would make
+		# MESONARGS much more complicated to generate, and only affects
+		# *redundancy* of C/C++ settings. We still need pkgconfig, cross
+		# definitions, and even specifying compilers in case configure-time
+		# probes are used to layout a configure_file output for copying to
+		# ${D}, so probably not worth it.
+		MESONARGS+=( -Dbackend="${MESON_BACKEND}" )
+	fi
+
 	if [[ -n ${EMESON_BUILDTYPE} ]]; then
 		MESONARGS+=( -Dbuildtype="${EMESON_BUILDTYPE}" )
 	fi
@@ -491,6 +563,15 @@ setup_meson_src_configure() {
 	# https://bugs.gentoo.org/721786
 	export BOOST_INCLUDEDIR="${BOOST_INCLUDEDIR-${ESYSROOT}/usr/include}"
 	export BOOST_LIBRARYDIR="${BOOST_LIBRARYDIR-${ESYSROOT}/usr/$(get_libdir)}"
+
+	if has_version -b ">=dev-build/meson-1.12.2"; then
+		local meson_minimum=$(meson introspect --minimum-meson-version "${EMESON_SOURCE:-${S}}/meson.build")
+		if [[ -n ${meson_minimum} ]] && ver_test "${meson_minimum}" -gt "${MESON_MIN_VER}"; then
+			eqawarn "QA Notice: dev-build/meson required version is ${MESON_MIN_VER} but meson.build uses ${meson_minimum}."
+			eqawarn
+			eqawarn "This requires MESON_MIN_VER=\"${meson_minimum}\"."
+		fi
+	fi
 }
 
 # @FUNCTION: meson_src_configure
@@ -538,6 +619,11 @@ meson_src_configure() {
 # This is the meson_src_compile function.
 meson_src_compile() {
 	debug-print-function ${FUNCNAME} "$@"
+
+	if [[ ${MESON_BACKEND} = none ]]; then
+		# no build.ninja has been generated
+		return
+	fi
 
 	pushd "${BUILD_DIR}" > /dev/null || die
 

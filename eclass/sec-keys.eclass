@@ -63,7 +63,8 @@ inherit eapi9-pipestatus edo
 #  - manual -- do not add to SRC_URI, the ebuild will provide a custom
 #    download location
 _sec_keys_set_globals() {
-	local key fingerprint name loc locations=() remote
+	local -A name_loc_fpr=()
+	local key key_id fingerprint name loc locations=() remote
 
 	for key in "${SEC_KEYS_VALIDPGPKEYS[@]}"; do
 		fingerprint=${key%%:*}
@@ -80,6 +81,23 @@ _sec_keys_set_globals() {
 				manual) continue;;
 				*) die "${ECLASS}: unknown PGP key remote: ${loc}";;
 			esac
+
+			# github remote depends only on the user name. Other remotes include the
+			# fingerprint in the URL, so prevent multiple fingerprints from mapping
+			# to the same output file.
+			key_id="${name}:${loc}"
+			case ${loc} in
+				gentoo|openpgp|ubuntu)
+					if [[ -v "name_loc_fpr[${key_id}]" ]] &&
+						[[ ${name_loc_fpr["${key_id}"]} != "${fingerprint}" ]]
+					then
+						die "${ECLASS}: ${key_id} maps to multiple fingerprints: " \
+							"${name_loc_fpr["${key_id}"]} and ${fingerprint}"
+					fi
+					name_loc_fpr["${key_id}"]=${fingerprint}
+					;;
+			esac
+
 			SRC_URI+="
 				${remote} -> openpgp-keys-${name}-${loc}-${PV}.asc
 			"
@@ -128,8 +146,16 @@ sec-keys_src_compile() {
 	no-secmem-warning
 	EOF
 
+	# Disable the usage of gpg-agent. Public keys do not need gpg-agent,
+	# but gpg --import contacts it, and the agent fails if its socket path
+	# in GNUPGHOME is too long (e.g., because of a non-standard
+	# PORTAGE_TMPDIR).  Fix this by invoking gpg with --no-autostart and
+	# redirect the socket to a path that cannot exist, so connecting fails
+	# cleanly rather than with "File name too long".
+	printf '%%Assuan%%\nsocket=/dev/null/S.gpg-agent\n' > "${GNUPGHOME}"/S.gpg-agent || die
+
 	pushd "${DISTDIR}" >/dev/null || die
-	gpg --import ${A} || die
+	gpg --no-autostart --import ${A} || die
 	popd >/dev/null || die
 
 	local line imported_keys=() found=0
@@ -184,7 +210,7 @@ sec-keys_src_test() {
 	for key in "${SEC_KEYS_VALIDPGPKEYS[@]}"; do
 		if [[ ${key##*:} = *github* ]]; then
 			name=${key#*:}; name=${name%%:*}
-			wget -qO- https://github.com/${name}.gpg | gpg --import
+			wget -qO- https://github.com/${name}.gpg | gpg --no-autostart --import
 			pipestatus || die
 		fi
 	done
