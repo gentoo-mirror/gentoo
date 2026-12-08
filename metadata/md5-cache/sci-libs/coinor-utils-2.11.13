@@ -1,0 +1,16 @@
+BDEPEND=virtual/fortran virtual/pkgconfig doc? ( app-text/doxygen[dot] ) test? ( sci-libs/coinor-sample )
+DEFINED_PHASES=compile configure install prepare test
+DEPEND=sys-libs/readline:0= blas? ( virtual/blas ) bzip2? ( app-arch/bzip2 ) glpk? ( sci-mathematics/glpk:= ) lapack? ( virtual/lapack ) zlib? ( virtual/zlib )
+DESCRIPTION=COIN-OR Matrix, Vector and other utility classes
+EAPI=9
+HOMEPAGE=https://github.com/coin-or/CoinUtils/
+INHERIT=toolchain-funcs
+IUSE=bzip2 doc glpk blas lapack static-libs test zlib
+KEYWORDS=~amd64 ~loong ~riscv ~x86
+LICENSE=EPL-1.0
+RDEPEND=sys-libs/readline:0= blas? ( virtual/blas ) bzip2? ( app-arch/bzip2 ) glpk? ( sci-mathematics/glpk:= ) lapack? ( virtual/lapack ) zlib? ( virtual/zlib )
+RESTRICT=!test? ( test )
+SLOT=0/3
+SRC_URI=https://github.com/coin-or/CoinUtils/archive/releases/2.11.13.tar.gz -> coinor-utils-2.11.13.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
+_md5_=2cfb91715f91bf015a18e435ff1c4309
