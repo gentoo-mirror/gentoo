@@ -16,12 +16,13 @@ SRC_URI="
 "
 
 LICENSE="BSD"
-SLOT="0/9"
+SLOT="0/10"
 KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 IUSE="test +zlib +zstd"
 REQUIRED_USE="test? ( zlib zstd )"
 RESTRICT="!test? ( test )"
 
+# TODO: package zfp (https://github.com/llnl/zfp)
 DEPEND="
 	>=app-arch/lz4-1.7.5:=
 	zlib? ( virtual/zlib:= )
