@@ -3,7 +3,8 @@
 
 EAPI=8
 
-ECM_HANDBOOK="forceoptional"
+PATCHSET="${P}-patchset"
+ECM_HANDBOOK="true"
 ECM_TEST="forceoptional"
 KFMIN=6.16.0
 QTMIN=6.9.3
@@ -14,6 +15,7 @@ HOMEPAGE="https://calligra.org/components/plan/"
 
 if [[ ${KDE_BUILD_TYPE} == release ]]; then
 	SRC_URI="mirror://kde/stable/calligraplan/${P}.tar.xz"
+	SRC_URI+=" https://dev.gentoo.org/~asturm/distfiles/kde/${PATCHSET}.tar.xz"
 	KEYWORDS="~amd64"
 fi
 
@@ -21,7 +23,7 @@ LICENSE="GPL-2"
 SLOT="0"
 IUSE="activities +holidays kwallet"
 
-DEPEND="
+COMMON_DEPEND="
 	dev-lang/perl
 	>=dev-libs/kdiagram-3.0.1:6
 	>=dev-qt/qtbase-${QTMIN}:6[dbus,gui,widgets,xml]
@@ -50,14 +52,20 @@ DEPEND="
 	activities? ( kde-plasma/plasma-activities:6 )
 	holidays? ( >=kde-frameworks/kholidays-${KFMIN}:6 )
 	kwallet? (
-		>=app-crypt/qca-2.3.7:2[qt6(+)]
+		>=app-crypt/qca-2.3.10-r1:2
 		>=kde-frameworks/kwallet-${KFMIN}:6
 	)
 "
-RDEPEND="${DEPEND}
+DEPEND="${COMMON_DEPEND}
+	>=kde-frameworks/threadweaver-${KFMIN}:6
+"
+RDEPEND="${COMMON_DEPEND}
 	!${CATEGORY}/${PN}:6
 	>=dev-qt/qtsvg-${QTMIN}:6
 "
+PATCHES=(
+	"${WORKDIR}/${PATCHSET}" # in git master
+)
 
 CMAKE_SKIP_TESTS=( plan-schedulers-tj-TaskJugglerTester ) # segfaults/permissions
 
@@ -67,6 +75,7 @@ src_configure() {
 		$(cmake_use_find_package holidays KF6Holidays)
 		$(cmake_use_find_package kwallet Qca-qt6)
 		$(cmake_use_find_package kwallet KF6Wallet)
+		-DWITH_KF6DocTools=$(usex handbook)
 	)
 	# Qt6DBus can't be disabled because of KF6DBusAddons dependency
 
