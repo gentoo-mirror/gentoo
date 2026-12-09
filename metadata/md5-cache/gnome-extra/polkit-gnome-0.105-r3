@@ -1,0 +1,14 @@
+BDEPEND=dev-util/intltool virtual/pkgconfig sys-devel/gettext app-arch/xz-utils
+DEFINED_PHASES=install postinst
+DEPEND=>=dev-libs/glib-2.30 >=sys-auth/polkit-0.102 x11-libs/gtk+:3
+DESCRIPTION=D-Bus session bus service that is used to bring up authentication dialogs
+EAPI=8
+HOMEPAGE=https://gitlab.freedesktop.org/polkit/polkit/
+INHERIT=gnome.org pkagent-autostart
+KEYWORDS=~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~sparc ~x86
+LICENSE=LGPL-2
+RDEPEND=>=dev-libs/glib-2.30 >=sys-auth/polkit-0.102 x11-libs/gtk+:3
+SLOT=0
+SRC_URI=mirror://gnome/sources/polkit-gnome/0.105/polkit-gnome-0.105.tar.xz
+_eclasses_=gnome.org	e1b4f392dbfedfb8974b71b017937f08	pkagent-autostart	37c9c2a6fb4f6144e0945ba111eb6d69
+_md5_=7bed7a12d3bec5f1282ce135f95e0e14
