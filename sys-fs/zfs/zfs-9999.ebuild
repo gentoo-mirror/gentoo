@@ -15,8 +15,8 @@ PYTHON_COMPAT=( python3_{11..15} )
 MODULES_INITRAMFS_IUSE=+initramfs
 MODULES_OPTIONAL_IUSE=+modules
 
-inherit autotools bash-completion-r1 distutils-r1 flag-o-matic linux-info
-inherit linux-mod-r1 multiprocessing pam systemd udev usr-ldscript
+inherit autotools distutils-r1 flag-o-matic linux-mod-r1
+inherit multiprocessing pam shell-completion systemd udev usr-ldscript
 
 DESCRIPTION="Linux kernel module and userland utilities for ZFS"
 HOMEPAGE="https://github.com/openzfs/zfs"
@@ -223,11 +223,11 @@ src_prepare() {
 	default
 	libsoversion_check
 
+	# strip forced -Werror, #904378, #926645, #976056
+	sed -i -e '/DEBUG_CFLAGS=/s/-Werror//' config/zfs-build.m4 || die
+
 	# Run unconditionally (bug #792627)
 	eautoreconf
-
-	# strip forced -Werror, #904378
-	sed -i '/BUILD_FREEBSD_TRUE/s/-Werror //g' Makefile.in || die
 
 	if [[ ${PV} != "9999" ]]; then
 		# Set revision number
