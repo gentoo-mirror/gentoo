@@ -7,14 +7,14 @@ inherit linux-info optfeature
 
 if [[ ${PV} == 9999 ]] ; then
 	inherit git-r3
-	EGIT_REPO_URI="https://github.com/dell/dkms"
+	EGIT_REPO_URI="https://github.com/dkms-project/dkms"
 else
-	SRC_URI="https://github.com/dell/dkms/archive/v${PV}.tar.gz -> ${P}.tar.gz"
-	KEYWORDS="amd64 arm64 ~riscv x86"
+	SRC_URI="https://github.com/dkms-project/dkms/archive/v${PV}.tar.gz -> ${P}.tar.gz"
+	KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~riscv ~x86"
 fi
 
 DESCRIPTION="Dynamic Kernel Module Support"
-HOMEPAGE="https://github.com/dell/dkms"
+HOMEPAGE="https://github.com/dkms-project/dkms"
 
 LICENSE="GPL-2"
 SLOT="0"
