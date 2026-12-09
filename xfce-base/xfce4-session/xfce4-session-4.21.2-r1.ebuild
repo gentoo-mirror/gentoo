@@ -30,7 +30,10 @@ DEPEND="
 	>=xfce-base/libxfce4windowing-4.19.2:=
 	>=xfce-base/xfconf-4.18.0:=
 	introspection? ( >=dev-libs/gobject-introspection-1.72.0:= )
-	policykit? ( >=sys-auth/polkit-0.102 )
+	policykit? (
+		>=sys-auth/polkit-0.102
+		xfce-base/xfce4-polkit
+	)
 	wayland? (
 		>=dev-libs/wayland-1.23
 		>=gui-libs/gtk-layer-shell-0.7.0
