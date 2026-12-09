@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_SINGLE_IMPL=yes
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 
@@ -26,5 +26,10 @@ RDEPEND="
 		>=dev-python/urwid-2.1.2[${PYTHON_USEDEP}]
 	')
 "
+
+PATCHES=(
+	# https://github.com/vit-project/vit/commit/77488c964d378854c2926c19586656292a5f1659
+	"${FILESDIR}"/${P}-urwid-5.1.patch
+)
 
 distutils_enable_tests pytest
