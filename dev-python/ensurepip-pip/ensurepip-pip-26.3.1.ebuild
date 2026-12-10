@@ -156,6 +156,8 @@ python_test() {
 		tests/functional/test_build_env.py::test_build_env_isolation[venv-inprocess]
 		tests/functional/test_build_env.py::test_build_env_isolation[venv-subprocess]
 		tests/functional/test_install_config.py::test_build_dependency_install_uses_same_keyring_as_root[legacy-isolation]
+		# requires rich wheel
+		'tests/functional/test_install.py::test_dynamic_imports_respect_install_guard[debundled]'
 	)
 	local EPYTEST_IGNORE=(
 		# from upstream options

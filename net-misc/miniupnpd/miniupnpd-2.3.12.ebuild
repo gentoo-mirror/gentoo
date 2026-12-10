@@ -24,12 +24,14 @@ KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 IUSE="+leasefile igd2 ipv6 nftables pcp-peer portinuse strict"
 
 RDEPEND="
-	dev-libs/gmp:0=
 	sys-apps/util-linux:=
-	dev-libs/openssl:0=
+	sys-libs/libcap-ng
+	igd2? (
+		dev-libs/openssl:0=
+	)
 	!nftables? (
-		>=net-firewall/iptables-1.4.6:0=[ipv6(+)?]
-		net-libs/libnfnetlink:=
+		>=net-firewall/iptables-1.4.6:=[ipv6(+)?]
+		net-libs/libnetfilter_conntrack
 		net-libs/libmnl:=
 	)
 	nftables? (
@@ -44,6 +46,7 @@ DEPEND="
 "
 BDEPEND="
 	sys-apps/lsb-release
+	virtual/pkgconfig
 	verify-sig? ( sec-keys/openpgp-keys-miniupnp )
 "
 
@@ -60,6 +63,7 @@ src_configure() {
 	local opts=(
 		--vendorcfg
 		$(usex igd2 '--igd2' '')
+		$(usex igd2 '--https' '')
 		$(usex ipv6 '--ipv6' '')
 		$(usex leasefile '--leasefile' '')
 		$(usex portinuse '--portinuse' '')
