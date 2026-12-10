@@ -1,14 +1,14 @@
-BDEPEND=virtual/pkgconfig virtual/pkgconfig >=dev-vcs/git-1.8.2.1[curl]
+BDEPEND=virtual/pkgconfig sqlite? ( dev-db/sqlite:3 ) virtual/pkgconfig >=dev-vcs/git-1.8.2.1[curl]
 DEFINED_PHASES=configure install postinst unpack
-DEPEND=>dev-libs/libevent-2.1.8:=[ssl] dev-libs/openssl:= mongodb? ( dev-libs/libbson dev-libs/mongo-c-driver ) mysql? ( dev-db/mysql-connector-c:= ) postgres? ( dev-db/postgresql:* ) redis? ( dev-libs/hiredis:= ) sqlite? ( dev-db/sqlite:3 )
+DEPEND=>dev-libs/libevent-2.1.8-r0:=[ssl] dev-libs/openssl:= mongodb? ( dev-libs/libbson dev-libs/mongo-c-driver ) mysql? ( dev-db/mysql-connector-c:= ) postgres? ( dev-db/postgresql:* ) prometheus? ( net-libs/libmicrohttpd:= ) redis? ( dev-libs/hiredis:=[ssl] ) sqlite? ( dev-db/sqlite:3 ) systemd? ( sys-apps/systemd:= ) sctp? ( net-misc/lksctp-tools )
 DESCRIPTION=coturn TURN server project
 EAPI=8
 HOMEPAGE=https://github.com/coturn/coturn
 INHERIT=toolchain-funcs systemd tmpfiles git-r3
-IUSE=mongodb mysql postgres redis sqlite
+IUSE=mongodb mysql postgres prometheus redis sctp sqlite systemd
 LICENSE=BSD
 PROPERTIES=live
-RDEPEND=>dev-libs/libevent-2.1.8:=[ssl] dev-libs/openssl:= mongodb? ( dev-libs/libbson dev-libs/mongo-c-driver ) mysql? ( dev-db/mysql-connector-c:= ) postgres? ( dev-db/postgresql:* ) redis? ( dev-libs/hiredis:= ) sqlite? ( dev-db/sqlite:3 ) acct-group/turnserver acct-user/turnserver virtual/tmpfiles
+RDEPEND=>dev-libs/libevent-2.1.8-r0:=[ssl] dev-libs/openssl:= mongodb? ( dev-libs/libbson dev-libs/mongo-c-driver ) mysql? ( dev-db/mysql-connector-c:= ) postgres? ( dev-db/postgresql:* ) prometheus? ( net-libs/libmicrohttpd:= ) redis? ( dev-libs/hiredis:=[ssl] ) sqlite? ( dev-db/sqlite:3 ) systemd? ( sys-apps/systemd:= ) acct-group/turnserver acct-user/turnserver virtual/tmpfiles
 SLOT=0
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	systemd	a964c0cbe818b5729da1dbfcee5be861	tmpfiles	e0b49bcd7a0daea941c0fbe4cb35ff4e	git-r3	989af4eb6ad3debdfcccb7cdedf6fd39
-_md5_=d645a02e0740852c97f1fd2a875e7cfe
+_md5_=5acdf373be74358e1d12eac1af961231

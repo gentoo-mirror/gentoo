@@ -1,0 +1,15 @@
+BDEPEND=virtual/pkgconfig sqlite? ( dev-db/sqlite:3 ) virtual/pkgconfig
+DEFINED_PHASES=configure install postinst preinst
+DEPEND=>dev-libs/libevent-2.1.8-r0:=[ssl] >=dev-libs/openssl-3:= mongodb? ( dev-libs/libbson dev-libs/mongo-c-driver ) mysql? ( dev-db/mysql-connector-c:= ) postgres? ( dev-db/postgresql:* ) prometheus? ( net-libs/libmicrohttpd:= ) redis? ( dev-libs/hiredis:=[ssl] ) sqlite? ( dev-db/sqlite:3 ) systemd? ( sys-apps/systemd:= ) sctp? ( net-misc/lksctp-tools )
+DESCRIPTION=coturn TURN server project
+EAPI=8
+HOMEPAGE=https://github.com/coturn/coturn
+INHERIT=greadme toolchain-funcs systemd tmpfiles
+IUSE=mongodb mysql postgres prometheus redis sctp sqlite systemd
+KEYWORDS=~amd64 ~arm64 ~x86
+LICENSE=BSD
+RDEPEND=>dev-libs/libevent-2.1.8-r0:=[ssl] >=dev-libs/openssl-3:= mongodb? ( dev-libs/libbson dev-libs/mongo-c-driver ) mysql? ( dev-db/mysql-connector-c:= ) postgres? ( dev-db/postgresql:* ) prometheus? ( net-libs/libmicrohttpd:= ) redis? ( dev-libs/hiredis:=[ssl] ) sqlite? ( dev-db/sqlite:3 ) systemd? ( sys-apps/systemd:= ) acct-user/turnserver virtual/tmpfiles
+SLOT=0
+SRC_URI=https://github.com/coturn/coturn/archive/4.19.2.tar.gz -> coturn-4.19.2.tar.gz
+_eclasses_=eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	greadme	97db08517f5884d208c65bf80a547e93	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	systemd	a964c0cbe818b5729da1dbfcee5be861	tmpfiles	e0b49bcd7a0daea941c0fbe4cb35ff4e
+_md5_=cce652c674c59ba1a3e70164a4c02e40
