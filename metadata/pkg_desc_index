@@ -938,7 +938,7 @@ app-admin/cancd 0.1.0-r6: CA NetConsole Daemon receives output from the Linux ne
 app-admin/ccze 0.2.1-r5: A flexible and fast logfile colorizer
 app-admin/cdist 7.0.0-r1: A usable configuration management system
 app-admin/checksec 2.7.1-r1 2.7.1-r2: Tool to check properties of executables (e.g. ASLR/PIE, RELRO, PaX, Canaries)
-app-admin/chipass 2026.09.0 2026.11.1 2026.11.2: A slop-free, Qt6 secure password manager
+app-admin/chipass 2026.11.2: A slop-free, Qt6 secure password manager
 app-admin/chroot_safe 1.4-r1: Chroot any dynamically linked application in a safe and sane manner
 app-admin/chrootuid 1.3-r2: Run a network service at low privilege level and restricted file system access
 app-admin/chrpath 0.16-r1 0.18: Chrpath can modify the rpath and runpath of ELF executables
@@ -3988,7 +3988,7 @@ dev-cpp/prometheus-cpp 1.2.4: Prometheus Client Library for Modern C++
 dev-cpp/pystring 1.1.4-r1 1.1.4-r2: C++ functions matching the interface and behavior of python string methods
 dev-cpp/random123 1.14.0: library of counter-based random number generators (CBRNGs)
 dev-cpp/range-v3 0.12.0-r1: Range library for C++14/17/20, basis for C++20's std::ranges
-dev-cpp/rapidfuzz-cpp 3.3.4 3.3.5: Rapid fuzzy string matching in C++
+dev-cpp/rapidfuzz-cpp 3.3.4 3.3.5 3.4.0: Rapid fuzzy string matching in C++
 dev-cpp/rapidyaml 0.12.1 0.15.2: Library to parse and emit YAML, and do it fast
 dev-cpp/robin-map 1.3.0 1.4.0-r1 1.4.1 9999: C++ fast hash map and hash set using robin hood hashing
 dev-cpp/scitokens-cpp 1.4.1: C++ implementation of the SciTokens library with a C library interface
@@ -8338,7 +8338,7 @@ dev-python/asteval 1.0.10: Evaluator of Python expression using ast module
 dev-python/astor 0.8.1-r2: Read/rewrite/write Python ASTs
 dev-python/astroid 4.3.4 4.4.0 4.4.1: Abstract Syntax Tree for logilab packages
 dev-python/asttokens 3.0.2: Annotate Python AST trees with source text and token information
-dev-python/async-lru 2.4.0: Simple lru_cache for asyncio
+dev-python/async-lru 2.4.0 2.5.0: Simple lru_cache for asyncio
 dev-python/async-timeout 5.0.1: Timeout context manager for asyncio programs
 dev-python/asyncssh 2.24.1 2.24.2: Asynchronous SSHv2 client and server library
 dev-python/asyncstdlib 3.14.0: The missing async toolbox
@@ -8404,7 +8404,7 @@ dev-python/brotlicffi 1.2.1.0: Python binding to the Brotli library
 dev-python/btrfs 15: Python module to inspect btrfs filesystems
 dev-python/btrfsutil 7.3: Library for managing Btrfs filesystems
 dev-python/build 1.6.1: A simple, correct PEP517 package builder
-dev-python/cachebox 6.2.10 6.2.11: The fastest memoizing and caching Python library written in Rust
+dev-python/cachebox 6.2.10 6.2.11 6.2.12: The fastest memoizing and caching Python library written in Rust
 dev-python/cachecontrol 0.14.3 0.15.0: httplib2 caching for requests
 dev-python/cachelib 0.17.0 0.17.2: Collection of cache libraries in the same API interface. Extracted from werkzeug
 dev-python/cachetools 7.2.7 7.2.8 7.3.0 8.0.0 8.0.1 8.0.2 8.0.3 8.0.4 8.0.5: Extensible memoizing collections and decorators
@@ -8433,7 +8433,7 @@ dev-python/cherrypy 18.10.0: CherryPy is a pythonic, object-oriented HTTP framew
 dev-python/cjkwrap 2.2-r2: A library for wrapping and filling UTF-8 CJK text
 dev-python/clang 20.1.8 21.1.8 22.1.8 23.1.6 23.1.7 24.0.0_pre20261128 24.0.0_pre20261203 24.0.0.9999: Python bindings for llvm-core/clang
 dev-python/cleo 2.1.0: Python tool for building testable command-line interfaces
-dev-python/cli-helpers 2.15.3 2.15.4 2.15.5 2.15.6 9999: Python helpers for common CLI tasks
+dev-python/cli-helpers 2.15.3 2.15.4 2.15.5 2.15.6 2.15.7 9999: Python helpers for common CLI tasks
 dev-python/cli-ui 0.19.0-r1: Python library for better command line interfaces
 dev-python/click 8.5.0 8.5.1: A Python package for creating beautiful command line interfaces
 dev-python/click-default-group 1.2.4: Extends click.Group to invoke a command without explicit subcommand name
@@ -8584,7 +8584,7 @@ dev-python/email-validator 2.3.0 2.4.0: A robust email syntax and deliverability
 dev-python/emcee 3.1.6: Python ensemble sampling toolkit for affine-invariant MCMC
 dev-python/emoji 2.16.0: Emoji for Python
 dev-python/enrich 1.2.7-r1: Extend rich functionality
-dev-python/ensurepip-pip 26.2.1-r1 26.2.2-r1 26.3: Shared pip wheel for ensurepip Python module
+dev-python/ensurepip-pip 26.3 26.3.1: Shared pip wheel for ensurepip Python module
 dev-python/ensurepip-setuptools 79.0.1 84.2.1: Shared setuptools wheel for ensurepip Python module
 dev-python/ensurepip-wheel 0.48.0: Shared wheel wheel for use in pip tests
 dev-python/entrypoint2 1.1: Easy to use command-line interface for python modules
@@ -8637,7 +8637,7 @@ dev-python/flask-babel 4.0.0: i18n and l10n support for Flask based on Babel and
 dev-python/flask-caching 2.5.1: Adds caching support to Flask applications
 dev-python/flask-compress 1.26: Compress responses in your Flask app with gzip
 dev-python/flask-cors 6.0.5: A Flask extension for Cross Origin Resource Sharing (CORS)
-dev-python/flask-htmlmin 3.0.0: Minimize your flask rendered html
+dev-python/flask-htmlmin 3.0.0 4.0.0: Minimize your flask rendered html
 dev-python/flask-login 0.6.3: Login session support for Flask
 dev-python/flask-paginate 2026.10.22: Pagination support for flask
 dev-python/flask-paranoid 0.3.0: Simple user session protection extension for Flask
@@ -8846,7 +8846,7 @@ dev-python/jupyter-events 0.12.1: Jupyter Event System library
 dev-python/jupyter-kernel-test 0.7.0: A tool for testing Jupyter kernels
 dev-python/jupyter-lsp 2.3.1-r1: Multi-Language Server WebSocket proxy for Jupyter Notebook/Lab
 dev-python/jupyter-packaging 0.12.3: Tools to help build and install Jupyter Python packages
-dev-python/jupyter-server 2.21.1: Core services, APIs, and REST endpoints to Jupyter web applications
+dev-python/jupyter-server 2.21.1 2.21.2: Core services, APIs, and REST endpoints to Jupyter web applications
 dev-python/jupyter-server-mathjax 0.2.6-r1: MathJax resources as a Jupyter Server Extension
 dev-python/jupyter-server-proxy 4.5.0: Jupyter notebook server extension to proxy web services
 dev-python/jupyter-server-terminals 0.5.4: A Jupyter Server Extension Providing Terminals
@@ -9095,7 +9095,7 @@ dev-python/patiencediff 1.0.2: Python implementation of the patiencediff algorit
 dev-python/patsy 1.0.3: Python module to describe statistical models and design matrices
 dev-python/pbkdf2 1.3-r2: Implementation of PBKDF2, specified in RSA PKCS#5 v2.0
 dev-python/pbr 7.1.3: Inject some useful and sensible default behaviors into setuptools
-dev-python/pbs-installer 2026.10.25 2026.11.10 2026.11.23 2026.11.24 2026.12.1: Installer for Python Build Standalone
+dev-python/pbs-installer 2026.10.25 2026.11.10 2026.11.23 2026.11.24 2026.12.1 2026.12.8: Installer for Python Build Standalone
 dev-python/pdfrw 0.4_p1-r1: PDF file reader/writer library
 dev-python/pdm 2.29.7 2.29.8: Python package and dependency manager supporting the latest PEP standards
 dev-python/pdm-backend 2.5.0: A PEP 517 backend for PDM that supports PEP 621 metadata
@@ -9117,7 +9117,7 @@ dev-python/piexif 1.1.3-r4: Exif manipulation with pure Python
 dev-python/pika 1.5.0 1.5.1: Pure-Python implementation of the AMQP
 dev-python/pikepdf 10.5.1 10.7.3 10.12.0 10.17.0 10.18.0 10.18.1 10.18.2 10.18.3 10.18.4: Python library to work with pdf files based on qpdf
 dev-python/pillow 13.0.0: Python Imaging Library (fork)
-dev-python/pip 26.2.1 26.2.2 26.3-r1: The PyPA recommended tool for installing Python packages
+dev-python/pip 26.3-r1 26.3.1: The PyPA recommended tool for installing Python packages
 dev-python/pivy 0.6.11: Coin3D bindings for Python
 dev-python/pixelmatch 0.4.0: A fast pixel-level image comparison library
 dev-python/pkg-resources 81.0.0: pkg_resources package split from old setuptools
@@ -9251,9 +9251,9 @@ dev-python/pylast 7.2.0 7.3.0: Python interface to last.fm and other api-compati
 dev-python/pylatex 1.4.2: A Python library for creating LaTeX files and snippets
 dev-python/pylatexenc 2.11: Simple LaTeX parser providing latex-to-unicode and unicode-to-latex conversion
 dev-python/pylev 1.4.0-r1: Python Levenshtein implementation
-dev-python/pylibacl 0.7.3: POSIX ACLs (Access Control Lists) for Python
+dev-python/pylibacl 0.7.3 0.8.0: POSIX ACLs (Access Control Lists) for Python
 dev-python/pylibmc 1.6.3-r3 1.7.1 1.8.0: Libmemcached wrapper written as a Python extension
-dev-python/pylint 4.1.3 4.1.4 4.1.5: Python code static checker
+dev-python/pylint 4.1.3 4.1.4 4.1.5 4.2.0: Python code static checker
 dev-python/pylint-venv 3.0.4: Init-hook to use the same Pylint with different virtual environments
 dev-python/pylru 1.3.3: A least recently used (LRU) cache for Python
 dev-python/pyls-spyder 0.4.0-r4: Spyder extensions for the python language server
@@ -9480,7 +9480,7 @@ dev-python/pyvirtualdisplay 3.0: Python wrapper for Xvfb, Xephyr and Xvnc
 dev-python/pywavelets 1.10.0: Discrete Wavelet Transforms in Python
 dev-python/pywayland 0.4.19: Python bindings for the libwayland library
 dev-python/pywinrm 0.5.0: Python client for the Windows Remote Management (WinRM) service
-dev-python/pyxattr 0.8.1 0.8.2: Python interface to xattr
+dev-python/pyxattr 0.8.1 0.8.2 0.9.0: Python interface to xattr
 dev-python/pyxdameraulevenshtein 1.10.0 1.11.0: Implements the Damerau-Levenshtein edit distance algorithm for Python in Cython
 dev-python/pyxdg 0.28-r2: A Python module to deal with freedesktop.org specifications
 dev-python/pyyaml 6.0.3 6.0.4: YAML parser and emitter for Python
@@ -9511,7 +9511,7 @@ dev-python/re-assert 1.1.0-r4: Show where your regex match assertion failed
 dev-python/readme-renderer 46.0-r1: A library for rendering 'readme' descriptions for Warehouse
 dev-python/rebulk 6.0.1 6.0.2 6.0.3 6.0.4: Python library that performs advanced searches in strings
 dev-python/recommonmark 0.7.1-r1: Python docutils-compatibility bridge to CommonMark
-dev-python/recurring-ical-events 3.8.2 3.10.0: Repeat ICalendar events by RRULE, RDATE and EXDATE
+dev-python/recurring-ical-events 3.8.2 3.10.0 3.10.3: Repeat ICalendar events by RRULE, RDATE and EXDATE
 dev-python/redis 8.1.0 8.2.0: Python client for Redis key-value store
 dev-python/reedsolo 2.1.1_beta1-r2: Python Reed Solomon encoder/decoder
 dev-python/referencing 0.37.0: Cross-specification JSON referencing (JSON Schema, OpenAPI...)
@@ -9564,7 +9564,7 @@ dev-python/rpy2 3.6.4: Python interface to the R language
 dev-python/rpy2-rinterface 3.6.3: Low-level interface from Python to the R
 dev-python/rpy2-robjects 3.6.3: Python interface to the R language (embedded R)
 dev-python/rpyc 6.0.0: Remote Python Call (RPyC), a transparent and symmetric RPC library
-dev-python/rq 3.0.0 3.0.1: Simple, lightweight library for creating and processing background jobs
+dev-python/rq 3.0.0 3.0.1 3.1.0: Simple, lightweight library for creating and processing background jobs
 dev-python/rsa 4.9: Pure-Python RSA implementation
 dev-python/rst-linker 2.6.0: Sphinx plugin to add links and timestamps to the changelog
 dev-python/rtimulib 7.2.1-r3: Python Binding for RTIMULib, a versatile IMU library
@@ -9581,7 +9581,7 @@ dev-python/schema 0.7.8: Simple data validation library
 dev-python/scikit-build 0.19.1 1.0.0: Improved build system generator for Python C/C++/Fortran/Cython extensions
 dev-python/scikit-build-core 1.0.3 1.1.1 1.1.2: Build backend for CMake based projects
 dev-python/scikit-image 0.26.0-r1: Image processing routines for SciPy
-dev-python/scikit-learn 1.8.0 1.9.1: Machine learning library for Python
+dev-python/scikit-learn 1.8.0 1.9.1 1.10.0: Machine learning library for Python
 dev-python/scipy 1.16.3 1.17.1 1.18.0 1.18.1: Scientific algorithms library for Python
 dev-python/scripttest 3.0: Helper to test command-line scripts
 dev-python/scrypt 0.9.4: Bindings for the scrypt key derivation function library
@@ -9735,7 +9735,7 @@ dev-python/tekore 6.2.0 7.0.0: Spotify Web API client
 dev-python/tempora 5.13.0: Objects and routines pertaining to date and time
 dev-python/tenacity 9.2.1: General-purpose retrying library
 dev-python/termcolor 3.3.0 3.4.0: ANSI Color formatting for output in terminal
-dev-python/terminado 0.18.1: Terminals served to term.js using Tornado websockets
+dev-python/terminado 0.18.1 0.19.0: Terminals served to term.js using Tornado websockets
 dev-python/terminaltables3 4.0.0 4.1.0: Generate simple tables in terminals from a nested list of strings
 dev-python/test 0: Virtual to install 'test' package from stdlib
 dev-python/test2ref 1.3.0: Testing Against Learned Reference Data
@@ -9773,10 +9773,10 @@ dev-python/tpm2-pytss 3.0.0: Python bindings for TSS
 dev-python/tqdm 4.70.1: Add a progress meter to your loops in a second
 dev-python/traitlets 5.16.1: A configuration system for Python applications
 dev-python/trakit 0.4.0 0.5.0 0.6.0: Identify a track from its title
-dev-python/translate-toolkit 3.20.1 3.20.2 3.20.3 3.20.4 3.20.6 3.21.0 3.21.1 3.21.2: Toolkit to convert between many translation formats
+dev-python/translate-toolkit 3.20.1 3.20.2 3.20.3 3.20.4 3.20.6 3.21.0 3.21.1 3.21.2 3.21.3: Toolkit to convert between many translation formats
 dev-python/tree-sitter 0.25.2-r1 0.26.0_p20260816-r1 0.26.1-r1: Python bindings to the Tree-sitter parsing library
 dev-python/treq 26.7.0: A requests-like API built on top of twisted.web's Agent
-dev-python/trimesh 5.2.0 5.2.1 5.2.2 5.2.3: Python library for loading and using triangular meshes
+dev-python/trimesh 5.2.0 5.2.1 5.2.2 5.2.3 5.2.4: Python library for loading and using triangular meshes
 dev-python/trio 0.34.0 0.35.0: Python library for async concurrency and I/O
 dev-python/trio-websocket 0.12.2: WebSocket client and server implementation for Python Trio
 dev-python/trove-classifiers 2026.9.21.13: Canonical source for classifiers on PyPI (pypi.org)
@@ -9883,7 +9883,7 @@ dev-python/wsproto 1.3.2: WebSockets state-machine based protocol implementation
 dev-python/wtforms 3.3.1 3.3.2: Flexible forms validation and rendering library for python web development
 dev-python/wurlitzer 3.1.1: Capture C-level stdout/stderr in Python
 dev-python/wxpython 4.2.5: A blending of the wxWindows C++ class library with Python
-dev-python/x-wr-timezone 2.0.1: Convert calendars using X-WR-TIMEZONE to standard ones
+dev-python/x-wr-timezone 2.0.1 3.0.0: Convert calendars using X-WR-TIMEZONE to standard ones
 dev-python/xarray 2026.9.0 2026.12.0: N-D labeled arrays and datasets in Python
 dev-python/xcffib 1.13.0 1.14.0: A drop in replacement for xpyb, an XCB python binding
 dev-python/xdoctest 1.3.2: A rewrite of Python's builtin doctest module but without all the weirdness
@@ -15419,7 +15419,7 @@ net-misc/midentd 2.3.1-r3: ident daemon with masquerading and fake replies suppo
 net-misc/mikutter 5.0.5 5.0.5-r1 9999: Simple, powerful and moeful twitter client
 net-misc/minidlna 1.3.3: DLNA/UPnP-AV compliant media server
 net-misc/minissdpd 1.6.0: MiniSSDP Daemon
-net-misc/miniupnpd 2.3.10 2.3.11: MiniUPnP IGD Daemon
+net-misc/miniupnpd 2.3.11 2.3.12: MiniUPnP IGD Daemon
 net-misc/mobile-broadband-provider-info 20251101 20261111: Database of mobile broadband service providers
 net-misc/modemmanager 1.20.6 1.24.0 1.24.2: Modem and mobile broadband management libraries
 net-misc/moonlight 6.2.0 9999: NVIDIA GameStream (and Sunshine) client
