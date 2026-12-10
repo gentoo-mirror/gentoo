@@ -1,4 +1,4 @@
-BDEPEND=media-libs/fontconfig utils? ( app-text/bdf2psf x11-apps/bdftopcf ttf? ( media-gfx/fontforge ) ) X? ( >=x11-apps/mkfontscale-1.2.0 media-fonts/encodings )
+BDEPEND=utils? ( app-text/bdf2psf x11-apps/bdftopcf ttf? ( media-gfx/fontforge ) ) X? ( >=x11-apps/mkfontscale-1.2.0 media-fonts/encodings )
 DEFINED_PHASES=compile install postinst postrm setup
 DESCRIPTION=GNU Unifont - a Pan-Unicode X11 bitmap iso10646 font
 EAPI=8
@@ -11,4 +11,4 @@ REQUIRED_USE=ttf? ( utils )
 SLOT=0
 SRC_URI=mirror://gnu/unifont/unifont-17.0.05/unifont-17.0.05.tar.gz
 _eclasses_=font	9248ee2e9ac35c888e1ae71773a632f4	optfeature	58cc13bdc4e9a204077e1e7c9a1d7988	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
-_md5_=58244d5eec57cf7c0c7abf1248268090
+_md5_=bacba0e6765f87f5cff0622f0225749a
