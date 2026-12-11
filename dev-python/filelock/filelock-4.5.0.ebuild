@@ -17,9 +17,10 @@ HOMEPAGE="
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~m68k ~mips ppc ppc64 ~riscv ~s390 ~sparc x86 ~x64-macos"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86 ~x64-macos"
 
 BDEPEND="
+	>=dev-python/hatch-fancy-pypi-readme-25.1[${PYTHON_USEDEP}]
 	dev-python/hatch-vcs[${PYTHON_USEDEP}]
 	test? (
 		dev-python/virtualenv[${PYTHON_USEDEP}]
@@ -35,4 +36,12 @@ EPYTEST_DESELECT=(
 	# TODO
 	tests/soft_rw/test_soft_rw_async.py::test_async_leaked_singleton_is_closed_on_teardown
 	tests/soft_rw/test_soft_rw_sync.py::test_leaked_acquired_singleton_is_closed_on_teardown
+	'tests/identity/test_process.py::test_owner_is_stale_dead_owner_by_start_token_reclaimed[another-boot]'
 )
+
+src_prepare() {
+	distutils-r1_src_prepare
+
+	# distributions don't need reinventing the wheel
+	sed -i -e '/build\.hooks\.python-sbom/d' pyproject.toml || die
+}

@@ -26,7 +26,7 @@ RDEPEND="
 	>=dev-python/opentelemetry-api-1.44.0[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-2.9.0[${PYTHON_USEDEP}]
 	>=dev-python/starlette-1.6.0[${PYTHON_USEDEP}]
-	>=dev-python/typing-extensions-4.8.0[${PYTHON_USEDEP}]
+	>=dev-python/typing-extensions-4.13.0[${PYTHON_USEDEP}]
 	>=dev-python/typing-inspection-0.4.2[${PYTHON_USEDEP}]
 "
 
