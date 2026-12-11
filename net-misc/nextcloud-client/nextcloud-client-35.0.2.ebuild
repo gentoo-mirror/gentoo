@@ -10,6 +10,8 @@ HOMEPAGE="https://github.com/nextcloud/desktop"
 SRC_URI="
 	https://github.com/nextcloud/desktop/archive/v${PV/_/-}.tar.gz
 		-> ${P}.tar.gz
+	https://github.com/nextcloud/desktop/commit/92686eb1eb2a2ae93170808338141e3d5823b13e.patch?full_index=1
+		-> ${PN}-35.0.2-qt-6.12-qfileinfo.patch
 "
 S="${WORKDIR}/desktop-${PV/_/-}"
 
@@ -59,6 +61,7 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-35.0.2-no-redefine-fortify-source.patch
+	"${DISTDIR}"/${PN}-35.0.2-qt-6.12-qfileinfo.patch
 )
 
 src_prepare() {
@@ -90,6 +93,9 @@ src_configure() {
 }
 
 src_test() {
+	# Load the VFS plugins from the build directory, not the installed ones,
+	# which are rejected if their version differs.
+	local -x QT_PLUGIN_PATH="${BUILD_DIR}/bin"
 	TEST_VERBOSE=1 virtx cmake_src_test
 }
 
