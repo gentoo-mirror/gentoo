@@ -65,6 +65,8 @@ RDEPEND="${DEPEND}
 BDEPEND="sys-devel/gettext"
 DEPEND+=" virtual/os-headers"
 
+PATCHES=( "${FILESDIR}/${P}-fix-startup-crash.patch" ) # in 26.12.1
+
 src_configure() {
 	local mycmakeargs=(
 		-DBUILD_RUN_QMLLINT=OFF # Meant for developers
