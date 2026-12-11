@@ -1,0 +1,14 @@
+BDEPEND=!amd64? ( !arm64? ( >=virtual/jre-17 ) )
+DEFINED_PHASES=compile install prepare
+DEPEND=virtual/zlib:=
+DESCRIPTION=CLI to interact with Scala and Java
+EAPI=8
+HOMEPAGE=https://scala-cli.virtuslab.org/
+INHERIT=shell-completion sysroot
+KEYWORDS=~amd64 ~arm64
+LICENSE=Apache-2.0
+RDEPEND=virtual/zlib:= >=virtual/jre-17
+SLOT=0
+SRC_URI=!amd64? ( !arm64? ( https://github.com/VirtusLab/scala-cli/releases/download/v1.19.0/scala-cli -> scala-cli-non-native-1.19.0 ) ) amd64? ( https://github.com/VirtusLab/scala-cli/releases/download/v1.19.0/scala-cli-x86_64-pc-linux.gz -> scala-cli-amd64-1.19.0.gz ) arm64? ( https://github.com/VirtusLab/scala-cli/releases/download/v1.19.0/scala-cli-aarch64-pc-linux.gz -> scala-cli-arm64-1.19.0.gz )
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	shell-completion	42587a281b8b546975e45fad82edcb50	sysroot	4c36abaf94ebd3ab32f8abea9a444121
+_md5_=2e0c3271e5187bdb8f5e51ceff380d98
