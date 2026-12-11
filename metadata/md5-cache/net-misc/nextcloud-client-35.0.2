@@ -12,6 +12,6 @@ LICENSE=CC-BY-3.0 GPL-2
 RDEPEND=>=dev-db/sqlite-3.34:3 dev-libs/glib:2 dev-libs/kdsingleapplication dev-libs/libp11 >=dev-libs/openssl-1.1.0:0= >=dev-libs/qtkeychain-0.14.2:=[qt6(+)] dev-qt/qt5compat:6[qml] >=dev-qt/qtbase-6.10:6[dbus,gui,network,sql,sqlite,ssl,widgets] >=dev-qt/qtdeclarative-6.10:6[widgets] dev-qt/qtsvg:6 dev-qt/qtwebsockets:6 kde-frameworks/karchive:6 kde-frameworks/kguiaddons:6 net-libs/libcloudproviders virtual/zlib:= dolphin? ( kde-frameworks/kcoreaddons:6 kde-frameworks/kio:6 ) nautilus? ( dev-python/nautilus-python )
 RESTRICT=!test? ( test ) !test? ( test )
 SLOT=0
-SRC_URI=https://github.com/nextcloud/desktop/archive/v35.0.2.tar.gz -> nextcloud-client-35.0.2.tar.gz
+SRC_URI=https://github.com/nextcloud/desktop/archive/v35.0.2.tar.gz -> nextcloud-client-35.0.2.tar.gz https://github.com/nextcloud/desktop/commit/92686eb1eb2a2ae93170808338141e3d5823b13e.patch?full_index=1 -> nextcloud-client-35.0.2-qt-6.12-qfileinfo.patch
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6	qt-utils	5b7ae92788820ab4495683740521513c	virtualx	9741d451eb64ea8bb9faee90d68a9b68	xdg	3ef49a87c52c8b77c476351195dfe575
-_md5_=46ed1ae611ab26cefc4df3f0a723480f
+_md5_=52b78a7d918eb9c1036e00d4e6ae9400
