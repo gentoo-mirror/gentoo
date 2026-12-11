@@ -57,9 +57,9 @@ MULTILIB_WRAPPED_HEADERS=(
 	/usr/include/samba-4.0/ctdb_version.h
 )
 
-TALLOC_VERSION="2.5.0"
+TALLOC_VERSION="2.4.4"
 TDB_VERSION="1.4.15"
-TEVENT_VERSION="0.17.2"
+TEVENT_VERSION="0.17.4"
 
 COMMON_DEPEND="
 	>=app-arch/libarchive-3.1.2:=[${MULTILIB_USEDEP}]
