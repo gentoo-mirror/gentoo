@@ -12,8 +12,8 @@ if [[ "${PV}" == "9999" ]] || [[ -n "${EGIT_COMMIT_ID}" ]]; then
 	EGIT_REPO_URI="https://github.com/Flowdalic/sendxmpp.git"
 	inherit git-r3
 else
-	SRC_URI="https://dev.gentoo.org/~flow/distfiles/sendxmpp/sendxmpp-dist-${PV}.jar.xz"
-	KEYWORDS="amd64 arm64"
+	SRC_URI="https://github.com/Flowdalic/sendxmpp/releases/download/${PV}/sendxmpp-dist-${PV}.jar.xz"
+	KEYWORDS="~amd64 ~arm64"
 	S="${WORKDIR}"
 fi
 
@@ -28,10 +28,11 @@ RDEPEND="
 
 src_install() {
 	java-pkg_newjar sendxmpp-dist-${PV}.jar sendxmpp.jar
-	java-pkg_dolauncher sendxmpp -jar sendxmpp.jar
-
-	insinto /var/lib/${PN}
-	newins - version <<-EOF
-	${PVR}
-	EOF
+	# scallop and os-lib are compiled with Scala < 3.8, whose lazy vals use
+	# sun.misc.Unsafe, which causes a warning on JDK 24+. Use the system
+	# property instead of --sun-misc-unsafe-memory-access=allow, since it is
+	# ignored by older JDKs.
+	java-pkg_dolauncher sendxmpp \
+		--java_args -Dsun.misc.unsafe.memory.access=allow \
+		-jar sendxmpp.jar
 }
