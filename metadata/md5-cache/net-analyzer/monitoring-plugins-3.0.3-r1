@@ -1,0 +1,17 @@
+DEFINED_PHASES=configure install postinst prepare setup
+DEPEND=dev-lang/perl curl? ( dev-libs/uriparser net-misc/curl ) ldap? ( net-nds/openldap:= ) mysql? ( || ( dev-db/mysql-connector-c dev-db/mariadb-connector-c ) ) postgres? ( postgres_targets_postgres19? ( dev-db/postgresql:19= ) postgres_targets_postgres18? ( dev-db/postgresql:18= ) postgres_targets_postgres17? ( dev-db/postgresql:17= ) ) dev-libs/openssl:0= radius? ( net-dialup/freeradius-client ) dns? ( net-dns/bind ) game? ( games-util/qstat ) fping? ( net-analyzer/fping ) rpc? ( net-nds/rpcbind ) samba? ( net-fs/samba ) ssh? ( virtual/openssh ) snmp? ( dev-perl/Net-SNMP net-analyzer/net-snmp[-minimal] )
+DESCRIPTION=50+ standard plugins for Icinga, Naemon, Nagios, Shinken, Sensu
+EAPI=8
+HOMEPAGE=https://www.monitoring-plugins.org/ https://github.com/monitoring-plugins/monitoring-plugins/
+IDEPEND=filecaps? ( sys-libs/libcap )
+INHERIT=fcaps flag-o-matic postgres
+IUSE=curl ipv6 ldap mysql dns fping game postgres radius rpc samba snmp ssh suid +filecaps postgres_targets_postgres19 postgres_targets_postgres18 postgres_targets_postgres17
+KEYWORDS=~amd64 ~arm ~arm64 ~riscv ~sparc ~x86
+LICENSE=GPL-3
+RDEPEND=dev-lang/perl curl? ( dev-libs/uriparser net-misc/curl ) ldap? ( net-nds/openldap:= ) mysql? ( || ( dev-db/mysql-connector-c dev-db/mariadb-connector-c ) ) postgres? ( postgres_targets_postgres19? ( dev-db/postgresql:19= ) postgres_targets_postgres18? ( dev-db/postgresql:18= ) postgres_targets_postgres17? ( dev-db/postgresql:17= ) ) dev-libs/openssl:0= radius? ( net-dialup/freeradius-client ) dns? ( net-dns/bind ) game? ( games-util/qstat ) fping? ( net-analyzer/fping ) rpc? ( net-nds/rpcbind ) samba? ( net-fs/samba ) ssh? ( virtual/openssh ) snmp? ( dev-perl/Net-SNMP net-analyzer/net-snmp[-minimal] ) !net-analyzer/nagios-plugins
+REQUIRED_USE=postgres? ( || ( postgres_targets_postgres19 postgres_targets_postgres18 postgres_targets_postgres17 ) )
+RESTRICT=test
+SLOT=0
+SRC_URI=https://www.monitoring-plugins.org/download/monitoring-plugins-3.0.3.tar.gz
+_eclasses_=fcaps	c94316d02a37fb5cbe79b7d41c729119	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	postgres	0dfebce99d79c9e206d224f87e347435
+_md5_=a5c6af879ccffbd171f61c1663169023
