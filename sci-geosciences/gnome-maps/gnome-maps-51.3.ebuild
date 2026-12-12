@@ -10,7 +10,7 @@ HOMEPAGE="https://apps.gnome.org/Maps/"
 
 LICENSE="CC0-1.0 GPL-2+"
 SLOT="0"
-KEYWORDS="amd64 ~arm ~arm64 ~ppc64 ~x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~ppc64 ~x86"
 
 # Pure introspection dependencies found by grepping imports in ${S}
 RDEPEND="
@@ -23,11 +23,12 @@ RDEPEND="
 	>=dev-libs/libgweather-4.2.0:4=[introspection]
 	>=sci-geosciences/geocode-glib-3.15.2:2[introspection]
 	dev-libs/libportal:=[introspection]
-	>=media-libs/libshumate-1.5_alpha:1.0=[introspection]
+	>=media-libs/libshumate-1.6_alpha:1.0=[introspection]
 	dev-libs/libxml2:2=
 	>=net-libs/rest-0.9.1:1.0[introspection]
 	>=gnome-base/librsvg-2.0
-	>=dev-libs/json-glib-1.0
+	>=dev-libs/json-glib-1.0[introspection]
+	dev-db/sqlite:3
 
 	app-crypt/libsecret[introspection]
 	media-libs/graphene[introspection]
@@ -38,6 +39,7 @@ DEPEND="${RDEPEND}"
 BDEPEND="
 	dev-util/glib-utils
 	>=sys-devel/gettext-0.19.8
+	>=dev-util/blueprint-compiler-0.19
 	virtual/pkgconfig
 "
 

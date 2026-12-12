@@ -10,7 +10,7 @@ HOMEPAGE="https://gitlab.gnome.org/GNOME/gnome-remote-desktop"
 
 LICENSE="GPL-2+"
 SLOT="0"
-KEYWORDS="amd64 ~arm64 ~loong"
+KEYWORDS="~amd64 ~arm64 ~loong"
 IUSE="doc +rdp systemd +vnc"
 REQUIRED_USE="|| ( rdp vnc )"
 RESTRICT="test" # Tests run xvfb-run directly
@@ -23,11 +23,13 @@ DEPEND="
 	>=dev-libs/libei-1.3.901
 	x11-libs/libnotify
 	app-crypt/libsecret
+	systemd? ( sys-apps/systemd )
+	virtual/krb5
 	>=media-video/pipewire-1.2.0:=
 	app-crypt/tpm2-tss:=
 	rdp? (
 		>=media-libs/nv-codec-headers-11.1.5.0
-		>=net-misc/freerdp-3.15.0:=[server]
+		>=net-misc/freerdp-3.28.0:=[server]
 		>=sys-fs/fuse-3.9.1:3=
 		media-libs/libva
 		>=sys-auth/polkit-122
