@@ -1,0 +1,15 @@
+BDEPEND=verify-sig? ( sec-keys/openpgp-keys-miniupnp ) verify-sig? ( || ( app-alternatives/gpg app-crypt/gnupg[-alternatives(-)] ) >=app-portage/gemato-20.15 )
+DEFINED_PHASES=compile install unpack
+DEPEND=net-libs/libnfnetlink
+DESCRIPTION=MiniSSDP Daemon
+EAPI=9
+HOMEPAGE=http://miniupnp.free.fr/ https://miniupnp.tuxfamily.org/ https://github.com/miniupnp/miniupnp/
+INHERIT=toolchain-funcs verify-sig
+IUSE=selinux verify-sig
+KEYWORDS=~amd64 ~x86
+LICENSE=BSD
+RDEPEND=net-libs/libnfnetlink || ( net-misc/miniupnpd net-libs/miniupnpc ) selinux? ( sec-policy/selinux-minissdpd )
+SLOT=0
+SRC_URI=https://miniupnp.tuxfamily.org/files/minissdpd-1.6.1.tar.gz verify-sig? ( https://miniupnp.tuxfamily.org/files/minissdpd-1.6.1.tar.gz.sig )
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	verify-sig	f0b3a8c93ad67e5137bbf53281fed014
+_md5_=89018c868bf88e6fc677e77cce256889
