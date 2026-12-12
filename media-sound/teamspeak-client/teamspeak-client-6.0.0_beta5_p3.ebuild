@@ -3,13 +3,13 @@
 
 EAPI=8
 
-MY_PV="$(ver_cut 1-4)$(ver_cut 5)"
+MY_PV="$(ver_cut 1-3)-$(ver_cut 4-5).$(ver_cut 7)"
 
 inherit desktop xdg-utils
 
 DESCRIPTION="A client software for quality voice communication via the internet"
 HOMEPAGE="https://www.teamspeak.com/"
-SRC_URI="https://files.teamspeak-services.com/pre_releases/client/${MY_PV/_/-}/teamspeak-client.tar.gz -> ${PN}-${MY_PV}.tar.gz"
+SRC_URI="https://files.teamspeak-services.com/pre_releases/client/${MY_PV/_/-}/teamspeak-client.tar.xz -> ${PN}-${MY_PV}.tar.xz"
 S="${WORKDIR}"
 
 LICENSE="teamspeak5 || ( GPL-2 GPL-3 LGPL-3 )"
@@ -23,13 +23,16 @@ RDEPEND="
 	dev-libs/nspr
 	dev-libs/nss
 	dev-libs/olm
+	dev-libs/wayland
 	media-libs/alsa-lib
 	media-libs/harfbuzz
+	media-libs/libva
 	media-libs/mesa
 	net-print/cups
 	sys-apps/dbus
 	sys-apps/util-linux
 	virtual/libudev
+	virtual/zlib
 	x11-libs/cairo[glib]
 	x11-libs/gdk-pixbuf:2
 	x11-libs/gtk+:3
@@ -44,7 +47,6 @@ RDEPEND="
 	x11-libs/libxkbcommon
 	x11-libs/libXrandr
 	x11-libs/libXrender
-	x11-libs/libXScrnSaver
 	x11-libs/libXtst
 	x11-libs/pango
 "
@@ -59,8 +61,6 @@ QA_PREBUILT="
 	opt/teamspeak6-client/libavformat.so.62
 	opt/teamspeak6-client/libavutil.so.60
 	opt/teamspeak6-client/libcef.so
-	opt/teamspeak6-client/libEGL.so
-	opt/teamspeak6-client/libGLESv2.so
 	opt/teamspeak6-client/libswresample.so.6
 	opt/teamspeak6-client/libswscale.so.9
 	opt/teamspeak6-client/libtschat_client_lib.so
@@ -69,7 +69,6 @@ QA_PREBUILT="
 	opt/teamspeak6-client/libvk_swiftshader.so
 	opt/teamspeak6-client/libvulkan.so.1
 	opt/teamspeak6-client/patcher
-	opt/teamspeak6-client/soundbackends/libalsa_linux_amd64.so
 	opt/teamspeak6-client/TeamSpeak
 "
 
@@ -85,11 +84,11 @@ src_install() {
 	# teamspeak-client crashes using system libs. The only positive
 	# is, they only need to be placed in it's teamspeaks home directory.
 	doexe libavcodec.so.62 libavfilter.so.11 libavformat.so.62 libavutil.so.60 libswresample.so.6 libswscale.so.9
-	doexe libEGL.so libGLESv2.so libvdpau.so.1 libvk_swiftshader.so libvulkan.so.1
+	doexe libvdpau.so.1 libvk_swiftshader.so libvulkan.so.1
 
 	insinto /opt/teamspeak6-client
-	doins *.bin *.dat *.json *.pak
-	doins -r html licenses locales soundbackends
+	doins *.bin *.dat *.json *.pak *.png
+	doins -r html licenses locales
 
 	dodir /opt/bin
 	dosym ../teamspeak6-client/TeamSpeak /opt/bin/ts6client

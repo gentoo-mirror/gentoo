@@ -5,7 +5,7 @@ EAPI=8
 
 CMAKE_BUILD_TYPE="Release"
 LLVM_COMPAT=( 22 )
-PYTHON_COMPAT=( python3_{11..15} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit cmake flag-o-matic llvm-r2 python-any-r1
 
@@ -15,19 +15,20 @@ SRC_URI="https://github.com/intel/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.
 
 LICENSE="MIT"
 SLOT="0/${PV}"
-KEYWORDS="~amd64"
+KEYWORDS="amd64"
 IUSE="debug vc"
 
 DEPEND="
 	dev-libs/opencl-clang:22[${LLVM_USEDEP}]
+	>=dev-util/spirv-headers-1.4.363.0
 	>=dev-util/spirv-tools-1.4.363.0
 	$(llvm_gen_dep '
 		llvm-core/lld:${LLVM_SLOT}
 		llvm-core/llvm:${LLVM_SLOT}
 	')
 	vc? (
-		>=dev-libs/intel-vc-intrinsics-0.25.0[${LLVM_USEDEP}]
-		dev-util/spirv-llvm-translator:22=
+		>=dev-libs/intel-vc-intrinsics-0.26.0[${LLVM_USEDEP}]
+		>=dev-util/spirv-llvm-translator-22.1.7:22=
 	)
 "
 
@@ -52,6 +53,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.0.8365-disable-git.patch"
 	"${FILESDIR}/${PN}-2.30.1-Werror.patch"
 	"${FILESDIR}/${PN}-2.41.5-guard-debug.patch"
+	"${FILESDIR}/${PN}-2.43.2-increase-cmake-version.patch"
 )
 
 pkg_setup() {
@@ -78,7 +80,7 @@ src_configure() {
 	filter-lto
 
 	# See bug #893370 and https://github.com/intel/intel-graphics-compiler/issues/282
-	append-flags -U_GLIBCXX_ASSERTIONS
+	append-cppflags -U_GLIBCXX_ASSERTIONS
 
 	# See https://bugs.gentoo.org/718824
 	! use debug && append-cppflags -DNDEBUG

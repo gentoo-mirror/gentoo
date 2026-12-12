@@ -21,7 +21,7 @@ RDEPEND="ssl? ( dev-libs/openssl:0= )"
 DEPEND="${RDEPEND}"
 BDEPEND="virtual/pkgconfig"
 
-PATCHES=( "${FILESDIR}/${PN}-22.0.10-disable-network-tests.patch" )
+PATCHES=( "${FILESDIR}/${PN}-22.4.1-disable-network-tests.patch" )
 
 src_configure() {
 	local mycmakeargs=(
