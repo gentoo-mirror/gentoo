@@ -6,7 +6,7 @@ EAPI=9
 DESCRIPTION="Restore truncated mp4/mov files"
 HOMEPAGE="https://github.com/anthwlock/untrunc"
 
-COMMIT="9d86ec9ef2ffed1bf8131abe80742c0574db52b6"
+COMMIT="80844ce6412488331c51c1a831cb6ca0ee073dde"
 SRC_URI="https://github.com/anthwlock/untrunc/archive/${COMMIT}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/${PN}-${COMMIT}"
 
