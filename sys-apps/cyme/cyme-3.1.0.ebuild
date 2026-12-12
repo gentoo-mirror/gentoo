@@ -15,7 +15,7 @@ SRC_URI="
 	https://github.com/tuna-f1sh/cyme/archive/v${PV}.tar.gz
 		-> ${P}.gh.tar.gz
 	${CARGO_CRATE_URIS}
-	https://github.com/gentoo-crate-dist/cyme/releases/download/v${PV}/cyme-v${PV}-crates.tar.xz
+	https://github.com/gentoo-crate-dist/cyme/releases/download/v${PV}/${P}-crates.tar.xz
 "
 
 LICENSE="GPL-3+"
