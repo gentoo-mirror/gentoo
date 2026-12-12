@@ -1,0 +1,16 @@
+BDEPEND=test? ( net-misc/memcached www-servers/nginx[debug(-)] ) www-servers/nginx:=[modules(-)] test? ( dev-perl/Test-Nginx ) test? ( www-nginx/ngx-xss www-nginx/ngx-lua-module www-nginx/ngx-echo www-nginx/ngx-memc )
+DEFINED_PHASES=compile configure install postinst prepare test
+DEPEND=www-servers/nginx:=[modules(-)]
+DESCRIPTION=An NGINX module enabling transparent subrequest-based caching
+EAPI=9
+HOMEPAGE=https://github.com/openresty/srcache-nginx-module
+INHERIT=nginx-module
+IUSE=test
+KEYWORDS=~amd64 ~arm64
+LICENSE=BSD-2
+RDEPEND=www-servers/nginx:=[modules(-)]
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/openresty/srcache-nginx-module/archive/refs/tags/v0.34.tar.gz -> ngx-srcache-0.34.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	nginx-module	bd36172a645386a122635a74da116b20
+_md5_=147afed933d327803f6f42e3ac1a4e6d
