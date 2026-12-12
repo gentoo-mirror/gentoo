@@ -1,0 +1,16 @@
+BDEPEND=test? ( www-servers/nginx[debug(-)] www-servers/nginx:*[http(-),nginx_modules_http_image_filter(-)] ) www-servers/nginx:=[modules(-)] test? ( dev-perl/Test-Nginx ) test? ( www-nginx/ngx-lua-module www-nginx/ngx-xss )
+DEFINED_PHASES=compile configure install postinst prepare test
+DEPEND=www-servers/nginx:=[modules(-)]
+DESCRIPTION=An NGINX module bringing the power of "echo", "sleep", "time" and more to NGINX
+EAPI=9
+HOMEPAGE=https://github.com/openresty/echo-nginx-module
+INHERIT=nginx-module
+IUSE=test
+KEYWORDS=~amd64 ~arm64
+LICENSE=BSD-2
+RDEPEND=www-servers/nginx:=[modules(-)]
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/openresty/echo-nginx-module/archive/refs/tags/v0.66.tar.gz -> ngx-echo-0.66.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	nginx-module	bd36172a645386a122635a74da116b20
+_md5_=f16820a9cd310819b3b542dcacb9aef3
