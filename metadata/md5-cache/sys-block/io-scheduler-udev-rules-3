@@ -1,0 +1,13 @@
+BDEPEND=virtual/pkgconfig
+DEFINED_PHASES=install postinst postrm
+DESCRIPTION=Udev rules to allow easier customization of kernel I/O schedulers
+EAPI=8
+HOMEPAGE=https://gitlab.com/pachoramos/io-scheduler-udev-rules
+INHERIT=udev
+KEYWORDS=~amd64 ~arm64 ~x86
+LICENSE=GPL-2
+RDEPEND=virtual/udev
+SLOT=0
+SRC_URI=https://gitlab.com/pachoramos/io-scheduler-udev-rules/-/archive/3/io-scheduler-udev-rules-3.tar.bz2
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	udev	1a23882bb73bc31c64a6f00a5e515f34
+_md5_=150f912cfe703fe1c7556c35d4a0a78c
