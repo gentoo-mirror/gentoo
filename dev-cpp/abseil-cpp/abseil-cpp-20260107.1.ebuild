@@ -5,7 +5,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{10..14} )
 
-inherit cmake-multilib edo flag-o-matic python-any-r1
+inherit cmake-multilib edo flag-o-matic python-any-r1 toolchain-funcs
 
 DESCRIPTION="Abseil Common Libraries (C++), LTS Branch"
 HOMEPAGE="https://abseil.io/"
@@ -99,8 +99,23 @@ multilib_src_configure() {
 }
 
 multilib_src_test() {
+	local CMAKE_SKIP_TESTS=()
+
+	if [[ $(tc-get-ptr-size) == 4 ]] ; then
+		CMAKE_SKIP_TESTS+=(
+			# bug #981944
+			absl_raw_hash_set_test
+		)
+	fi
+
+	tc-has-64bit-time_t || CMAKE_SKIP_TESTS+=(
+		# Fixed upstream in c521584590af5291ca576e625525c3b16ba05c8b, can be
+		# dropped once we have that (bug #981944).
+		absl_kernel_timeout_internal_test
+	)
+
 	if ! use amd64; then
-		CMAKE_SKIP_TESTS=(
+		CMAKE_SKIP_TESTS+=(
 			absl_symbolize_test
 		)
 
