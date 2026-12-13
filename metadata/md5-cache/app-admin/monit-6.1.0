@@ -1,0 +1,15 @@
+BDEPEND=app-alternatives/yacc app-alternatives/lex virtual/pkgconfig
+DEFINED_PHASES=configure install postinst prepare
+DEPEND=virtual/zlib:= virtual/libcrypt:= pam? ( sys-libs/pam ) ssl? ( dev-libs/openssl:0= )
+DESCRIPTION=Monitoring and managing daemons or similar programs running on a Unix system
+EAPI=8
+HOMEPAGE=http://mmonit.com/monit/
+INHERIT=shell-completion pam systemd
+IUSE=pam selinux ssl
+KEYWORDS=~amd64 ~arm ~arm64 ~ppc ~ppc64 ~riscv ~x86
+LICENSE=AGPL-3
+RDEPEND=virtual/zlib:= virtual/libcrypt:= pam? ( sys-libs/pam ) ssl? ( dev-libs/openssl:0= ) selinux? ( sec-policy/selinux-monit )
+SLOT=0
+SRC_URI=http://mmonit.com/monit/dist/monit-6.1.0.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	shell-completion	42587a281b8b546975e45fad82edcb50	flag-o-matic	fd3558f73f6503093adee69adf41020d	pam	b56d0c9c20fc5b553f13c8ae165a10a5	systemd	a964c0cbe818b5729da1dbfcee5be861
+_md5_=9f930a839a8a8bc1eb2d2816a4819c56
