@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 PYTHON_REQ_USE="threads(+)"
 
 inherit distutils-r1 pypi
@@ -32,11 +32,12 @@ BDEPEND="
 	test? (
 		>=dev-python/ipykernel-6.14[${PYTHON_USEDEP}]
 		dev-python/msgpack[${PYTHON_USEDEP}]
+		dev-python/pytest-jupyter[${PYTHON_USEDEP}]
 	)
 "
 
 EPYTEST_RERUNS=3
-EPYTEST_PLUGINS=( anyio pytest-{jupyter,timeout} )
+EPYTEST_PLUGINS=( anyio pytest-timeout )
 distutils_enable_tests pytest
 
 python_test() {
