@@ -1,9 +1,9 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-EGIT_COMMIT="bd1283b91282d522617ac6d29eb0f271ded83ffc"
+EGIT_COMMIT="c4c6c9cf84f3460ccaefa60433d175ce2eb82036"
 WX_GTK_VER="3.2-gtk3"
 
 inherit cmake desktop flag-o-matic wxwidgets
@@ -16,16 +16,20 @@ S="${WORKDIR}/${PN}-${EGIT_COMMIT}"
 LICENSE="GPL-2+"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="alsa experimental networking plugins wayland"
+IUSE="experimental networking plugins wayland"
 
 RDEPEND="
+	media-libs/alsa-lib
 	media-libs/libsdl2
 	media-libs/libglvnd
 	media-libs/openal
+	x11-libs/gtk+:3
 	x11-libs/wxGTK:${WX_GTK_VER}=[tiff,X]
-	alsa? ( media-libs/alsa-lib )
 	experimental? ( media-libs/freetype )
-	networking? ( net-libs/libpcap )
+	networking? (
+		net-libs/libpcap
+		net-libs/libslirp
+	)
 "
 DEPEND="${RDEPEND}"
 BDEPEND="virtual/pkgconfig"
@@ -40,8 +44,9 @@ src_prepare() {
 src_configure() {
 	setup-wxwidgets
 
-	# Using RelWithDebInfo bypasses upstream's default (bug #948388)
+	# Using RelWithDebInfo bypasses upstream's default for bug #948388
 	append-flags -fno-strict-aliasing
+
 	# Workaround for bug #953466
 	append-cflags -std=gnu17
 
@@ -49,12 +54,11 @@ src_configure() {
 		-DFORCE_X11=$(usex !wayland)
 		-DPCEM_LIB_DIR="$(get_libdir)"
 		-DPLUGIN_ENGINE=$(usex plugins)
-		-DUSE_ALSA=$(usex alsa)
 		-DUSE_EXPERIMENTAL=$(usex experimental)
-		$(usex experimental '-DUSE_EXPERIMENTAL_PGC=ON')
-		$(usex experimental '-DUSE_EXPERIMENTAL_PRINTER=ON')
+		$(usex experimental '-DUSE_EXPERIMENTAL_PGC=ON' '')
+		$(usex experimental '-DUSE_EXPERIMENTAL_PRINTER=ON' '')
 		-DUSE_NETWORKING=$(usex networking)
-		$(usex networking '-DUSE_PCAP_NETWORKING=ON')
+		$(usex networking '-DUSE_PCAP_NETWORKING=ON' '')
 	)
 
 	cmake_src_configure
