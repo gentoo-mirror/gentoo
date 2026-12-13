@@ -522,9 +522,9 @@ distutils_enable_tests() {
 			EPYTEST_PLUGINS+=( pytest-import-check )
 			;&
 		pytest)
-			test_pkgs+=' >=dev-python/pytest-7.4.4[${PYTHON_USEDEP}]'
+			test_pkgs+=' >=dev-python/pytest-8.4.0[${PYTHON_USEDEP}]'
 			if [[ -n ${EPYTEST_RERUNS} ]]; then
-				test_pkgs+=' dev-python/pytest-rerunfailures[${PYTHON_USEDEP}]'
+				test_pkgs+=' >=dev-python/pytest-rerunfailures-16.1[${PYTHON_USEDEP}]'
 			fi
 			if [[ -n ${EPYTEST_TIMEOUT} ]]; then
 				test_pkgs+=' dev-python/pytest-timeout[${PYTHON_USEDEP}]'
@@ -1829,13 +1829,15 @@ _distutils-r1_post_python_install() {
 		local strays=()
 		local p
 		mapfile -d $'\0' -t strays < <(
-			# jar for jpype, https://bugs.gentoo.org/937642
+			# .jar for jpype, https://bugs.gentoo.org/937642
+			# .start is the new .pth, https://bugs.gentoo.org/988293
 			find "${sitedir}" -maxdepth 1 -type f '!' '(' \
 					-name '*.egg-info' -o \
 					-name '*.jar' -o \
 					-name '*.pth' -o \
 					-name '*.py' -o \
 					-name '*.pyi' -o \
+					-name '*.start' -o \
 					-name "*$(get_modname)" \
 				')' -print0
 		)
