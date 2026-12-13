@@ -42,9 +42,10 @@ src_configure() {
 		export LIBSECCOMP_LINK_TYPE="static"
 		export LIBSECCOMP_LIB_PATH=$(pkgconf --variable=libdir libseccomp)
 		export RUSTFLAGS+="-Ctarget-feature=+crt-static"
+		local myfeatures=( "utils" )
 		cargo_src_configure
 	else
-		local myfeatures=( "oci" )
+		local myfeatures=( "oci,utils" )
 		cargo_src_configure
 	fi
 }
