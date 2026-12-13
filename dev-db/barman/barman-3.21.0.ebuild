@@ -1,10 +1,10 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-DISTUTILS_USE_PEP517="setuptools"
-PYTHON_COMPAT=( python3_{10..13} )
+DISTUTILS_USE_PEP517="uv-build"
+PYTHON_COMPAT=( python3_{12..14} )
 
 RESTRICT="test" # missing azure sdk
 
@@ -17,7 +17,7 @@ S="${WORKDIR}/${PN}-release-${PV}"
 
 LICENSE="GPL-3"
 SLOT="0"
-KEYWORDS="~amd64 ~x86"
+KEYWORDS="~amd64"
 
 RDEPEND="
 	dev-python/boto3[${PYTHON_USEDEP}]
