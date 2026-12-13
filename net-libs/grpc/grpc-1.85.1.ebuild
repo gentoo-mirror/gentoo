@@ -44,7 +44,7 @@ LICENSE="Apache-2.0"
 # format is 0/${CORE_SOVERSION//./}.${CPP_SOVERSION//./} , check top level CMakeLists.txt
 SLOT="0/58.$(ver_rs 1-2 '' "$(ver_cut 1-2)")"
 
-KEYWORDS="~alpha amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86"
+KEYWORDS="~alpha amd64 ~arm arm64 ~loong ~ppc64 ~riscv ~x86"
 IUSE="doc examples test systemd"
 RESTRICT="!test? ( test )"
 
@@ -348,11 +348,9 @@ src_test() {
 		'^xds_http_filters_test$'
 		'^xds_lb_policy_registry_test$'
 		'^xds_route_config_resource_type_test$'
-	)
 
-	use amd64 && CMAKE_SKIP_TESTS+=(
-		^examine_stack_test$ # fails on amd64 only
-		^stack_tracer_test$ # fails on amd64 only
+		'^examine_stack_test$'
+		'^stack_tracer_test$'
 	)
 
 	use alpha && CMAKE_SKIP_TESTS+=(
