@@ -1,13 +1,13 @@
 BDEPEND=app-arch/unzip
-DEFINED_PHASES=install setup
+DEFINED_PHASES=install nofetch setup
 DESCRIPTION=Microsemi Adaptec RAID Controller Command Line Utility
 EAPI=8
 HOMEPAGE=https://www.microsemi.com/
 INHERIT=linux-info
 KEYWORDS=-* amd64 arm64
 LICENSE=Microsemi
-RESTRICT=mirror bindist
+RESTRICT=fetch mirror bindist
 SLOT=0
-SRC_URI=http://download.adaptec.com/raid/storage_manager/arcconf_v3_07_23980.zip
+SRC_URI=arcconf_v3_07_23980.zip
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	linux-info	efd923656513c879204fec6638eadee5
-_md5_=13bdc4d921cb4d12f5fa6a5509a56cc5
+_md5_=450674b64fee229ed0d89c4d0d1a335f
