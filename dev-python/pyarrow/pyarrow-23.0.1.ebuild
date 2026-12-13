@@ -4,15 +4,15 @@
 EAPI=8
 
 DISTUTILS_EXT=1
-DISTUTILS_USE_PEP517=scikit-build-core
+DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 multiprocessing
 
 # arrow.git: testing
-ARROW_DATA_GIT_HASH=9ff285c88565f0f6abc855918c6a342e70e4909c
+ARROW_DATA_GIT_HASH=725fd4a4b12d01c53c98e80274c0b23aa8397082
 # arrow.git: cpp/submodules/parquet-testing
-PARQUET_DATA_GIT_HASH=56653c437c8092f704a092d0d1d4e600124cd49f
+PARQUET_DATA_GIT_HASH=a3d96a65e11e2bbca7d22a894e8313ede90a33a3
 
 DESCRIPTION="Python library for Apache Arrow"
 HOMEPAGE="
@@ -38,7 +38,7 @@ IUSE="+parquet +snappy ssl"
 
 RDEPEND="
 	~dev-libs/apache-arrow-${PV}[compute,dataset,json,parquet?,re2,snappy?,ssl?]
-	>=dev-python/numpy-2.0.0:=[${PYTHON_USEDEP}]
+	>=dev-python/numpy-1.16.6:=[${PYTHON_USEDEP}]
 "
 BDEPEND="
 	test? (
