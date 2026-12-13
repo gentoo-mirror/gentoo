@@ -30,7 +30,6 @@ case ${PV} in
 			https://gitlab.com/x86-binutils/binutils-gdb.git
 		"
 		inherit git-r3
-		SRC_URI=""
 		;;
 	*.*.50_p2???????|*.*.90_p2???????)
 		# Weekly snapshots
@@ -209,24 +208,7 @@ src_configure() {
 
 		# Helps when cross-compiling. Not to be confused with --with-sysroot.
 		--with-build-sysroot="${ESYSROOT}"
-	)
 
-	is_cross && myconf+=(
-		--with-sysroot="\${prefix}/${CTARGET}"
-		--includedir="\${prefix}/include/${CTARGET}"
-		--with-gdb-datadir="\${datadir}/gdb/${CTARGET}"
-	)
-
-	# gdbserver only works for native targets (CHOST==CTARGET).
-	# it also doesn't support all targets, so rather than duplicate
-	# the target list (which changes between versions), use the
-	# "auto" value when things are turned on, which is triggered
-	# whenever no --enable or --disable is given
-	if is_cross || use !server ; then
-		myconf+=( --disable-gdbserver )
-	fi
-
-	myconf+=(
 		--enable-64-bit-bfd
 		--disable-install-libbfd
 		--disable-install-libiberty
@@ -239,6 +221,8 @@ src_configure() {
 		# For gdb itself, it'll use the system version.
 		--without-zlib
 		--with-system-zlib
+		--with-system-gdbinit="${EPREFIX}"/etc/gdbinit
+		--with-system-gdbinit-dir="${EPREFIX}"/etc/gdbinit.d
 		--with-separate-debug-dir="${EPREFIX}"/usr/lib/debug
 		--with-amd-dbgapi=$(usex rocm)
 		$(use_with xml expat)
@@ -259,6 +243,21 @@ src_configure() {
 		# "${S}"/gdb/configure --help | grep without-lib | sort
 		--without-lib{expat,gmp,iconv,ipt,lzma,mpfr,xxhash}-prefix
 	)
+
+	is_cross && myconf+=(
+		--with-sysroot="\${prefix}/${CTARGET}"
+		--includedir="\${prefix}/include/${CTARGET}"
+		--with-gdb-datadir="\${datadir}/gdb/${CTARGET}"
+	)
+
+	# gdbserver only works for native targets (CHOST==CTARGET).
+	# it also doesn't support all targets, so rather than duplicate
+	# the target list (which changes between versions), use the
+	# "auto" value when things are turned on, which is triggered
+	# whenever no --enable or --disable is given
+	if is_cross || use !server ; then
+		myconf+=( --disable-gdbserver )
+	fi
 
 	# source-highlight is detected with pkg-config: bug #716558
 	export ac_cv_path_pkg_config_prog_path="$(tc-getPKG_CONFIG)"
@@ -287,6 +286,10 @@ src_install() {
 	emake DESTDIR="${D}" install
 
 	find "${ED}"/usr -name libiberty.a -delete || die
+
+	dodir /etc
+	touch "${ED}"/etc/gdbinit || die
+	keepdir /etc/gdbinit.d
 
 	use sim && use multitarget && strip-lto-bytecode
 
