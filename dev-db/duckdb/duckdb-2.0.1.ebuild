@@ -3,7 +3,7 @@
 
 EAPI=8
 
-CHECKREQS_DISK_BUILD="20G"
+CHECKREQS_DISK_BUILD="32G"
 
 inherit cmake dot-a check-reqs
 
@@ -19,10 +19,19 @@ KEYWORDS="~amd64"
 
 RESTRICT="test"
 
+DEPEND="app-arch/brotli:="
+RDEPEND="${DEPEND}"
+BDEPEND="virtual/pkgconfig"
+
+PATCHES=(
+	"${FILESDIR}/duckdb-2.0.1-system-brotli.patch"
+)
+
 src_prepare() {
 	cd third_party/thrift/thrift/transport/
 	eapply "${FILESDIR}/thrift-cstdint.patch"
 	cd "${S}"
+	rm -r third_party/brotli || die
 	eapply_user
 	cmake_src_prepare
 }
