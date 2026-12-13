@@ -1,14 +1,14 @@
 DEFINED_PHASES=compile install postinst postrm preinst prepare setup
-DEPEND=|| ( dev-java/openjdk-bin:17 dev-java/openjdk:17 ) >=dev-java/java-config-2.2.0-r3
+DEPEND=|| ( dev-java/openjdk-bin:25 dev-java/openjdk:25 ) >=dev-java/java-config-2.2.0-r3
 DESCRIPTION=A cross-platform personal finance application
 EAPI=8
 HOMEPAGE=https://moneydance.com/
 INHERIT=desktop java-pkg-2 xdg-utils
 KEYWORDS=~amd64
 LICENSE=Apache-1.0 Apache-2.0 BSD CPAL-1.0 CPL-1.0 CSL-2.0 LGPL-2 MIT TIK
-RDEPEND=|| ( dev-java/openjdk-bin:17 dev-java/openjdk:17 ) >=dev-java/java-config-2.2.0-r3
+RDEPEND=|| ( dev-java/openjdk-bin:25 dev-java/openjdk:25 ) >=dev-java/java-config-2.2.0-r3
 RESTRICT=bindist mirror
 SLOT=0
-SRC_URI=https://infinitekind.com/stabledl/2024_5117/Moneydance_linux_amd64.tar.gz -> moneydance-2024.5117-amd64.tar.gz
+SRC_URI=https://infinitekind.com/stabledl/2024.4.5253/Moneydance_linux_amd64.tar.gz -> moneydance-2024.4.5253-amd64.tar.gz
 _eclasses_=desktop	e447b5f77146d69797e9f03ff177f3f1	java-utils-2	4fa0be92748bc228f31bd845d285d7f9	java-pkg-2	438c2725ea326202d7fc1eb31af76813	xdg-utils	42869b3c8d86a70ef3cf75165a395e09
-_md5_=388245e45ccde3e9d12e8a9e40094edf
+_md5_=82a2f6f0929be310650a2b080a16e8f2
