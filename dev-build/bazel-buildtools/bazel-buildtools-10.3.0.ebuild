@@ -17,11 +17,11 @@ else
 	SRC_URI="https://github.com/bazelbuild/${REAL_PN}/archive/refs/tags/v${PV}.tar.gz
 		-> ${P}.gh.tar.gz"
 	S="${WORKDIR}/${REAL_PN}-${PV}"
-	KEYWORDS="amd64 arm64 ~x86"
+	KEYWORDS="~amd64 ~arm64 ~x86"
 fi
 
 SRC_URI+="
-	https://dev.gentoo.org/~xgqt/distfiles/deps/${PN}-10.1.0-deps.tar.xz
+	https://dev.gentoo.org/~xgqt/distfiles/deps/${PN}-10.3.0-deps.tar.xz
 "
 
 LICENSE="Apache-2.0"
