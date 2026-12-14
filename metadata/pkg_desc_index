@@ -399,6 +399,7 @@ acct-group/systemd-oom 0-r2: System group: systemd-oom
 acct-group/systemd-resolve 0-r3: System group: systemd-resolve
 acct-group/systemd-timesync 0-r3: System group: systemd-timesync
 acct-group/tape 0-r3: System group: tape
+acct-group/taskchampion 0: Group for net-misc/taskchampion-sync-server
 acct-group/teamspeak 0-r3: A group for the TeamSpeak server
 acct-group/telegraf 0-r3: System group: telegraf
 acct-group/tenshi 0-r2: Group for app-admin/tenshi
@@ -837,6 +838,7 @@ acct-user/systemd-network 0-r3: System user: systemd-network
 acct-user/systemd-oom 0-r2: System user: systemd-oom
 acct-user/systemd-resolve 0-r3: System user: systemd-resolve
 acct-user/systemd-timesync 0-r3: System user: systemd-timesync
+acct-user/taskchampion 0: User for net-misc/taskchampion-sync-server
 acct-user/teamspeak 0-r3: A user for the TeamSpeak server
 acct-user/telegraf 0-r3: User for telegraf
 acct-user/tenshi 0-r2: User for app-admin/tenshi
@@ -15551,6 +15553,7 @@ net-misc/suite3270 4.3_p6 4.4_p6 4.5_p5: Complete 3270 (S390) access package
 net-misc/sunshine 2026.516.143833-r2 2026.914.233613 9999: Self-hosted game stream host for Moonlight
 net-misc/sysrepo 3.3.10: YANG-based configuration and operational state data store
 net-misc/taptap 1.0-r2: Program to link two /dev/net/tun to form virtual ethernet
+net-misc/taskchampion-sync-server 0.7.1: Sync server for Taskwarrior 3 / TaskChampion
 net-misc/taylor-uucp 1.07-r7: Taylor UUCP
 net-misc/tcpsound 0.3.1-r1: Play sounds in response to network traffic
 net-misc/teamviewer 15.73.5 15.82.6-r1 15.84.7-r1: All-In-One Solution for Remote Access and Support over the Internet
@@ -17987,7 +17990,7 @@ sys-kernel/genkernel 4.3.17-r4 4.3.18 4.3.18-r1 9999: Gentoo automatic kernel bu
 sys-kernel/gentoo-kernel 6.1.194 6.6.164 6.12.121 6.18.67 7.3.8 7.3.9: Linux kernel built with Gentoo patches
 sys-kernel/gentoo-kernel-bin 6.1.194 6.6.164 6.12.121 6.18.67 7.3.8 7.3.9: Pre-built Linux kernel with Gentoo patches
 sys-kernel/gentoo-kernel-modprep 6.1.194 6.6.164 6.12.121 6.18.67 7.3.8 7.3.9: Minimal subset of gentoo-kernel-bin for building modules, for containers
-sys-kernel/gentoo-sources 6.1.194 6.6.164 6.12.121 6.18.67 7.3.8: Full sources including the Gentoo patchset for the 7.3 kernel tree
+sys-kernel/gentoo-sources 6.1.194 6.1.195 6.6.164 6.6.165 6.12.121 6.12.122 6.18.67 6.18.68 7.3.8 7.3.9: Full sources including the Gentoo patchset for the 7.3 kernel tree
 sys-kernel/git-sources 7.4_rc1 7.4_rc2 7.4_rc3 7.4_rc4 7.4_rc5 7.4_rc6 7.4_rc7: The very latest -git version of the Linux kernel
 sys-kernel/gnumach 1.8_p20260224 1.8_p20260330 1.8_p20260630 9999: GNU Mach microkernel, for the Hurd
 sys-kernel/hurd 0.9_p20251029 0.9_p20260331 0.9_p20260630 9999: GNU Hurd is the GNU project's replacement for UNIX
