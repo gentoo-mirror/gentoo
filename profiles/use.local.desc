@@ -5901,6 +5901,10 @@ net-dns/pdns-recursor:dns-over-tls - Enable support for DNS over TLS
 net-dns/pdns-recursor:dnstap - Enable support for dnstap
 net-dns/pdns-recursor:sodium - Use dev-libs/libsodium for cryptography
 net-dns/pdnsd:urandom - Linux-only: use /dev/urandom (pseudo-random number generation) instead of the default use of random() PRNG.
+net-dns/pihole:cron - Installs cron job
+net-dns/pihole-ftl:conntrack - Build with dnsmasq conntrack support (net-libs/libnetfilter_conntrack)
+net-dns/pihole-ftl:dbus - Build with dnsmasq DBus support (sys-apps/dbus)
+net-dns/pihole-ftl:nftables - Build with dnsmasq nftset support (net-firewall/nftables)
 net-dns/rbldnsd:ipv6 - Support listening on ipv6 addresses and ipv6 database entries.
 net-dns/resolvconf-symlink:symlink - Actually replace /etc/resolv.conf with a symlink. Without this flag, the ebuild is a no-op.
 net-dns/unbound:dnscrypt - Enable DNSCrypt support
