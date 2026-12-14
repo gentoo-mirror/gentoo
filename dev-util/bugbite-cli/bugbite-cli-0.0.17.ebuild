@@ -3,7 +3,7 @@
 
 EAPI=8
 
-RUST_MIN_VER="1.93.0"
+RUST_MIN_VER="1.99.0"
 
 inherit cargo edo multiprocessing shell-completion
 
