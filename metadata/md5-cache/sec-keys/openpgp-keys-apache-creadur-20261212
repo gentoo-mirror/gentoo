@@ -1,0 +1,15 @@
+BDEPEND=app-alternatives/gpg test? ( app-crypt/pgpdump )
+DEFINED_PHASES=compile install test
+DESCRIPTION=OpenPGP keys used by creadur.apache.org
+EAPI=8
+HOMEPAGE=https://creadur.apache.org
+INHERIT=sec-keys
+IUSE=test
+KEYWORDS=amd64 arm64 ppc64
+LICENSE=public-domain
+PROPERTIES=test_network
+RESTRICT=!test? ( test ) test
+SLOT=0
+SRC_URI=https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xEA6141E8E49E560C224B2F74D5334E75B1313DE2 -> openpgp-keys-apache-creadur01-ubuntu-20261212.asc https://downloads.apache.org/creadur/KEYS -> openpgp-keys-apache-creadur-20261212-KEYS.asc
+_eclasses_=eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	edob	357e125b8c5cad0deccb625e537ea831	edo	e472083829a6e7ff43a197cf536728a2	sec-keys	5079b308dfcf0a725867581a89ce52e8
+_md5_=21f26abb3b3ae9e27f1415d3113f8c8d
