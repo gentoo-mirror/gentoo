@@ -23,7 +23,7 @@ SRC_URI="
 
 LICENSE="BSD-2 MIT Unlicense"
 SLOT="0"
-KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~m68k ~mips ~ppc ppc64 ~riscv ~s390 ~sparc x86 ~arm64-macos ~x64-macos ~x64-solaris"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86 ~arm64-macos ~x64-macos ~x64-solaris"
 
 DEPEND="
 	dev-libs/gmp:=
@@ -48,6 +48,8 @@ src_prepare() {
 
 	# force sanitizer detection to fail, they break tests x_x
 	sed -i -e 's:-fsanitize=[a-z]*::g' src/test/CMakeLists.txt || die
+	# remove -Werror, it breaks building tests
+	sed -i -e 's:-Werror::g' src/test/CMakeLists.txt || die
 }
 
 check_x86_opt() {

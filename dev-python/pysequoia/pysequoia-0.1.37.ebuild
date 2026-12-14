@@ -19,12 +19,10 @@ HOMEPAGE="
 	https://pypi.org/project/pysequoia/
 "
 
-if [[ ${PKGBUMPING} != ${PVR} ]]; then
-	SRC_URI+="
-		https://github.com/gentoo-crate-dist/${PN}/releases/download/v${PV}/${P}-crates.tar.xz
-		${CARGO_CRATE_URIS}
-	"
-fi
+SRC_URI+="
+	https://github.com/gentoo-crate-dist/${PN}/releases/download/v${PV}/${P}-crates.tar.xz
+	${CARGO_CRATE_URIS}
+"
 
 LICENSE="Apache-2.0"
 # Dependent crate licenses
@@ -33,7 +31,7 @@ LICENSE+="
 	Unicode-3.0 ZLIB
 "
 SLOT="0"
-KEYWORDS="amd64 ~arm64"
+KEYWORDS="~amd64 ~arm64 ~x86"
 
 QA_FLAGS_IGNORED="usr/lib/python.*/site-packages/pysequoia/.*.so"
 

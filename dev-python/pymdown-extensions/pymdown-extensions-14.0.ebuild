@@ -17,16 +17,16 @@ HOMEPAGE="
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="amd64 ~arm arm64 ~ppc ~ppc64 ~riscv x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~ppc64 ~riscv ~x86"
 
 RDEPEND="
-	>=dev-python/markdown-3.6[${PYTHON_USEDEP}]
+	>=dev-python/markdown-3.11.0[${PYTHON_USEDEP}]
 	dev-python/pyyaml[${PYTHON_USEDEP}]
 "
 
 BDEPEND="
 	test? (
-		>=dev-python/pygments-2.19.1[${PYTHON_USEDEP}]
+		>=dev-python/pygments-2.20.0[${PYTHON_USEDEP}]
 	)
 "
 
