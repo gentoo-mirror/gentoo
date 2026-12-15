@@ -1,0 +1,14 @@
+BDEPEND=~sci-mathematics/lean-4.36.0
+DEFINED_PHASES=compile install test
+DEPEND=>=dev-libs/gmp-6.3.0:= dev-libs/libuv:= >=dev-libs/mimalloc-3.4.5:= ~sci-mathematics/lean-4.36.0 ~sci-mathematics/cadical-2.2.1
+DESCRIPTION=An external lean checker with a proof of consistency
+EAPI=8
+HOMEPAGE=https://github.com/leanprover/con-leche
+INHERIT=multiprocessing toolchain-funcs
+KEYWORDS=~amd64
+LICENSE=Apache-2.0 MIT
+RDEPEND=>=dev-libs/gmp-6.3.0:= dev-libs/libuv:= >=dev-libs/mimalloc-3.4.5:=
+SLOT=0
+SRC_URI=https://github.com/leanprover/con-leche/archive/b46cb0e6138d975e657857526839a3c7d8a1df20.tar.gz -> con-leche-0_p20260910.tar.gz
+_eclasses_=multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
+_md5_=6984bfd167e4638d8555e103259c3cc7
