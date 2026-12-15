@@ -59,6 +59,7 @@ src_prepare() {
 	mkdir -p src/main/java9 || die
 	cat <<- MODULE-INFO > src/main/java9/module-info.java || die "MODULE-INFO"
 		module com.github.luben.zstd_jni {
+			requires java.base;
 			exports com.github.luben.zstd;
 			exports com.github.luben.zstd.util;
 		}
@@ -84,7 +85,8 @@ src_compile() {
 	# suport this. So we move it there manually.
 	mv target/classes/{META-INF/versions/9/,}module-info.class || die
 	rmdir target/classes/META-INF/versions/9 || die
-	jar cf zstd-jni.jar -C target/classes . || die
+	echo 'Multi-Release: true' >> target/classes/META-INF/MANIFEST.MF || die "add true"
+	jar cfm zstd-jni.jar target/classes/META-INF/MANIFEST.MF -C target/classes . || die
 }
 
 src_install() {
