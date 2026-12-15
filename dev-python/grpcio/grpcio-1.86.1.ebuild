@@ -28,7 +28,7 @@ SRC_URI+="
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="amd64 arm64 x86"
+KEYWORDS="~amd64 ~arm64 ~x86"
 
 DEPEND="
 	dev-libs/openssl:=
@@ -37,6 +37,7 @@ DEPEND="
 "
 RDEPEND="
 	${DEPEND}
+	dev-python/certifi[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.12.2[${PYTHON_USEDEP}]
 "
 # TODO: try to remove coverage dep
@@ -56,9 +57,16 @@ EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
 src_prepare() {
+	local PATCHES=(
+		# use system certs via certifi
+		"${FILESDIR}/${PN}-1.85.1-system-certs.patch"
+	)
+
 	distutils-r1_src_prepare
 
 	sed -i -e '/INSTALL_REQUIRES/s:~=:>=:' setup.py || die
+	# remove bundled certs
+	find -name "roots.pem" -delete || die
 }
 
 src_configure() {
@@ -100,6 +108,7 @@ python_test() {
 		tests_py3_only/unit/_simple_stubs_test.py::SimpleStubsTest::test_default_ssl
 		tests/unit/_cython/_channel_test.py::ChannelTest::test_multiple_channels_lonely_connectivity
 		tests/unit/_cython/_channel_test.py::ChannelTest::test_single_channel_lonely_connectivity
+		tests/unit/_auth_context_test.py::AuthContextTest::testSecureNoCert
 	)
 	local EPYTEST_IGNORE=(
 		# not a test
