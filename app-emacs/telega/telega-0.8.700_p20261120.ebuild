@@ -15,19 +15,20 @@ if [[ "${PV}" == *9999* ]] ; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/zevlg/${PN}.el"
 else
-	[[ "${PV}" == *p20260806 ]] && COMMIT="c7273cce799d60b6c8bb470cfa26ed267324ff02"
+	[[ "${PV}" == *p20261120 ]] && COMMIT="5c958f8361edfcd72c19a12ebef298dd8209374c"
 	SRC_URI="https://github.com/zevlg/${PN}.el/archive/${COMMIT}.tar.gz
 		-> ${P}.gh.tar.gz"
 	S="${WORKDIR}/${PN}.el-${COMMIT}"
-	KEYWORDS="amd64"
+	KEYWORDS="~amd64"
 fi
 
 LICENSE="GPL-3+"
 SLOT="0"
 RESTRICT="test"
 
+# Base deps on consts in telega.el: telega-version and telega-tdlib-min-version
 DEPEND="
-	net-libs/tdlib:0/1.8.66
+	>=net-libs/tdlib-1.8.66:= <net-libs/tdlib-1.8.71:=
 	virtual/zlib:=
 "
 RDEPEND="
