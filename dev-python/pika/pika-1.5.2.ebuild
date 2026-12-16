@@ -35,6 +35,11 @@ EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
 python_test() {
+	local EPYTEST_DESELECT=(
+		# requires the git repo
+		tests/unit/benchmark_prefilled_drain_tests.py::MaterializeTests::test_a_ref_is_extracted_and_removed_with_the_stack
+	)
+
 	epytest -k "not test_with_gevent"
 }
 
@@ -53,6 +58,7 @@ src_test() {
 	done
 	einfo "rabbitmq is ready"
 
+	> tests/__init__.py || die
 	distutils-r1_src_test
 
 	einfo "Stopping rabbitmq"
