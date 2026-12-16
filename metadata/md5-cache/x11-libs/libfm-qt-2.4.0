@@ -1,4 +1,4 @@
-BDEPEND=>=dev-qt/qttools-6.6:6[linguist] >=dev-util/lxqt-build-tools-2.4.0 virtual/pkgconfig app-alternatives/ninja >=dev-build/cmake-3.28.5
+BDEPEND=>=dev-qt/qttools-6.6:6[linguist] >=dev-util/lxqt-build-tools-2.4.0 <dev-util/lxqt-build-tools-2.5.0 virtual/pkgconfig app-alternatives/ninja >=dev-build/cmake-3.28.5
 DEFINED_PHASES=compile configure install postinst postrm preinst prepare test
 DEPEND=dev-libs/glib:2 >=dev-qt/qtbase-6.6:6=[gui,widgets,X] >=lxde-base/menu-cache-1.1.0:= =lxqt-base/lxqt-menu-data-2.4* media-libs/libexif x11-libs/libxcb:=
 DESCRIPTION=Qt Library for Building File Managers
@@ -12,4 +12,4 @@ RDEPEND=dev-libs/glib:2 >=dev-qt/qtbase-6.6:6=[gui,widgets,X] >=lxde-base/menu-c
 SLOT=0/17
 SRC_URI=https://github.com/lxqt/libfm-qt/releases/download/2.4.0/libfm-qt-2.4.0.tar.xz
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6	xdg	3ef49a87c52c8b77c476351195dfe575
-_md5_=611282152d138821d9f642a77d1af1f0
+_md5_=a80efbeafb77876a79c9125b070eb22d
