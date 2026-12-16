@@ -1,0 +1,15 @@
+BDEPEND=virtual/pkgconfig
+DEFINED_PHASES=install postinst prepare
+DEPEND=acct-group/pihole acct-user/pihole
+DESCRIPTION=A black hole for Internet advertisements
+EAPI=8
+HOMEPAGE=https://pi-hole.net/
+INHERIT=optfeature readme.gentoo-r1 shell-completion systemd
+IUSE=cron
+KEYWORDS=~amd64 ~x86
+LICENSE=EUPL-1.2
+RDEPEND=acct-group/pihole acct-user/pihole >=net-dns/pihole-ftl-6.9 >=net-dns/pihole-web-6.6 app-misc/jq net-dns/bind net-misc/curl sys-apps/iproute2 sys-apps/util-linux[caps]
+SLOT=0
+SRC_URI=https://github.com/pi-hole/pi-hole/archive/v6.6.tar.gz -> pihole-6.6.tar.gz
+_eclasses_=optfeature	58cc13bdc4e9a204077e1e7c9a1d7988	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	readme.gentoo-r1	9ca94b2d607e7454ca6cfb44ab8ce327	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	shell-completion	42587a281b8b546975e45fad82edcb50	systemd	a964c0cbe818b5729da1dbfcee5be861
+_md5_=04d33361608dd1e6bd7f6b0ada36a818
