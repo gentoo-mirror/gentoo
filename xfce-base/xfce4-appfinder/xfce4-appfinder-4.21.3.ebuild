@@ -17,12 +17,12 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~sparc ~x86"
 
 DEPEND="
-	>=dev-libs/glib-2.72.0
-	>=x11-libs/gtk+-3.24.0:3
-	>=xfce-base/garcon-4.18.0:=
-	>=xfce-base/libxfce4util-4.18.0:=
+	>=dev-libs/glib-2.80.0
+	>=x11-libs/gtk+-3.24.41:3
+	>=xfce-base/garcon-4.20.0:=
+	>=xfce-base/libxfce4util-4.20.0:=
 	>=xfce-base/libxfce4ui-4.21.0:=[gtk3(+)]
-	>=xfce-base/xfconf-4.18.0:=
+	>=xfce-base/xfconf-4.20.0:=
 "
 RDEPEND="
 	${DEPEND}
