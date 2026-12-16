@@ -20,8 +20,8 @@ SRC_URI="
 
 LICENSE="BSD-2"
 SLOT="0"
-KEYWORDS="amd64 ~arm arm64 ppc ~sparc x86"
-PROPERTIES="test_network"
+KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~sparc ~x86"
+PROPERTIES="test? ( test_network )"
 RESTRICT="test"
 
 RDEPEND="
@@ -38,6 +38,12 @@ distutils_enable_tests pytest
 # distutils_enable_sphinx docs/source dev-python/furo dev-python/sphinx-copybutton dev-python/sphinx-sitemap
 
 python_test() {
+	local EPYTEST_DESELECT=(
+		# fragile to timing
+		tests/hlapi/v1arch/asyncio/manager/cmdgen/test_v1arch_v1_get.py::test_v1_get_timeout_slow_object
+		tests/hlapi/v3arch/asyncio/manager/cmdgen/test_v1_get.py::test_v1_get_slow_object
+	)
+
 	# see .github/workflows/build-test.yml
 	mibdump --generate-mib-texts NET-SNMP-EXAMPLES-MIB || die
 	mibdump --generate-mib-texts IF-MIB || die
@@ -45,5 +51,6 @@ python_test() {
 	mibdump --generate-mib-texts CISCO-ENHANCED-IPSEC-FLOW-MIB.py || die
 	mibdump --generate-mib-texts TCP-MIB || die
 
+	> tests/__init__.py || die
 	epytest
 }

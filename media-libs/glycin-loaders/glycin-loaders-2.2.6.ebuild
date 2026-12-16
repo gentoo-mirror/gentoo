@@ -3,11 +3,13 @@
 
 EAPI=8
 
+PYTHON_COMPAT=( python3_{12..15} )
+
 CRATES="
 "
 RUST_MIN_VER=1.93.0
 
-inherit cargo meson
+inherit cargo meson python-any-r1 rust-toolchain toolchain-funcs
 
 MY_PV=${PV/_/.}
 MY_P=glycin-${MY_PV}
@@ -39,7 +41,6 @@ if [[ ${PV} != *_[ab]* ]]; then
 	KEYWORDS="amd64 ~arm arm64 ~riscv x86"
 fi
 IUSE="heif jpegxl svg test"
-REQUIRED_USE="test? ( heif jpegxl )"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
@@ -62,12 +63,20 @@ DEPEND="
 "
 BDEPEND="
 	test? (
+		${PYTHON_DEPS}
 		sys-apps/bubblewrap
 		sys-apps/dbus
 	)
 "
 
 QA_FLAGS_IGNORED="usr/libexec/glycin-loaders/.*"
+
+pkg_setup() {
+	rust_pkg_setup
+
+	# build-aux/setup-integration-test.py
+	use test && python-any-r1_pkg_setup
+}
 
 src_unpack() {
 	cargo_src_unpack
@@ -87,27 +96,48 @@ src_configure() {
 		glycin-raw
 	)
 	local formats_s=${formats[*]}
+	local skip_tests=(
+			$(usev !heif "heic avif")
+			$(usev !jpegxl jxl)
+			$(usev !svg "svg svgz")
+	)
+	local skip_tests_s=${skip_tests[*]}
 	local emesonargs=(
 		-Dprofile=$(usex debug dev release)
 		-Dglycin-loaders=true
 		-Dloaders="${formats_s// /,}"
+		-Dtest_skip_ext="${skip_tests_s// /,}"
 		-Dtests=$(usex test true false)
 		-Dlibglycin=false
 		-Dlibglycin-gtk4=false
 		-Dglycin-thumbnailer=false
-
-		# TODO: figure out why it fails
-		# https://gitlab.gnome.org/GNOME/glycin/-/issues/167
-		-Dtest_skip_ext=heic
 	)
+
+	if tc-is-cross-compiler; then
+		# the build system passes the target to cargo from this property
+		local cross_file="${T}"/meson.${CHOST}.${ABI}.ini.local
+		cat >> ${cross_file} <<-EOF || die
+			[properties]
+			rust_target='$(rust_abi)'
+		EOF
+		emesonargs+=( --cross-file "${cross_file}" )
+	fi
 
 	meson_src_configure
 	ln -s "${CARGO_HOME}" "${BUILD_DIR}/cargo-home" || die
+}
+
+src_compile() {
+	cargo_env meson_src_compile
 }
 
 src_test() {
 	# tests write to /proc/*/uid_map
 	# apparently, "addpredict /" in Portage breaks it
 	local -x SANDBOX_ON=0
-	meson_src_test
+	cargo_env meson_src_test
+}
+
+src_install() {
+	cargo_env meson_src_install
 }
