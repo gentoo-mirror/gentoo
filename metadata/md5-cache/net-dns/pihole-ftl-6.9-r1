@@ -7,10 +7,10 @@ HOMEPAGE=https://pi-hole.net/
 IDEPEND=filecaps? ( sys-libs/libcap )
 INHERIT=cmake fcaps toolchain-funcs
 IUSE=conntrack dbus nftables +readline +filecaps
-KEYWORDS=~amd64 ~x86
+KEYWORDS=~amd64 ~arm64 ~x86
 LICENSE=EUPL-1.2
 RDEPEND=dev-libs/nettle:=[gmp] net-dns/libidn2:= conntrack? ( net-libs/libnetfilter_conntrack ) dbus? ( sys-apps/dbus ) nftables? ( net-firewall/nftables:= ) readline? ( sys-libs/ncurses:= sys-libs/readline:= ) acct-group/pihole acct-user/pihole
 SLOT=0
 SRC_URI=https://github.com/pi-hole/FTL/archive/v6.9.tar.gz -> pihole-ftl-6.9.tar.gz
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6	fcaps	c94316d02a37fb5cbe79b7d41c729119
-_md5_=fb872a97094574cf5901bc0ed8aa93da
+_md5_=0d535a568eb7b96f47ee7f714faf2150
