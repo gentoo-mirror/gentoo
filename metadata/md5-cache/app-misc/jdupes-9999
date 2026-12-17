@@ -1,6 +1,6 @@
 BDEPEND=>=dev-vcs/git-1.8.2.1[curl]
 DEFINED_PHASES=compile install prepare unpack
-DEPEND=>=dev-libs/libjodycode-4.0.1
+DEPEND=>=dev-libs/libjodycode-4.2
 DESCRIPTION=Identify duplicate files on the filesystem
 EAPI=8
 HOMEPAGE=https://codeberg.org/jbruchon/jdupes
@@ -8,8 +8,8 @@ INHERIT=toolchain-funcs git-r3
 IUSE=+dedupe hardened
 LICENSE=MIT
 PROPERTIES=live
-RDEPEND=>=dev-libs/libjodycode-4.0.1
+RDEPEND=>=dev-libs/libjodycode-4.2
 RESTRICT=test
 SLOT=0
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	git-r3	989af4eb6ad3debdfcccb7cdedf6fd39
-_md5_=6b6c54153f74275a3e95fd3a4563ab0d
+_md5_=6067dac368dfdf6c9adfa2924b707980
