@@ -1,0 +1,14 @@
+BDEPEND=|| ( dev-lang/zig:0.17[llvm(+)] dev-lang/zig-bin:0.17 ) virtual/pkgconfig
+DEFINED_PHASES=compile configure install prepare setup test unpack
+DEPEND=app-arch/zstd:= sys-libs/ncurses:=[unicode(+)]
+DESCRIPTION=NCurses Disk Usage
+EAPI=8
+HOMEPAGE=https://ncdu.landless-city.net https://github.com/BratishkaErik/ncdu
+INHERIT=zig
+KEYWORDS=~amd64 ~arm64
+LICENSE=MIT
+RDEPEND=app-arch/zstd:= sys-libs/ncurses:=[unicode(+)]
+SLOT=0
+SRC_URI=https://github.com/BratishkaErik/ncdu/releases/download/v2.13.0/ncdu-2.13.0-src.tar.gz https://codeberg.org/ziglang/translate-c/archive/2.0.2.tar.gz -> translate_c-2.0.2-Q_BUWvBNBwBgPKQJPblip6M7AHNK_IPNPmyv4rSIQMQc.tar.gz https://codeberg.org/ziglang/arocc/archive/630d99ed60fe61ccabe721f1af60881f8b2adde3.tar.gz -> aro-0.0.0-JSD1QvCRNwC2O1Jkop9TO6sXb1U1vhrH8FnYK1VdEMKn.tar.gz
+_eclasses_=multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	edob	357e125b8c5cad0deccb625e537ea831	edo	e472083829a6e7ff43a197cf536728a2	flag-o-matic	fd3558f73f6503093adee69adf41020d	linux-info	efd923656513c879204fec6638eadee5	zig-utils	b8670f9a610964359c8de10d86390c87	zig	a218411a88def83f42f4b6bcc71cf215
+_md5_=375aa0d6c174bff72056b4bb5a10b040
