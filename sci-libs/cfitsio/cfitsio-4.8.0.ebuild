@@ -11,7 +11,7 @@ SRC_URI="https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/${P}.tar.gz"
 
 LICENSE="ISC"
 SLOT="0/10-r1"
-KEYWORDS="~alpha amd64 ~hppa ~loong ~ppc ppc64 ~riscv ~sparc x86 ~x64-macos"
+KEYWORDS="~alpha ~amd64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86 ~x64-macos"
 IUSE="bzip2 curl test tools"
 RESTRICT="!test? ( test )"
 
@@ -60,11 +60,4 @@ multilib_src_configure() {
 		-DUTILS=$(multilib_native_usex tools)
 	)
 	cmake_src_configure
-}
-
-multilib_src_install_all() {
-	dodoc README.md docs/*.pdf
-
-	docinto examples
-	dodoc utilities/{cookbook.{c,f},testprog.c,testf77.f,speed.c,smem.c}
 }

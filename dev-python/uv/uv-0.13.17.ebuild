@@ -5,9 +5,9 @@ EAPI=8
 
 CRATES="
 "
-RUST_MIN_VER="1.97.0"
+RUST_MIN_VER="1.98.0"
 
-inherit cargo check-reqs
+inherit cargo check-reqs shell-completion
 
 CRATE_PV=${PV}
 DESCRIPTION="A Python package installer and resolver, written in Rust"
@@ -39,33 +39,27 @@ LICENSE+="
 # ring crate
 LICENSE+=" openssl"
 SLOT="0"
-KEYWORDS="amd64 arm arm64 ~loong ppc64 ~riscv ~s390 x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 IUSE="test"
 RESTRICT="test"
-PROPERTIES="test_network"
+PROPERTIES="test? ( test_network )"
 
 DEPEND="
-	app-arch/bzip2:=
-	app-arch/xz-utils:=
 	app-arch/zstd:=
 "
 RDEPEND="
 	${DEPEND}
 "
-# git/curl: https://bugs.gentoo.org/984287
 BDEPEND="
 	virtual/pkgconfig
 	test? (
+		>=dev-vcs/git-2.56.0-r1
 		dev-lang/python:3.9
 		dev-lang/python:3.10
 		dev-lang/python:3.11
 		dev-lang/python:3.12
 		dev-lang/python:3.13
 		!!~dev-python/uv-0.5.0
-		|| (
-			>=dev-vcs/git-2.57
-			<net-misc/curl-8.23
-		)
 	)
 "
 
@@ -158,4 +152,9 @@ src_install() {
 		# https://docs.astral.sh/uv/reference/settings/#system-certs
 		system-certs = true
 	EOF
+
+	local uv_bin=$(cargo_target_dir)/uv
+	newbashcomp - uv < <("${uv_bin}" generate-shell-completion bash)
+	newfishcomp - uv < <("${uv_bin}" generate-shell-completion fish)
+	newzshcomp - uv < <("${uv_bin}" generate-shell-completion zsh)
 }
