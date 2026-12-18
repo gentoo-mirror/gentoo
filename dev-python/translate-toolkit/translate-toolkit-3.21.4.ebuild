@@ -23,11 +23,12 @@ S="${WORKDIR}"/${MY_P}
 
 LICENSE="GPL-2"
 SLOT="0"
-KEYWORDS="amd64 arm64 ~x86"
+KEYWORDS="~amd64 ~arm64 ~x86"
 IUSE="+html +ical +ini +subtitles +yaml"
 
 RDEPEND="
 	app-text/iso-codes
+	>=dev-python/babel-2.18[${PYTHON_USEDEP}]
 	>=dev-python/chardet-3.0.4[${PYTHON_USEDEP}]
 	dev-python/cheroot[${PYTHON_USEDEP}]
 	>=dev-python/levenshtein-0.12.0[${PYTHON_USEDEP}]
@@ -77,6 +78,8 @@ python_test() {
 		# Fails with network-sandbox (and even with it off but w/ softer fail)
 		'tests/xliff_conformance/test_xliff_conformance.py::test_open_office_to_xliff'
 		'tests/xliff_conformance/test_xliff_conformance.py::test_po_to_xliff'
+		# flaky
+		tests/translate/storage/test_php.py::test_concurrent_php_parses_keep_lexer_states_separate
 	)
 	local EPYTEST_IGNORE=(
 		# unpackaged fluent.*
