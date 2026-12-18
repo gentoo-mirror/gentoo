@@ -103,6 +103,7 @@ src_configure() {
 			-DTVNC_DRI3=$(usex dri3)
 			-DXKB_BIN_DIRECTORY=/usr/bin
 			-DXKB_DFLT_RULES=base
+			-DCMAKE_INSTALL_SYSCONFDIR=/etc
 		)
 		if use ssl ; then
 			# Link properly against OpenSSL to ensure
