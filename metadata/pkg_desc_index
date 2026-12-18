@@ -3994,7 +3994,7 @@ dev-cpp/prometheus-cpp 1.2.4: Prometheus Client Library for Modern C++
 dev-cpp/pystring 1.1.4-r1 1.1.4-r2: C++ functions matching the interface and behavior of python string methods
 dev-cpp/random123 1.14.0: library of counter-based random number generators (CBRNGs)
 dev-cpp/range-v3 0.12.0-r1: Range library for C++14/17/20, basis for C++20's std::ranges
-dev-cpp/rapidfuzz-cpp 3.3.4 3.3.5 3.4.0 4.0.0: Rapid fuzzy string matching in C++
+dev-cpp/rapidfuzz-cpp 3.3.4 3.3.5 3.4.0 4.0.0 4.1.0: Rapid fuzzy string matching in C++
 dev-cpp/rapidyaml 0.12.1 0.15.2: Library to parse and emit YAML, and do it fast
 dev-cpp/robin-map 1.3.0 1.4.0-r1 1.4.1 9999: C++ fast hash map and hash set using robin hood hashing
 dev-cpp/scitokens-cpp 1.4.1: C++ implementation of the SciTokens library with a C library interface
@@ -8379,7 +8379,7 @@ dev-python/beartype 0.23.1: Unbearably fast runtime type checking in pure Python
 dev-python/beautifulsoup4 4.15.0: Pythonic idioms for iterating, searching, and modifying an HTML/XML parse tree
 dev-python/behave 1.3.3: BDD, Python style
 dev-python/beniget 0.4.2_p1 0.5.0-r1 0.5.1: Extract semantic information about static Python code
-dev-python/berkeleydb 18.1.20 18.1.21: Python bindings for Oracle Berkeley DB
+dev-python/berkeleydb 18.1.21 18.1.22: Python bindings for Oracle Berkeley DB
 dev-python/betamax 0.9.0: python-requests HTTP exchanges recorder
 dev-python/betamax-matchers 0.4.0-r1: A group of experimental matchers for Betamax
 dev-python/bibtexparser 2.1.0: A BibTeX parser written in Python
@@ -8427,8 +8427,8 @@ dev-python/cerberus 1.3.8: A lightweight and extensible data-validation library 
 dev-python/certifi 3024.7.22: A certifi hack to use system trust store on Linux/FreeBSD
 dev-python/cffi 2.1.1: Foreign Function Interface for Python calling C code
 dev-python/cfgv 3.5.0: Validate configuration and produce human-readable error messages
-dev-python/cfn-lint 1.60.0 1.60.1 1.61.0 1.63.0: CloudFormation Linter
-dev-python/cftime 1.6.6.1: Time-handling functionality from netcdf4-python
+dev-python/cfn-lint 1.60.1 1.61.0 1.63.0 1.64.0: CloudFormation Linter
+dev-python/cftime 1.6.6.1 1.6.7: Time-handling functionality from netcdf4-python
 dev-python/chainstream 1.0.2: Chain I/O-Streams together into a single stream
 dev-python/chameleon 4.6.0 4.6.1: Fast HTML/XML template compiler for Python
 dev-python/chardet 6.0.0_p1: Universal encoding detector
@@ -8567,7 +8567,7 @@ dev-python/docker 7.2.0: Python client for Docker
 dev-python/docopt 0.6.2-r5: Pythonic argument parser, that will make you smile
 dev-python/docstring-parser 0.18.0: Parse Python docstrings in reST, Google and Numpydoc format
 dev-python/docstring-to-markdown 0.17: On the fly conversion of Python docstrings to markdown
-dev-python/docutils 0.23 0.23.1: Python Documentation Utilities (reference reStructuredText impl.)
+dev-python/docutils 0.23 0.23.1 0.23.2: Python Documentation Utilities (reference reStructuredText impl.)
 dev-python/docutils-glep 1.7: Gentoo GLEP support for docutils
 dev-python/dogpile-cache 1.5.0: A locking API for expiring values while a single thread generates a new value
 dev-python/doit 0.37.0: Automation tool
@@ -8612,9 +8612,9 @@ dev-python/expecttest 0.3.0: golden tests
 dev-python/extras 1.0.0-r2: Useful extra bits for Python that should be in the standard library
 dev-python/eyed3 0.9.9 0.9.10 0.9.11: Module for manipulating ID3 (v1 + v2) tags in Python
 dev-python/ezgb 0.2.2: A standalone Python library for working with git-bug repositories
-dev-python/faker 40.38.0 40.43.0 40.44.0 40.54.0 40.63.0 40.69.0: A Python package that generates fake data for you
+dev-python/faker 40.38.0 40.54.0 40.63.0 40.69.0 40.83.0: A Python package that generates fake data for you
 dev-python/fakeredis 2.40.0 2.41.0: Fake implementation of redis API for testing purposes
-dev-python/fastapi 0.168.0 0.168.1: High performance framework, easy to learn, fast to code, ready for production
+dev-python/fastapi 0.168.0 0.168.1 0.168.3: High performance framework, easy to learn, fast to code, ready for production
 dev-python/fastbencode 0.3.12: Implementation of bencode with Rust implementation
 dev-python/fasteners 0.20: Python package that provides useful locks
 dev-python/fastexcel 0.21.0 0.22.0: A fast excel file reader for Python, written in Rust
@@ -8875,7 +8875,7 @@ dev-python/keyutils 0.6-r2: A set of python bindings for keyutils
 dev-python/kgb 7.3: Python function spy support for unit tests
 dev-python/kiwisolver 1.5.1: An efficient C++ implementation of the Cassowary constraint solving algorithm
 dev-python/klein 24.8.0: Micro-framework for developing production-ready web services with Python
-dev-python/knowit 0.7.1 0.8.0: Know better your media files
+dev-python/knowit 0.7.1-r1 0.8.0 0.8.1: Know better your media files
 dev-python/kombu 5.7.0: AMQP Messaging Framework for Python
 dev-python/krb5 0.10.0: Kerberos API bindings for Python
 dev-python/lap 0.5.13 0.5.14: Linear Assignment Problem solver (LAPJV/LAPMOD)
@@ -8890,7 +8890,7 @@ dev-python/leather 0.4.1: Python charting for 80% of humans
 dev-python/leechcorepyc 2.22.3: Python binding for LeechCore Physical Memory Acquisition Library
 dev-python/legacy-cgi 2.6.4: Fork of the standard library cgi and cgitb modules (deprecated)
 dev-python/lesscpy 0.15.2: A compiler written in Python for the LESS language
-dev-python/levenshtein 0.27.5 0.27.6: Functions for fast computation of Levenshtein distance, and edit operations
+dev-python/levenshtein 0.27.5 0.27.6 0.28.0: Functions for fast computation of Levenshtein distance, and edit operations
 dev-python/lhafile 0.3.1 0.4.1: LHA archive support for Python
 dev-python/libarchive-c 5.3: A Python interface to libarchive
 dev-python/libcst 1.9.0: A concrete syntax tree with AST-like properties for Python
@@ -8906,7 +8906,7 @@ dev-python/libusb1 3.4.0: Python ctype-based wrapper around libusb1
 dev-python/libvirt-python 11.10.0 12.0.0 12.1.0 12.2.0 12.6.0 12.7.0 12.10.0 9999: libvirt Python bindings
 dev-python/license-expression 30.4.4: Parse, compare, simplify and normalize license expressions
 dev-python/line-profiler 5.1.0: Line-by-line profiler
-dev-python/linkify-it-py 2.2.0 2.2.1: Links recognition library with full unicode support
+dev-python/linkify-it-py 2.2.0 2.2.1 2.2.2: Links recognition library with full unicode support
 dev-python/linode-metadata 0.4.0-r1 0.5.0: Python bindings for the Linode Metadata Service
 dev-python/linuxdoc 20240924 99999999: Sphinx-doc extensions for sophisticated C developer
 dev-python/lit 20.1.8 21.1.8 22.1.8 23.1.6 23.1.7 23.1.8 24.0.0_pre20261128 24.0.0_pre20261203 24.0.0.9999: A stand-alone install of the LLVM suite testing tool
@@ -8926,7 +8926,7 @@ dev-python/looseversion 1.3.0: A backwards/forwards-compatible fork of distutils
 dev-python/lrcalc 2.1-r3: Python bindings for sci-mathematics/lrcalc
 dev-python/lsprotocol 2025.0.0-r1: Language Server Protocol types code generator packages
 dev-python/lxml 6.1.3 6.2.0 6.2.1: A Pythonic binding for the libxml2 and libxslt libraries
-dev-python/lxml-html-clean 0.4.6 0.4.7: Separate project for HTML cleaning functionalities copied from lxml.html.clean
+dev-python/lxml-html-clean 0.4.6 0.4.7 0.4.8: Separate project for HTML cleaning functionalities copied from lxml.html.clean
 dev-python/lz4 4.4.5: LZ4 Bindings for Python
 dev-python/lzallright 0.3.0: Python bindings for lzokay library
 dev-python/makefun 1.16.0: Small library to dynamically create Python functions
@@ -8996,7 +8996,7 @@ dev-python/mygpoclient 1.10: A gpodder.net client library
 dev-python/mypy 2.4.1 2.5.0: Optional static typing for Python
 dev-python/mypy-extensions 1.1.0 1.2.0: Type system extensions for programs checked with mypy
 dev-python/mysqlclient 2.2.8 2.3.0 2.3.1 2.3.2: Python interface to MySQL
-dev-python/myst-parser 5.2.0: Extended commonmark compliant parser, with bridges to Sphinx
+dev-python/myst-parser 5.2.0 5.2.1: Extended commonmark compliant parser, with bridges to Sphinx
 dev-python/nagiosplugin 1.4.0: A class library for writing nagios-compatible plugins
 dev-python/nanobind 2.12.0 2.15.0 3.1.0: Tiny and efficient C++/Python bindings
 dev-python/narwhals 2.28.0 2.29.0 2.30.0 2.31.0: Extremely lightweight compatibility layer between dataframe libraries
@@ -9031,7 +9031,7 @@ dev-python/notebook-shim 0.2.4: A shim layer for notebook traits and config
 dev-python/notify2 0.3.1-r3: Python interface to DBus notifications
 dev-python/nox 2026.10.20: Flexible test automation for Python
 dev-python/ntplib 0.4.0-r1: Python NTP library
-dev-python/nuitka 4.4 4.4.1 4.4.2 4.4.3: Python to native compiler
+dev-python/nuitka 4.4.3 4.4.4: Python to native compiler
 dev-python/numexpr 2.14.2: Fast numerical array expression evaluator for Python and NumPy
 dev-python/numpy 2.4.6 2.5.1 2.5.4 2.5.5: Fast array and numerical python library
 dev-python/numpydoc 1.11.0: Sphinx extension to support docstrings in Numpy format
@@ -9051,10 +9051,10 @@ dev-python/openapi3 1.8.2: Python OpenAPI 3 Specification client and validator
 dev-python/openpyxl 3.1.5: Pure python reader and writer of Excel OpenXML files
 dev-python/opensearch-py 3.2.0: Python client for OpenSearch
 dev-python/openstackdocstheme 3.6.0 3.7.1: Theme and extension support for Sphinx documentation
-dev-python/openstacksdk 4.22.0 4.25.0 4.26.0: A collection of libraries for building applications to work with OpenStack
-dev-python/opentelemetry-api 1.45.2 1.46.1: OpenTelemetry Python API
-dev-python/opentelemetry-sdk 1.45.2 1.46.1: OpenTelemetry Python SDK
-dev-python/opentelemetry-semantic-conventions 1.45.2 1.46.1: OpenTelemetry Semantic Conventions
+dev-python/openstacksdk 4.22.0 4.25.0 4.26.0 4.27.0: A collection of libraries for building applications to work with OpenStack
+dev-python/opentelemetry-api 1.45.2 1.46.1 1.46.2: OpenTelemetry Python API
+dev-python/opentelemetry-sdk 1.45.2 1.46.1 1.46.2: OpenTelemetry Python SDK
+dev-python/opentelemetry-semantic-conventions 1.45.2 1.46.1 1.46.2: OpenTelemetry Semantic Conventions
 dev-python/opt-einsum 3.4.0: Optimized Einsum: A tensor contraction order optimizer
 dev-python/ordered-set 4.1.0-r1: A mutable set that remembers the order of its entries
 dev-python/orderedmultidict 1.0.1: Ordered Multivalue Dictionary. Powers furl
@@ -9269,7 +9269,7 @@ dev-python/pymad 0.11.3: Python wrapper for libmad MP3 decoding in python
 dev-python/pymdown-extensions 13.1 13.1.2 14.0: Extensions for Python Markdown
 dev-python/pymdown-lexers 0_pre20210902: Additional lexers for use in Pygments
 dev-python/pymdstat 0.5.1: Python library to parse Linux /proc/mdstat
-dev-python/pymediainfo 7.0.1: A Python wrapper for the MediaInfo library
+dev-python/pymediainfo 7.0.1 8.0.0: A Python wrapper for the MediaInfo library
 dev-python/pymetar 1.4-r2: Downloads and decodes to the weather report for a given station ID
 dev-python/pymilter 1.0.7_pre20251111 9999: module to enable python scripts to attach to Sendmail's libmilter API
 dev-python/pymongo 4.18.3 4.19.0 4.20.0 4.20.1 4.20.2 4.20.3: Python driver for MongoDB
@@ -9286,7 +9286,7 @@ dev-python/pyotp 2.10.0 2.11.2 2.12.0 2.12.1 2.12.2 2.12.3 2.12.4 2.12.5: PyOTP 
 dev-python/pyparsing 3.3.3 3.3.4: Easy-to-use Python module for text parsing
 dev-python/pyparted 3.13.0: Python bindings for sys-block/parted
 dev-python/pypax 0.9.5-r2 9999: Python module to get or set either PT_PAX and/or XATTR_PAX flags
-dev-python/pypdf 7.0.0 7.0.1 7.1.0 7.1.1 7.2.0 7.3.0 7.3.1 7.4.0: Python library to work with PDF files
+dev-python/pypdf 7.0.0 7.0.1 7.1.0 7.1.1 7.2.0 7.3.0 7.3.1 7.4.0 7.4.1: Python library to work with PDF files
 dev-python/pyperclip 1.11.0: A cross-platform clipboard module for Python
 dev-python/pyphen 0.18.1 0.19.0: Python module for hyphenation using hunspell dictionaries
 dev-python/pypi-attestations 0.0.30 0.0.31 0.0.32: Convert between Sigstore Bundles and PEP-740 Attestation objects
@@ -9443,7 +9443,7 @@ dev-python/python-memcached 1.62: Pure python memcached client
 dev-python/python-mimeparse 2.0.0: Basic functions for handling mime-types in python
 dev-python/python-mpd2 3.1.1: Python MPD client library
 dev-python/python-mpv 1.0.8: Python interface to the mpv media player
-dev-python/python-multipart 0.0.32 0.0.33 0.0.34: A streaming multipart parser for Python
+dev-python/python-multipart 0.0.33 0.0.34 0.0.36: A streaming multipart parser for Python
 dev-python/python-neutronclient 14.0.0 14.1.0: A client for the OpenStack Quantum API
 dev-python/python-novaclient 18.13.1: A client for the OpenStack Nova API
 dev-python/python-openstackclient 10.1.0 10.5.0 10.6.0 10.7.0: A client for the OpenStack APIs
@@ -9509,7 +9509,7 @@ dev-python/quart 0.22.0 0.23.1: A Python ASGI web microframework with the same A
 dev-python/quart-trio 0.12.0-r1 0.13.0: A Quart extension to provide trio support
 dev-python/radon 6.0.1-r2: Code Metrics in Python
 dev-python/random2 1.0.2: Python 2.7 random module ported to Python 3
-dev-python/rapidfuzz 3.14.6 3.14.7: Rapid fuzzy string matching in Python using various string metrics
+dev-python/rapidfuzz 3.14.6 3.14.7 4.0.0: Rapid fuzzy string matching in Python using various string metrics
 dev-python/rarfile 4.3 4.5: Module for RAR archive reading
 dev-python/ratelimit 2.2.1-r1: An API rate limit decorator for Python
 dev-python/rdflib 7.6.0: RDF library containing a triple store and parser/serializer
@@ -9617,7 +9617,7 @@ dev-python/shapely 2.2.0: Geometric objects, predicates, and operations
 dev-python/shellingham 1.5.4: Tool to Detect Surrounding Shell
 dev-python/shtab 1.12.1 1.13.0 1.14.1 1.14.2: Automagic shell tab completion for Python CLI applications
 dev-python/signedjson 1.1.4: Signs JSON objects with ED25519 signatures
-dev-python/signxml 5.2.0 5.3.0 5.3.1 5.4.0 9999: Python XML Signature and XAdES library
+dev-python/signxml 5.2.0 5.3.0 5.3.1 5.4.0 5.4.1 9999: Python XML Signature and XAdES library
 dev-python/sigstore 4.5.1 4.6.0: A tool for signing Python package distributions
 dev-python/sigstore-models 0.0.6 0.0.7 0.0.8: Pydantic based models for Sigstore's protobuf specifications
 dev-python/sigstore-rekor-types 0.0.18: Python models for Rekor's API types
@@ -9666,7 +9666,7 @@ dev-python/sphinx-panels 0.6.0-r2: A sphinx extension for creating panels in a g
 dev-python/sphinx-press-theme 0.9.1: A Sphinx-doc theme based on Vuepress
 dev-python/sphinx-prompt 1.10.2: Sphinx directive to add unselectable prompt
 dev-python/sphinx-pytest 0.3.0: Helpful pytest fixtures for Sphinx extensions
-dev-python/sphinx-rtd-theme 3.1.0: ReadTheDocs.org theme for Sphinx
+dev-python/sphinx-rtd-theme 3.1.0 3.1.1: ReadTheDocs.org theme for Sphinx
 dev-python/sphinx-tabs 3.4.7-r2: Tabbed views for Sphinx
 dev-python/sphinxcontrib-apidoc 0.6.0: Sphinx extension for running sphinx-apidoc on each build
 dev-python/sphinxcontrib-applehelp 2.0.0-r1: Sphinx extension which outputs Apple help book
@@ -9700,7 +9700,7 @@ dev-python/spyder-terminal 1.3.1: Run system terminals inside Spyder
 dev-python/spyder-unittest 0.7.1: Plugin for Spyder to run tests and view the results
 dev-python/sqlalchemy 2.0.55 2.0.57 2.0.58 2.0.59 2.1.6 2.1.8 2.1.9 2.1.10: Python SQL toolkit and Object Relational Mapper
 dev-python/sqlalchemy-rqlite 2.0: A SQLAlchemy dialect for rqlite
-dev-python/sqlglot 30.37.0 30.38.0 30.39.0 30.40.0: An easily customizable SQL parser and transpiler
+dev-python/sqlglot 30.40.0 30.41.0: An easily customizable SQL parser and transpiler
 dev-python/sqlitedict 2.1.0: Persistent dict in Python, backed by SQLite and pickle
 dev-python/sqlparse 0.6.0 0.6.1: A non-validating SQL parser module for Python
 dev-python/srt 3.5.3: Tiny library for parsing, modifying, and composing SRT files
@@ -9714,7 +9714,7 @@ dev-python/statsmodels 0.15.0: Statistical computations and models for use with 
 dev-python/stdio-mgr 1.0.1.1: Context manager for mocking/wrapping stdin/stdout/stderr
 dev-python/stevedore 5.9.1 5.10.0: Manage dynamic plugins for Python applications
 dev-python/strict-rfc3339 0.7-r2: Strict, simple, lightweight RFC3339 functions
-dev-python/stripe 16.1.0 17.0.0 17.1.0: Stripe Python bindings
+dev-python/stripe 17.0.0 17.1.0 17.2.0: Stripe Python bindings
 dev-python/structlog 26.1.0: Structured Logging for Python
 dev-python/subprocess-tee 0.4.2: subprocess.run replacement with tee(1)-like output
 dev-python/suds-community 1.2.0: Lightweight SOAP client
@@ -9779,7 +9779,7 @@ dev-python/tpm2-pytss 3.0.0: Python bindings for TSS
 dev-python/tqdm 4.70.1 4.70.2: Add a progress meter to your loops in a second
 dev-python/traitlets 5.16.1: A configuration system for Python applications
 dev-python/trakit 0.4.0 0.5.0 0.6.0: Identify a track from its title
-dev-python/translate-toolkit 3.20.1 3.20.2 3.20.3 3.20.4 3.20.6 3.21.0 3.21.1 3.21.2 3.21.3: Toolkit to convert between many translation formats
+dev-python/translate-toolkit 3.20.6 3.21.0 3.21.1 3.21.2 3.21.3 3.21.4: Toolkit to convert between many translation formats
 dev-python/tree-sitter 0.25.2-r1 0.26.0_p20260816-r1 0.26.1-r1: Python bindings to the Tree-sitter parsing library
 dev-python/treq 26.7.0: A requests-like API built on top of twisted.web's Agent
 dev-python/trimesh 5.2.1 5.2.2 5.2.3 5.2.4 5.2.5: Python library for loading and using triangular meshes
@@ -9803,8 +9803,8 @@ dev-python/typeguard 4.6.0 4.6.1 4.7.0: Run-time type checker for Python
 dev-python/typer 0.29.1 0.29.2 0.29.3 0.29.4: Build great CLIs. Easy to code. Based on Python type hints
 dev-python/types-docutils 0.23.0.20261107 0.23.0.20261122 0.23.1.20261212 0.23.1.20261215: Typing stubs for docutils
 dev-python/types-gdb 16.3.0.20260712 16.3.0.20261116 16.3.0.20261122: Typing stubs for gdb
-dev-python/types-psutil 7.2.2.20261111 7.2.2.20261122 7.2.2.20261206 7.2.2.20261216: Typing stubs for psutil
-dev-python/types-python-dateutil 2.9.0.20261104 2.9.0.20261116 2.9.0.20261122 2.9.0.20261215 2.9.0.20261216: Typing stubs for python-dateutil
+dev-python/types-psutil 7.2.2.20261111 7.2.2.20261122 7.2.2.20261206 7.2.2.20261216 7.2.2.20261217: Typing stubs for psutil
+dev-python/types-python-dateutil 2.9.0.20261104 2.9.0.20261116 2.9.0.20261122 2.9.0.20261215 2.9.0.20261216 2.9.0.20261217: Typing stubs for python-dateutil
 dev-python/types-setuptools 84.0.0.20261006 84.2.0.20261104 84.2.0.20261122 84.2.0.20261204: Typing stubs for setuptools
 dev-python/typing-extensions 4.16.0: Backported and Experimental Type Hints for Python 3.7+
 dev-python/typing-inspection 0.4.4: Runtime typing introspection tools
@@ -9830,14 +9830,14 @@ dev-python/uri-template 1.3.0: URI Template expansion in strict adherence to RFC
 dev-python/uritemplate 4.2.0: Python implementation of RFC6570, URI Template
 dev-python/url-normalize 3.1.0 4.0.0: URL normalization for Python
 dev-python/urllib3 2.8.0 2.8.1: HTTP library with thread-safe connection pooling, file post, and more
-dev-python/urwid 5.1.3 5.2.0 5.2.1 5.3.0 5.3.1: Curses-based user interface library for Python
-dev-python/urwid-readline 0.15.1: Text input widget for urwid that supports readline shortcuts
+dev-python/urwid 5.1.3 5.2.0 5.2.1 5.3.0 5.3.1 5.4.0: Curses-based user interface library for Python
+dev-python/urwid-readline 0.15.1 0.17.0: Text input widget for urwid that supports readline shortcuts
 dev-python/urwidtrees 1.0.3-r2 1.1.1: Tree widgets for urwid
 dev-python/userpath 1.9.2: Cross-platform tool for adding locations to the user PATH
 dev-python/utidylib 1.1.0: TidyLib Python wrapper
 dev-python/uuid6 2025.0.1: New time-based UUID formats which are suited for use as a database key
-dev-python/uv 0.13.8 0.13.9 0.13.10 0.13.13 0.13.14 0.13.15 0.13.16 0.13.17 9999: A Python package installer and resolver, written in Rust
-dev-python/uv-build 0.13.8 0.13.9 0.13.10 0.13.13 0.13.14 0.13.15 0.13.16 0.13.17: PEP517 uv build backend
+dev-python/uv 0.13.8 0.13.9 0.13.10 0.13.13 0.13.14 0.13.15 0.13.16 0.13.17 0.14.0 9999: A Python package installer and resolver, written in Rust
+dev-python/uv-build 0.13.8 0.13.9 0.13.10 0.13.13 0.13.14 0.13.15 0.13.16 0.13.17 0.14.0: PEP517 uv build backend
 dev-python/uv-dynamic-versioning 0.14.1: Dynamic versioning based on VCS tags for uv/hatch project
 dev-python/uvicorn 0.54.0 0.55.0 0.56.0 0.57.0 0.58.0: Lightning-fast ASGI server implementation
 dev-python/uvloop 0.23.0 0.24.0: Ultra-fast implementation of asyncio event loop on top of libuv
@@ -9880,7 +9880,7 @@ dev-python/werkzeug 3.1.9: Collection of various utilities for WSGI applications
 dev-python/whatever 0.7: Easy anonymous functions by partial application of operators
 dev-python/whatthepatch 1.0.7: A patch parsing and application library
 dev-python/wheel 0.48.0: A built-package format for Python
-dev-python/whenever 0.11.0: Modern datetime library for Python
+dev-python/whenever 0.11.0 0.11.1: Modern datetime library for Python
 dev-python/whisper 1.1.10: Fixed size round-robin style database
 dev-python/whoosh 2.7.4-r2: Fast, pure-Python full text indexing, search and spell checking library
 dev-python/widgetsnbextension 4.0.16: IPython HTML widgets for Jupyter
@@ -15430,7 +15430,7 @@ net-misc/midentd 2.3.1-r3: ident daemon with masquerading and fake replies suppo
 net-misc/mikutter 5.0.5 5.0.5-r1 9999: Simple, powerful and moeful twitter client
 net-misc/minidlna 1.3.3: DLNA/UPnP-AV compliant media server
 net-misc/minissdpd 1.6.0 1.6.1: MiniSSDP Daemon
-net-misc/miniupnpd 2.3.11 2.3.12 2.3.13: MiniUPnP IGD Daemon
+net-misc/miniupnpd 2.3.11 2.3.12 2.3.13 2.3.14: MiniUPnP IGD Daemon
 net-misc/mobile-broadband-provider-info 20251101 20261111: Database of mobile broadband service providers
 net-misc/modemmanager 1.20.6 1.24.0 1.24.2: Modem and mobile broadband management libraries
 net-misc/moonlight 6.2.0 9999: NVIDIA GameStream (and Sunshine) client
