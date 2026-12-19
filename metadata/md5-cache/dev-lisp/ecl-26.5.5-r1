@@ -6,11 +6,11 @@ EAPI=9
 HOMEPAGE=https://ecl.common-lisp.dev/
 INHERIT=flag-o-matic readme.gentoo-r1 toolchain-funcs
 IUSE=cxx debug emacs gengc precisegc cpu_flags_x86_sse +threads +unicode X
-KEYWORDS=amd64 ~ppc ~ppc64 ~riscv ~sparc x86
+KEYWORDS=amd64 ~ppc ppc64 ~riscv ~sparc x86
 LICENSE=BSD-2 LGPL-2.1+
 RDEPEND=dev-libs/gmp:0= dev-libs/libffi:= dev-libs/libatomic_ops >=dev-libs/boehm-gc-7.1[threads?] >=dev-lisp/asdf-2.33-r3:=
 RESTRICT=test
 SLOT=0/26.5.5
 SRC_URI=https://ecl.common-lisp.dev/static/files/release/ecl-26.5.5.tgz
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	readme.gentoo-r1	9ca94b2d607e7454ca6cfb44ab8ce327
-_md5_=1409f52c199d2c61ca70b995824fa350
+_md5_=943a1c71053b8ab7d26bd37e0f7d3438
