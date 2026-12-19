@@ -5,13 +5,21 @@ EAPI=9
 
 inherit autotools
 
+MY_PV=${PV/_p/-post.}
+MY_P=${PN}-${MY_PV}
+
 DESCRIPTION="Intelligent Storage Acceleration Library"
 HOMEPAGE="https://github.com/intel/isa-l"
-SRC_URI="https://github.com/intel/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="
+	https://github.com/intel/${PN}/archive/refs/tags/v${MY_PV}.tar.gz
+		-> ${MY_P}.tar.gz
+"
+S=${WORKDIR}/${MY_P}
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+IUSE="tools"
 
 BDEPEND="
 	amd64? ( || (
@@ -21,7 +29,7 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-2.31.0_no-fortify-source.patch
+	"${FILESDIR}"/${PN}-2.32.1_p1-no-fortify-source.patch
 	"${FILESDIR}"/${PN}-2.31.0_user-ldflags.patch
 )
 
@@ -38,6 +46,13 @@ src_prepare() {
 	sed -i -e 's:${D}:${DIST_D}:' Makefile.am || die
 
 	eautoreconf
+}
+
+src_configure() {
+	local myconf=(
+		$(use_enable tools programs)
+	)
+	econf "${myconf[@]}"
 }
 
 src_compile() {

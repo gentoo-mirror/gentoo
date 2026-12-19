@@ -885,34 +885,69 @@ _distutils-r1_get_backend() {
 		_distutils-r1_key_to_backend \
 			"${DISTUTILS_UPSTREAM_PEP517:-${DISTUTILS_USE_PEP517}}"
 	)
+	local pyproject_backend=${build_backend}
 	if [[ ${expected_backend} != ${build_backend} ]]; then
-		# special-case deprecated backends
 		case ${build_backend} in
+			# deprecated backends
 			flit.buildapi)
+				build_backend=flit_core.buildapi
+				deprecated=1
 				;;
 			pdm.pep517.api)
+				build_backend=pdm.backend
+				deprecated=1
 				;;
 			poetry.masonry.api)
+				build_backend=poetry.core.masonry.api
+				deprecated=1
 				;;
 			setuptools.build_meta:__legacy__)
+				build_backend=setuptools.build_meta
+				deprecated=1
 				;;
 			uv)
+				build_backend=uv_build
+				deprecated=1
 				;;
-			*)
-				eerror "DISTUTILS_UPSTREAM_PEP517 does not match pyproject.toml!"
-				eerror "  DISTUTILS_UPSTREAM_PEP517=${DISTUTILS_USE_PEP517}"
-				eerror "  implies backend: ${expected_backend}"
-				eerror "   pyproject.toml: ${build_backend}"
-				die "DISTUTILS_USE_PEP517 value incorrect"
+			# map python-sbom wrappers to actual backends
+			# (we do not need SBOM)
+			# https://github.com/tox-dev/python-sbom/blob/main/python-sbom-backend/src/python_sbom_backend/_backend.py
+			python_sbom_backend:flit)
+				build_backend=flit_core.buildapi;;
+			python_sbom_backend:hatchling)
+				build_backend=hatchling.build;;
+			python_sbom_backend:maturin)
+				build_backend=maturin;;
+			python_sbom_backend:mesonpy)
+				build_backend=mesonpy;;
+			python_sbom_backend:pdm)
+				build_backend=pdm.backend;;
+			python_sbom_backend:poetry)
+				build_backend=poetry.core.masonry.api;;
+			python_sbom_backend:scikit_build)
+				build_backend=scikit_build_core.build;;
+			python_sbom_backend:setuptools)
+				build_backend=setuptools.build_meta;;
+			python_sbom_backend:uv)
+				build_backend=uv_build;;
 		esac
+	fi
 
-		# if we didn't die, we're dealing with a deprecated backend
-		if [[ ! -f ${T}/.distutils_deprecated_backend_warned ]]; then
-			eqawarn "QA Notice: ${build_backend} backend is deprecated.  Please see:"
-			eqawarn "https://projects.gentoo.org/python/guide/qawarn.html#deprecated-pep-517-backends"
-			eqawarn "The project should use ${expected_backend} instead."
-			> "${T}"/.distutils_deprecated_backend_warned || die
-		fi
+	# if we're still mismatched after the mapping, throw the error
+	if [[ ${expected_backend} != ${build_backend} ]]; then
+		eerror "DISTUTILS_UPSTREAM_PEP517 does not match pyproject.toml!"
+		eerror "  DISTUTILS_UPSTREAM_PEP517=${DISTUTILS_UPSTREAM_PEP517:-${DISTUTILS_USE_PEP517}}"
+		eerror "  implies backend: ${expected_backend}"
+		eerror "   pyproject.toml: ${pyproject_backend}"
+		die "DISTUTILS_USE_PEP517 value incorrect"
+	fi
+
+	# defer reporting until we're sure that expected_backend is correct
+	if [[ ${deprecated} && ! -f ${T}/.distutils_deprecated_backend_warned ]]; then
+		eqawarn "QA Notice: ${pyproject_backend} backend is deprecated.  Please see:"
+		eqawarn "https://projects.gentoo.org/python/guide/qawarn.html#deprecated-pep-517-backends"
+		eqawarn "The project should use ${expected_backend} instead."
+		> "${T}"/.distutils_deprecated_backend_warned || die
 	fi
 }
 
