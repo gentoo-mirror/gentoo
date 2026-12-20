@@ -4,9 +4,9 @@
 EAPI=8
 
 LUA_COMPAT=( lua5-{3..4} )
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
-inherit fcaps lua-single python-any-r1 qt-utils toolchain-funcs xdg cmake
+inherit fcaps lua-single python-any-r1 toolchain-funcs xdg cmake
 
 DESCRIPTION="Network protocol analyzer (sniffer)"
 HOMEPAGE="https://www.wireshark.org/"
@@ -23,15 +23,15 @@ else
 	S="${WORKDIR}/${P/_/}"
 
 	if [[ ${PV} != *_rc* ]] ; then
-		KEYWORDS="amd64 arm arm64 ~hppa ~loong ppc64 ~riscv x86"
+		KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~loong ~ppc64 ~riscv ~x86"
 	fi
 fi
 
 LICENSE="GPL-2"
 SLOT="0/${PV}"
-IUSE="androiddump bcg729 brotli +capinfos +captype ciscodump +dftest doc dpauxmon"
-IUSE+=" +dumpcap +editcap +gui http2 http3 ilbc kerberos lua lz4 maxminddb"
-IUSE+=" +mergecap +minizip +netlink opus pkcs11 +plugins +pcap +randpkt"
+IUSE="amr androiddump bcg729 brotli +capinfos +captype ciscodump +cpuinfo +dftest"
+IUSE+=" doc dpauxmon +dumpcap +editcap +gui http2 http3 ilbc kerberos lua lz4"
+IUSE+=" maxminddb +mergecap +minizip +netlink opus pkcs11 +plugins +pcap +randpkt"
 IUSE+=" +randpktdump +reordercap sbc selinux +sharkd smi snappy spandsp sshdump ssl"
 IUSE+=" sdjournal test +text2pcap +tshark +udpdump wifi xxhash zlib +zstd"
 
@@ -50,9 +50,11 @@ RDEPEND="
 	>=net-dns/c-ares-1.13.0:=
 	>=dev-libs/libgcrypt-1.8.0:=
 	media-libs/speexdsp
+	amr? ( media-libs/opencore-amr )
 	bcg729? ( media-libs/bcg729 )
 	brotli? ( app-arch/brotli:= )
 	ciscodump? ( >=net-libs/libssh-0.6:= )
+	cpuinfo? ( dev-libs/cpuinfo )
 	filecaps? ( sys-libs/libcap )
 	http2? ( >=net-libs/nghttp2-1.11.0:= )
 	http3? ( net-libs/nghttp3 )
@@ -67,8 +69,8 @@ RDEPEND="
 	pcap? ( net-libs/libpcap )
 	gui? (
 		dev-qt/qtbase:6[concurrent,gui,widgets]
-		dev-qt/qt5compat:6
 		dev-qt/qtmultimedia:6
+		dev-qt/qtsvg:6
 		x11-misc/xdg-utils
 	)
 	sbc? ( media-libs/sbc )
@@ -119,7 +121,6 @@ fi
 
 PATCHES=(
 	"${FILESDIR}/4.4.6-lto.patch"
-	"${FILESDIR}/4.6.2-gnutls-pkcs11.patch"
 )
 
 python_check_deps() {
@@ -203,12 +204,14 @@ src_configure() {
 		-DBUILD_udpdump=$(usex udpdump)
 
 		-DBUILD_wireshark=$(usex gui)
-		-DUSE_qt6=$(usex gui)
 
 		-DENABLE_WERROR=OFF
+		-DENABLE_AMRNB=$(usex amr)
+		-DENABLE_AMRWB=$(usex amr)
 		-DENABLE_BCG729=$(usex bcg729)
 		-DENABLE_BROTLI=$(usex brotli)
 		-DENABLE_CAP=$(usex filecaps caps)
+		-DENABLE_CPUINFO=$(usex cpuinfo)
 		-DENABLE_GNUTLS=$(usex ssl)
 		-DENABLE_PKCS11=$(usex pkcs11)
 		-DENABLE_ILBC=$(usex ilbc)
@@ -225,6 +228,7 @@ src_configure() {
 		-DENABLE_PLUGINS=$(usex plugins)
 		-DENABLE_PLUGIN_IFDEMO=OFF
 		-DENABLE_SBC=$(usex sbc)
+		-DENABLE_SINSP=OFF
 		-DENABLE_SMI=$(usex smi)
 		-DENABLE_SNAPPY=$(usex snappy)
 		-DENABLE_SPANDSP=$(usex spandsp)
@@ -300,7 +304,7 @@ src_install() {
 	if use gui ; then
 		local s
 
-		for s in 16 32 48 64 128 256 512 1024 ; do
+		for s in 16 32 48 64 256 ; do
 			insinto /usr/share/icons/hicolor/${s}x${s}/apps
 			newins resources/icons/wsicon${s}.png wireshark.png
 		done

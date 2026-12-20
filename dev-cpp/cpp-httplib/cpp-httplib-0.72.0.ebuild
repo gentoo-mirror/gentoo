@@ -18,7 +18,7 @@ else
 	SRC_URI="https://github.com/yhirose/${PN}/archive/v${PV}.tar.gz
 		-> ${P}.tar.gz"
 
-	KEYWORDS="~alpha amd64 arm64 ~hppa ~loong ~mips ppc64 ~riscv ~s390 ~sparc"
+	KEYWORDS="~alpha ~amd64 ~arm64 ~hppa ~loong ~mips ~ppc64 ~riscv ~s390 ~sparc"
 fi
 
 LICENSE="MIT"
@@ -33,7 +33,7 @@ RDEPEND="
 		app-arch/brotli:=[${MULTILIB_USEDEP}]
 	)
 	ssl? (
-		mbedtls? ( net-libs/mbedtls:3=[${MULTILIB_USEDEP}] )
+		mbedtls? ( net-libs/mbedtls:3=[${MULTILIB_USEDEP},threads] )
 		!mbedtls? ( >=dev-libs/openssl-3.0.13:=[${MULTILIB_USEDEP}] )
 	)
 	zlib? (

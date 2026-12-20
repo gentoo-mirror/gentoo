@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{11..15} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit edo flag-o-matic multiprocessing python-any-r1 toolchain-funcs xdg
 
@@ -35,10 +35,10 @@ declare -A BUNDLED=(
 	# See bug #829595 and #922828
 	[ffmpeg]="https://ffmpeg.org/releases/ffmpeg-9.1.tar.bz2;"
 	# Patched in an incompatible way
-	[x265]="https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz;x265"
-	[x265_8bit]="https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz;x265"
-	[x265_10bit]="https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz;x265"
-	[x265_12bit]="https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz;x265"
+	[x265]="https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz;x265"
+	[x265_8bit]="https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz;x265"
+	[x265_10bit]="https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz;x265"
+	[x265_12bit]="https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz;x265"
 )
 
 bundle_src_uri() {
@@ -69,7 +69,7 @@ REQUIRED_USE="
 	nvdec? ( nvenc )
 "
 
-# >=media-libs/libvpl-1.13.0: bug #957811 (check libhb/qsvcommon.h for new platform codenames)
+# >=media-libs/libvpl-1.13.0: bug #957811 (See MFX_PLATFORM_* in libhb/qsv_common.c for new platform codenames)
 COMMON_DEPEND="
 	app-arch/bzip2
 	>=app-arch/xz-utils-5.2.6
@@ -153,6 +153,9 @@ src_unpack() {
 
 src_prepare() {
 	default
+
+	# Fix build against new vulkan
+	cp "${FILESDIR}"/ffmpeg-9.1/A99-vulkan-1.4.370.patch contrib/ffmpeg/ || die
 
 	mkdir download || die
 	for name in "${!BUNDLED[@]}"; do
