@@ -1,25 +1,32 @@
-# Copyright 1999-2023 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
 
-inherit multilib-minimal
+VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/gettext.asc
+inherit multilib-minimal verify-sig
 
 DESCRIPTION="GNU charset conversion library for libc which doesn't implement it"
 HOMEPAGE="https://www.gnu.org/software/libiconv/"
-SRC_URI="mirror://gnu/libiconv/${P}.tar.gz"
+SRC_URI="
+	mirror://gnu/libiconv/${P}.tar.gz
+	verify-sig? ( mirror://gnu/${PN}/${P}.tar.gz.sig )
+"
 
 LICENSE="LGPL-2.1+ GPL-3+"
 SLOT="0"
-KEYWORDS="~alpha amd64 arm ~arm64 ~hppa ~m68k ~mips ppc ~ppc64 ~s390 ~sparc x86 ~arm64-macos ~x64-macos ~x64-solaris"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86 ~arm64-macos ~x64-macos ~x64-solaris"
 IUSE="prefix static-libs"
 
-DEPEND="!sys-libs/glibc
-	!sys-libs/musl"
+DEPEND="
+	!sys-libs/glibc
+	!sys-libs/musl
+"
 RDEPEND="${DEPEND}"
+BDEPEND="verify-sig? ( sec-keys/openpgp-keys-gettext )"
 
 PATCHES=(
-	"${FILESDIR}/${PN}-1.16-fix-link-install.patch"
+	"${FILESDIR}"/${PN}-1.18-fix-link-install.patch
 )
 
 multilib_src_configure() {
@@ -34,6 +41,7 @@ multilib_src_configure() {
 	# between libiconv and gettext
 	ECONF_SOURCE="${S}" \
 	econf \
+		--cache-file="${BUILD_DIR}"/config.cache \
 		--docdir="\$(datarootdir)/doc/${PF}/html" \
 		--disable-nls \
 		--enable-shared \
