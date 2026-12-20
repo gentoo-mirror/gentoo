@@ -1,0 +1,15 @@
+DEFINED_PHASES=compile install preinst prepare setup test
+DEPEND=>=virtual/jdk-17:* >=dev-java/fop-2.11:0 >=dev-java/bcpkix-1.84:0 >=dev-java/bcprov-1.84:0 >=dev-java/icu4j-78.3:11 >=dev-java/objenesis-3.4:0 test? ( >=dev-java/asm-9.10.1:0 >=dev-java/assertj-core-3.27.6:0 >=dev-java/mockito-5.21.0:0 ) >=dev-java/java-config-2.2.0-r3 source? ( app-arch/zip ) test? ( dev-java/junit:5 ) test? ( dev-java/junit:5 )
+DESCRIPTION=Open source Java library for PDF files
+EAPI=9
+HOMEPAGE=https://github.com/LibrePDF/OpenPDF
+INHERIT=java-pkg-2 java-pkg-simple junit5
+IUSE=doc source test
+KEYWORDS=~amd64
+LICENSE=|| ( MPL-2.0 LGPL-2.1+ )
+RDEPEND=>=virtual/jre-17:* >=dev-java/java-config-2.2.0-r3 source? ( app-arch/zip )
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/LibrePDF/OpenPDF/archive/3.0.4.tar.gz -> openpdf-3.0.4.tar.gz
+_eclasses_=java-utils-2	4fa0be92748bc228f31bd845d285d7f9	java-pkg-2	438c2725ea326202d7fc1eb31af76813	java-pkg-simple	e77da02b8784b3f0dab3a74228f7f82c	junit5	0858cedbc14b1e574952835f5ddc6ded
+_md5_=c9eff571f476ea6c6d1920d37742f077
