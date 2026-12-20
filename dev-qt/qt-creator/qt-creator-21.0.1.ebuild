@@ -27,7 +27,7 @@ else
 		https://download.qt.io/${QTC_REL}_releases/qtcreator/$(ver_cut 1-2)/${PV/_/-}/${QTC_P}.tar.xz
 	"
 	S=${WORKDIR}/${QTC_P}
-	KEYWORDS="amd64"
+	KEYWORDS="~amd64"
 fi
 
 DESCRIPTION="Lightweight IDE for C++/QML development centering around Qt"
@@ -76,8 +76,8 @@ COMMON_DEPEND="
 	serialterminal? ( >=dev-qt/qtserialport-${QT_PV} )
 	svg? ( >=dev-qt/qtsvg-${QT_PV} )
 	tracing? (
-		app-arch/zstd:=
 		dev-libs/elfutils
+		>=dev-qt/qtcanvaspainter-${QT_PV}
 		>=dev-qt/qtcharts-${QT_PV}
 		>=dev-qt/qtshadertools-${QT_PV}
 	)
@@ -96,8 +96,7 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-16.0.0-musl-no-execinfo.patch
-	"${FILESDIR}"/${PN}-12.0.0-musl-no-malloc-trim.patch
+	"${FILESDIR}"/${PN}-21.0.0-musl-no-execinfo.patch
 	"${FILESDIR}"/${PN}-20.0.1-libcxx23.patch
 )
 
@@ -148,7 +147,6 @@ src_configure() {
 		# plugins can be disabled at runtime. So optional flags are limited
 		# to plugins with additional build-time dependencies.
 		-DBUILD_LIBRARY_TRACING=$(usex tracing) # qml+perfprofiler,ctfvisual
-		-DBUILD_EXECUTABLE_PERFPARSER=$(usex tracing)
 		-DBUILD_PLUGIN_APPSTATISTICSMONITOR=$(usex tracing)
 
 		-DBUILD_PLUGIN_CLANGCODEMODEL=$(usex clang)
@@ -195,8 +193,9 @@ src_test() {
 	local -x QT_QPA_PLATFORM=offscreen
 
 	local CMAKE_SKIP_TESTS=(
-		# broke since 17.0.0 and hasn't really been looked into yet,
-		# does not seem to cause visible problems so skipping for now
+		# uses debuggers which can be messy/hang depending on setup
+		tst_debugger_backends
+		# fails with sandbox
 		tst_process
 		# skipping same tests+label as upstream's CI by default
 		# `grep ctest .github/workflows/build_cmake.yml`
