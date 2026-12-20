@@ -46,8 +46,7 @@ distutils_enable_tests pytest
 export PYLIBMC_DIR=.
 
 src_test() {
-	# new slop tests don't respect MEMCACHED_PORT, so need to be 11211
-	local -x MEMCACHED_PORT=11211
+	local -x MEMCACHED_PORT=11219
 	memcached -d -p "${MEMCACHED_PORT}" -u nobody -l localhost \
 		-P "${T}/m.pid" || die
 	distutils-r1_src_test
