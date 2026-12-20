@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{13..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 DISTUTILS_SINGLE_IMPL=true
 DISTUTILS_USE_PEP517=setuptools
 inherit desktop distutils-r1 optfeature readme.gentoo-r1 virtualx xdg
@@ -23,17 +23,18 @@ RDEPEND="
 		dev-python/numpy[${PYTHON_USEDEP}]
 		dev-python/polib[${PYTHON_USEDEP}]
 		dev-python/pygments[${PYTHON_USEDEP}]
-		dev-python/qtpy[pyqt6,gui,network,${PYTHON_USEDEP}]
+		dev-python/qtpy[pyqt6,gui,network,svg,${PYTHON_USEDEP}]
 	')
 	dev-vcs/git
 "
 BDEPEND="
+	${RDEPEND}
 	sys-devel/gettext
 	$(python_gen_cond_dep "
 		dev-python/setuptools-scm[\${PYTHON_USEDEP}]
 		test? (
-			dev-python/pytest[\${PYTHON_USEDEP}]
-			dev-python/qtpy[pyqt6,gui,network,\${PYTHON_USEDEP}]
+			dev-python/msgpack[\${PYTHON_USEDEP}]
+			dev-python/websockets[\${PYTHON_USEDEP}]
 		)
 	")
 "
@@ -80,4 +81,5 @@ pkg_postinst() {
 
 	optfeature "enable desktop notifications" dev-python/notify2
 	optfeature "enables Send to Trash feature" dev-python/send2trash
+	optfeature "enable experimental git-cola server" dev-python/msgpack dev-python/websockets
 }

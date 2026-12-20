@@ -40,7 +40,6 @@ DEPEND="
 RDEPEND="${DEPEND}"
 BDEPEND="
 	>=dev-lang/go-1.26.5
-	<dev-lang/go-1.27
 "
 
 DOCS=( CHANGELOG.md CONTRIBUTING.md README.md docs/ )
@@ -95,9 +94,4 @@ pkg_postinst() {
 	elog 'To be able to use the ipfs service you will need to create the ipfs repository'
 	elog '(eg: su -s /bin/sh -c "ipfs init -e" ipfs)'
 	elog 'or change IPFS_PATH of /etc/conf.d/ipfs with another with proper permissions.'
-
-	# See https://bugs.gentoo.org/838238
-	ewarn 'In case kubo CPU usage is too high run the next workaround'
-	ewarn 'su -s /bin/sh -c "ipfs config profile apply lowpower" ipfs'
-	ewarn 'Be aware that this will make your node less visible to other peers'
 }
