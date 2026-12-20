@@ -6,12 +6,12 @@ EAPI=8
 inherit gnome.org meson vala virtualx xdg
 
 DESCRIPTION="A text widget implementing syntax highlighting and other features"
-HOMEPAGE="https://gnome.pages.gitlab.gnome.org/gtksourceview/gtksourceview5"
+HOMEPAGE="https://gnome.pages.gitlab.gnome.org/gtksourceview/gtksourceview5/"
 
 LICENSE="LGPL-2.1+"
 SLOT="5"
 
-KEYWORDS="~alpha amd64 ~arm arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
 IUSE="gtk-doc +introspection sysprof +vala"
 REQUIRED_USE="
 	gtk-doc? ( introspection )
