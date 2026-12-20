@@ -18,7 +18,7 @@ HOMEPAGE="
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~alpha amd64 arm arm64 ~hppa ~m68k ppc ppc64 ~riscv ~s390 x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~m68k ~ppc ~ppc64 ~riscv ~s390 ~x86"
 
 RDEPEND="
 	dev-python/cachetools[${PYTHON_USEDEP}]
@@ -56,9 +56,10 @@ EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
 src_prepare() {
+	distutils-r1_src_prepare
+
 	# upstream lower bounds are meaningless
 	sed -i -e 's:>=[0-9.]*::' pyproject.toml || die
-	distutils-r1_src_prepare
 }
 
 python_test() {
@@ -81,6 +82,8 @@ python_test() {
 	local EPYTEST_IGNORE=(
 		# requires devpi*
 		tests/test_provision.py
+		# requires tools/
+		tests/docs/test_manpage.py
 	)
 
 	local -x TMPDIR=/tmp
