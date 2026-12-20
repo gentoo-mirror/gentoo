@@ -4,7 +4,7 @@
 EAPI=8
 
 DIST_AUTHOR=CHRISN
-DIST_VERSION=1.96
+DIST_VERSION=2.00
 DIST_EXAMPLES=("examples/*")
 inherit perl-module
 
