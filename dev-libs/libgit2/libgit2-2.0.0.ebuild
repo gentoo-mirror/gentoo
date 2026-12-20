@@ -16,7 +16,7 @@ S=${WORKDIR}/${P/_/-}
 
 LICENSE="GPL-2-with-linking-exception"
 SLOT="0/$(ver_cut 1-2)"
-KEYWORDS="amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 IUSE="examples gssapi +ssh test trace"
 RESTRICT="!test? ( test )"
 
@@ -49,7 +49,8 @@ src_configure() {
 		-DUSE_SSH=$(usex ssh libssh2 OFF)
 		-DUSE_GSSAPI=$(usex gssapi ON OFF)
 		-DUSE_HTTP_PARSER=llhttp
-		-DREGEX_BACKEND=pcre2
+		-DUSE_REGEX=pcre2
+		-DUSE_COMPRESSION=zlib
 	)
 	# https://bugs.gentoo.org/925207
 	append-lfs-flags
