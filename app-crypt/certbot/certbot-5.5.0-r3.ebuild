@@ -19,7 +19,7 @@ else
 		https://github.com/certbot/certbot/archive/v${PV}.tar.gz
 			-> ${P}.gh.tar.gz
 	"
-	KEYWORDS="~amd64 ~arm ~arm64 ~ppc64 ~riscv"
+	KEYWORDS="amd64 arm arm64 ~ppc64 ~riscv"
 fi
 
 DESCRIPTION="Let's Encrypt client to automate deployment of X.509 certificates"
@@ -37,7 +37,7 @@ CERTBOT_BASE=(acme certbot)
 # List of "subpackages" from tools/_release.sh (without acme which is already above)
 CERTBOT_MODULES_EXTRA=(
 	apache
-	dns-cloudflare
+	#dns-cloudflare # Requires missing packages, already in GURU
 	#dns-digitalocean # Requires missing packages, already in GURU
 	dns-dnsimple
 	dns-dnsmadeeasy
@@ -65,14 +65,18 @@ BDEPEND="
 	)
 "
 
+# Note: regarding dns-lexicon pin for certbot-dns-ovh module, please keep an
+# eye on following task:
+# https://github.com/certbot/certbot/issues/10874
+
 # See each setup.py for dependencies
 # Also discard the previous related packages
 # except their transition step
 RDEPEND="
 	>=dev-python/configargparse-1.5.3[${PYTHON_USEDEP}]
 	>=dev-python/configobj-5.0.6[${PYTHON_USEDEP}]
-	>=dev-python/cryptography-47.0.0[${PYTHON_USEDEP}]
-	>=dev-python/distro-1.7.0[${PYTHON_USEDEP}]
+	>=dev-python/cryptography-43.0.0[${PYTHON_USEDEP}]
+	>=dev-python/distro-1.0.1[${PYTHON_USEDEP}]
 	>=dev-python/josepy-2.0.0[${PYTHON_USEDEP}]
 	>=dev-python/parsedatetime-2.6[${PYTHON_USEDEP}]
 	>=dev-python/pyopenssl-25.0.0[${PYTHON_USEDEP}]
@@ -80,9 +84,6 @@ RDEPEND="
 	>=dev-python/requests-2.20.0[${PYTHON_USEDEP}]
 	certbot-apache? (
 		dev-python/python-augeas[${PYTHON_USEDEP}]
-	)
-	certbot-dns-cloudflare? (
-		>=dev-python/cloudflare-4.0:0[${PYTHON_USEDEP}]
 	)
 	certbot-dns-dnsimple? (
 		>=dev-python/dns-lexicon-3.14.1[${PYTHON_USEDEP}]
@@ -107,7 +108,7 @@ RDEPEND="
 		>=dev-python/dns-lexicon-3.14.1[${PYTHON_USEDEP}]
 	)
 	certbot-dns-ovh? (
-		>=dev-python/dns-lexicon-3.15.1[${PYTHON_USEDEP}]
+		~dev-python/dns-lexicon-3.25.2[${PYTHON_USEDEP}]
 	)
 	certbot-dns-rfc2136? (
 		>=dev-python/dnspython-2.6.1[${PYTHON_USEDEP}]
@@ -125,7 +126,14 @@ RDEPEND="
 	selinux? ( sec-policy/selinux-certbot )
 "
 # RDEPEND+="
+#	!<app-crypt/certbot-dns-cloudflare-3.2.0-r100
+#
 # 	>=dev-python/requests-toolbelt-0.3.0[${PYTHON_USEDEP}] # @TODO is still necessary?
+# 	certbot-dns-cloudflare? (
+# 		# Available in GURU
+# 		>=dev-python/cloudflare-2.19[${PYTHON_USEDEP}]
+# 		<dev-python/cloudflare-2.20[${PYTHON_USEDEP}]
+# 	)
 # 	certbot-dns-digitalocean? (
 # 		# Available in GURU
 # 		>=dev-python/digitalocean-1.15.0[${PYTHON_USEDEP}]
@@ -219,4 +227,13 @@ src_install() {
 	distutils-r1_src_install
 
 	systemd_dounit "${FILESDIR}"/certbot.{service,timer}
+}
+
+pkg_postinst() {
+	if use certbot-dns-ovh; then
+		ewarn "Regarding Certbot’s OVH DNS module, a pin on an older release of"
+		ewarn "dev-python/dns-lexicon has been enforced to fix a regression:"
+		ewarn "https://github.com/certbot/certbot/discussions/10872"
+		ewarn "Task: https://github.com/certbot/certbot/issues/10874"
+	fi
 }
