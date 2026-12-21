@@ -1,6 +1,6 @@
 BDEPEND=app-alternatives/ninja >=dev-build/cmake-3.28.5 >=dev-vcs/git-1.8.2.1[curl]
 DEFINED_PHASES=compile configure install prepare test unpack
-DEPEND=media-libs/vulkan-loader[wayland?,X?] wayland? ( dev-libs/wayland ) X? ( x11-libs/libX11 x11-libs/libxcb x11-libs/xcb-util-keysyms ) app-arch/lz4:=[static-libs] app-arch/zstd:=[static-libs] virtual/zlib:=[static-libs] X? ( x11-libs/libXrandr )
+DEPEND=app-arch/lz4:= app-arch/zstd:= virtual/zlib:= media-libs/vulkan-loader[wayland?,X?] wayland? ( dev-libs/wayland ) X? ( x11-libs/libX11 x11-libs/libxcb x11-libs/xcb-util-keysyms ) X? ( x11-libs/libXrandr )
 DESCRIPTION=Graphics API Capture and Replay Tools
 EAPI=8
 HOMEPAGE=https://github.com/LunarG/gfxreconstruct
@@ -8,7 +8,7 @@ INHERIT=cmake git-r3
 IUSE=wayland X
 LICENSE=MIT
 PROPERTIES=live
-RDEPEND=media-libs/vulkan-loader[wayland?,X?] wayland? ( dev-libs/wayland ) X? ( x11-libs/libX11 x11-libs/libxcb x11-libs/xcb-util-keysyms )
+RDEPEND=app-arch/lz4:= app-arch/zstd:= virtual/zlib:= media-libs/vulkan-loader[wayland?,X?] wayland? ( dev-libs/wayland ) X? ( x11-libs/libX11 x11-libs/libxcb x11-libs/xcb-util-keysyms )
 SLOT=0
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6	git-r3	989af4eb6ad3debdfcccb7cdedf6fd39
-_md5_=05c195d050204f662da22baaa7831bb9
+_md5_=2c69945b13d0ee16dc3ff53332a3a41c
