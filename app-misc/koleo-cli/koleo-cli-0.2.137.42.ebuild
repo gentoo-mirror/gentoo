@@ -20,7 +20,6 @@ KEYWORDS="~amd64"
 
 RDEPEND="
 	>=dev-python/aiohttp-3.2.13[${PYTHON_USEDEP}]
-	>=dev-python/orjson-3.10.18[${PYTHON_USEDEP}]
 	>=dev-python/rich-14.0.0[${PYTHON_USEDEP}]
 "
 
