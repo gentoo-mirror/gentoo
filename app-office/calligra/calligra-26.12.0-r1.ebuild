@@ -22,7 +22,7 @@ if [[ ${KDE_BUILD_TYPE} == release ]]; then
 fi
 CAL_FTS=( karbon sheets stage words )
 IUSE="+charts +fontconfig gsl +import-filter +lcms okular +pdf +truetype
-	webengine X $(printf 'calligra_features_%s ' ${CAL_FTS[@]})"
+	webengine $(printf 'calligra_features_%s ' ${CAL_FTS[@]})"
 
 RESTRICT="test"
 
@@ -31,7 +31,7 @@ RESTRICT="test"
 COMMON_DEPEND="
 	dev-lang/perl
 	dev-libs/openssl:=
-	>=dev-libs/qtkeychain-0.14.2:=[qt6(+)]
+	>=dev-libs/qtkeychain-0.16:=
 	>=dev-qt/qtbase-${QTMIN}:6[dbus,gui,network,widgets,xml]
 	>=dev-qt/qtdeclarative-${QTMIN}:6[widgets]
 	>=dev-qt/qtsvg-${QTMIN}:6
@@ -73,7 +73,7 @@ COMMON_DEPEND="
 		media-libs/libvisio
 	)
 	lcms? ( media-libs/lcms:2 )
-	okular? ( kde-apps/okular:6 )
+	okular? ( >=kde-apps/okular-26.12.0:6= )
 	pdf? ( app-text/poppler:=[qt6] )
 	truetype? ( media-libs/freetype:2 )
 	webengine? ( >=dev-qt/qtwebengine-${QTMIN}:6[widgets] )
@@ -86,7 +86,6 @@ DEPEND="${COMMON_DEPEND}
 	test? ( >=kde-frameworks/threadweaver-${KFMIN}:6 )
 "
 RDEPEND="${COMMON_DEPEND}
-	!${CATEGORY}/${PN}:5
 	calligra_features_karbon? ( media-gfx/pstoedit[plotutils] )
 "
 BDEPEND="
