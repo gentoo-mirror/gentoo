@@ -6,11 +6,11 @@ EAPI=8
 HOMEPAGE=https://mediaarea.net/en/MediaInfo https://github.com/MediaArea/MediaInfoLib
 INHERIT=autotools edos2unix flag-o-matic
 IUSE=curl doc mms
-KEYWORDS=~amd64 ~arm arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc x86
+KEYWORDS=amd64 ~arm arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc x86
 LICENSE=BSD-2
 RDEPEND=dev-libs/tinyxml2:= >=media-libs/libzen-0.4.41 virtual/zlib:= curl? ( net-misc/curl ) mms? ( >=media-libs/libmms-0.6.1 )
 RESTRICT=test
 SLOT=0
 SRC_URI=https://mediaarea.net/download/source/libmediainfo/26.05/libmediainfo_26.05.tar.xz
 _eclasses_=gnuconfig	b4fa4889c6f586d6b069215a86dd9e53	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	libtool	6a96cd90e5da8c7c615015479f46f1a4	autotools	0bc520f407fb0152b3e41189803c83f7	edos2unix	33e347e171066657f91f8b0c72ec8773	flag-o-matic	fd3558f73f6503093adee69adf41020d
-_md5_=26cd4b88c62041e0418c81272ed8e8cf
+_md5_=854f0d12ce491d5781c9d92702f3d6d1
