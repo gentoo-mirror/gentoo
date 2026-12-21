@@ -1,0 +1,14 @@
+BDEPEND=>=dev-vcs/git-1.8.2.1[curl]
+DEFINED_PHASES=compile install prepare test unpack
+DEPEND=alsa? ( media-libs/alsa-lib ) portaudio? ( media-libs/portaudio )
+DESCRIPTION=Music player for the Atari ST programmable sound generator (PSG) YM2149
+EAPI=8
+HOMEPAGE=https://github.com/frno7/psgplay
+INHERIT=dot-a toolchain-funcs git-r3
+IUSE=alsa portaudio static-libs
+LICENSE=GPL-2 LGPL-2.1 MIT
+PROPERTIES=live
+RDEPEND=alsa? ( media-libs/alsa-lib ) portaudio? ( media-libs/portaudio )
+SLOT=0
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	dot-a	e5200fe17cfd2ed6fa66edd80201763a	git-r3	989af4eb6ad3debdfcccb7cdedf6fd39
+_md5_=142f758ffcee910534d61d98b52b8071

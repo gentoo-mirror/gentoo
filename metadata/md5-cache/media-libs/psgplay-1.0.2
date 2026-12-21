@@ -1,0 +1,14 @@
+DEFINED_PHASES=compile install prepare test unpack
+DEPEND=alsa? ( media-libs/alsa-lib ) portaudio? ( media-libs/portaudio )
+DESCRIPTION=Music player for the Atari ST programmable sound generator (PSG) YM2149
+EAPI=8
+HOMEPAGE=https://github.com/frno7/psgplay
+INHERIT=dot-a toolchain-funcs
+IUSE=alsa portaudio static-libs
+KEYWORDS=~amd64 ~arm64 ~ppc64 ~x86
+LICENSE=GPL-2 LGPL-2.1 MIT
+RDEPEND=alsa? ( media-libs/alsa-lib ) portaudio? ( media-libs/portaudio )
+SLOT=0
+SRC_URI=https://github.com/frno7/psgplay/archive/refs/tags/v1.0.2.tar.gz -> psgplay-1.0.2.tar.gz https://github.com/frno7/cf2149/archive/5a801f4f9f086b858c21333de357d362b38f17f8.tar.gz -> psgplay-CF2149-5a801f4f9f086b858c21333de357d362b38f17f8.tar.gz https://github.com/frno7/cf300588/archive/c1dc39861735e209fdc0e006ac54803e50597261.tar.gz -> psgplay-CF300588-c1dc39861735e209fdc0e006ac54803e50597261.tar.gz https://github.com/frno7/cf68901/archive/9dc1319e549efebafb658f5ce5f23fb2602c4b02.tar.gz -> psgplay-CF68901-9dc1319e549efebafb658f5ce5f23fb2602c4b02.tar.gz https://github.com/frno7/toslibc/archive/162a2fb429879654e55dedd5b3abd14cece32e11.tar.gz -> psgplay-TOSLIBC-162a2fb429879654e55dedd5b3abd14cece32e11.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	dot-a	e5200fe17cfd2ed6fa66edd80201763a
+_md5_=754cd36e9d866a411bba27358f3aaa65
