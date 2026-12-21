@@ -13,12 +13,10 @@ SRC_URI="https://vinyl-cache.org/downloads/${P}.tgz"
 
 LICENSE="BSD-2 GPL-2"
 SLOT="0/9"
-KEYWORDS="amd64 ~arm arm64 ~ppc ~ppc64 ~riscv x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~ppc64 ~riscv ~x86"
 IUSE="jit selinux static-libs unwind"
 
 COMMON_DEPEND="
-	acct-user/vinyl
-	acct-group/vinyl
 	sys-libs/readline:=
 	dev-libs/libedit
 	dev-libs/libpcre2[jit?]
@@ -30,6 +28,8 @@ COMMON_DEPEND="
 RDEPEND="
 	${PYTHON_DEPS}
 	${COMMON_DEPEND}
+	acct-user/vinyl
+	acct-group/vinyl
 	sys-devel/gcc
 	selinux? ( sec-policy/selinux-varnishd )
 "
@@ -51,10 +51,7 @@ SKIP_TESTS=(
 	"u00008.vtc" # Bug: 880627
 	"u00009.vtc" # Bug: 880627
 	"t02014.vtc" # Bug: 964041
-)
-
-PATCHES=(
-	"${FILESDIR}/${PN}-9.0.1-fix-DESTDIR.patch"
+	"r03996.vtc" # Bug: 982112
 )
 
 src_prepare() {
@@ -89,8 +86,8 @@ src_configure() {
 		$(use_enable static-libs static)
 		$(use_enable jit pcre2-jit)
 		$(use_with unwind)
-		--localstatedir="${EPREFIX}/var"
 		--without-jemalloc
+		--with-statedir="/var/lib/${PN}"
 	)
 	econf "${myeconfargs[@]}"
 }

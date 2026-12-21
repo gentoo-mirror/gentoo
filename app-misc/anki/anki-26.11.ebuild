@@ -7,13 +7,14 @@ DISTUTILS_EXT=1
 DISTUTILS_OPTIONAL=1
 DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{13..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 
 declare -A GIT_CRATES=(
-	[linkcheck]='https://github.com/ankitects/linkcheck;184b2ca50ed39ca43da13f0b830a463861adb9ca;linkcheck-%commit%'
+	[linkcheck]='https://github.com/ankitects/linkcheck;2c7c081b148f8c1053df33768bc99f05311cb9a0;linkcheck-%commit%'
 	[percent-encoding-iri]='https://github.com/ankitects/rust-url;bb930b8d089f4d30d7d19c12e54e66191de47b88;rust-url-%commit%/percent_encoding'
 )
-RUST_MIN_VER="1.88.0"
+
+RUST_MIN_VER="1.96.0"
 
 inherit cargo desktop distutils-r1 edo greadme multiprocessing ninja-utils \
 	optfeature toolchain-funcs xdg-utils
@@ -22,9 +23,9 @@ DESCRIPTION="Smart spaced repetition flashcard program"
 HOMEPAGE="https://apps.ankiweb.net/"
 
 declare -A COMMITS=(
-	[anki]="3890e12c9e48c028c3f12aa58cb64bd9f8895e30"
-	[ftl-core]="480ef0da728c7ea3485c58529ae7ee02be3e5dba"
-	[ftl-desktop]="fd5f984785ad07a0d3dbd893ee3d7e3671eaebd6"
+	[anki]="3bd448040c3dd432134fa2e0284dd9a703b0b726"
+	[ftl-core]="63a316b9c2ef7590104b20d1cc595a214aae5d49"
+	[ftl-desktop]="5f3558dab71781816a7013efb11bb72b66cb9452"
 )
 SRC_URI="${CARGO_CRATE_URIS}
 	https://github.com/ankitects/anki/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz
@@ -32,13 +33,11 @@ SRC_URI="${CARGO_CRATE_URIS}
 	-> anki-core-i18n-${COMMITS[ftl-core]}.gh.tar.gz
 	https://github.com/ankitects/anki-desktop-ftl/archive/${COMMITS[ftl-desktop]}.tar.gz
 	-> anki-desktop-ftl-${COMMITS[ftl-desktop]}.gh.tar.gz
-	https://github.com/gentoo-crate-dist/anki/releases/download/${PV%.*}/${P%.*}-crates.tar.xz
+	https://github.com/gentoo-crate-dist/anki/releases/download/${PV}/${P}-crates.tar.xz
 	gui? (
 		https://home.cit.tum.de/~salu/distfiles/${P}-node_modules.tar.xz
 	)
 "
-# How to get an up-to-date summary of runtime JS libs' licenses:
-# ./node_modules/.bin/license-checker-rseidelsohn --production --excludePackages anki --summary
 LICENSE="
 	AGPL-3+ BSD public-domain
 	gui? ( CC0-1.0 CC-BY-4.0 )
@@ -46,24 +45,21 @@ LICENSE="
 # Dependent crate licenses
 LICENSE+="
 	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 CC0-1.0
-	CDLA-Permissive-2.0 ISC MIT MPL-2.0 Unicode-3.0 Unlicense ZLIB
+	CDLA-Permissive-2.0 ISC MIT MPL-2.0 Unicode-3.0 ZLIB
 "
-# ring crate
-LICENSE+=" openssl"
+# JS library licenses
+# ./node_modules/.bin/license-checker-rseidelsohn --production --excludePackages anki --summary
+LICENSE+=" Unlicense"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 
 IUSE="+gui"
 REQUIRED_USE="
-	doc? ( gui )
 	gui? ( ${PYTHON_REQUIRED_USE} )
 "
 RESTRICT="!gui? ( test ) !test? ( test )"
 
 # Dependencies:
-# Python: python/requirements.{anki,aqt}.in
-# If ENABLE_QT5_COMPAT is set at runtime
-# additionally depend on PyQt6[dbus,printsupport].
 # Qt: qt/{aqt/{sound.py,qt/*.py},tools/build_ui.py}
 # app-misc/certificates: The rust backend library is built against
 # rustls-native-certs to use the native certificate store.
@@ -82,13 +78,12 @@ GUI_RDEPEND="
 		dev-python/distro[${PYTHON_USEDEP}]
 		dev-python/decorator[${PYTHON_USEDEP}]
 		dev-python/flask[${PYTHON_USEDEP}]
-		dev-python/flask-cors[${PYTHON_USEDEP}]
 		dev-python/jsonschema[${PYTHON_USEDEP}]
 		dev-python/markdown[${PYTHON_USEDEP}]
 		dev-python/protobuf[${PYTHON_USEDEP}]
-		>=dev-python/pyqt6-6.6.1[gui,network,opengl,quick,webchannel,widgets,${PYTHON_USEDEP}]
-		>=dev-python/pyqt6-sip-13.6.0[${PYTHON_USEDEP}]
-		>=dev-python/pyqt6-webengine-6.6.0[widgets,${PYTHON_USEDEP}]
+		>=dev-python/pyqt6-6.11.0-r1[gui,network,opengl,quick,webchannel,widgets,${PYTHON_USEDEP}]
+		>=dev-python/pyqt6-sip-13.13.1[${PYTHON_USEDEP}]
+		>=dev-python/pyqt6-webengine-6.11.0[widgets,${PYTHON_USEDEP}]
 		dev-python/requests[${PYTHON_USEDEP}]
 		dev-python/send2trash[${PYTHON_USEDEP}]
 		dev-python/waitress[${PYTHON_USEDEP}]
@@ -123,21 +118,25 @@ BDEPEND="
 		app-text/texlive
 		dev-libs/openssl
 		dev-util/cargo-nextest
-		$(python_gen_cond_dep 'dev-python/mock[${PYTHON_USEDEP}]')
+		$(python_gen_cond_dep '
+			dev-python/mock[${PYTHON_USEDEP}]
+			dev-python/pytest-mock[${PYTHON_USEDEP}]
+		')
 	)
 "
 
-distutils_enable_sphinx python/sphinx \
-			dev-python/sphinx-autoapi \
-			dev-python/sphinx-rtd-theme
-
-EPYTEST_PLUGINS=()
+EPYTEST_PLUGINS=( pytest-mock )
+# Tests upstream's briefcase installer builder, which we don't use;
+# needs briefcase, a downloaded uv, and is pinned to Python 3.13.
+EPYTEST_IGNORE=( qt/tests/test_installer.py )
 distutils_enable_tests pytest
 
 PATCHES=(
-	"${FILESDIR}"/${P}-no-yarn-install.patch
-	"${FILESDIR}"/24.04.1/remove-mypy-protobuf.patch
-	"${FILESDIR}"/24.04.1/revert-cert-store-hack.patch
+	"${FILESDIR}"/${PN}-26.09.5-no-auto-update.patch
+	"${FILESDIR}"/${PN}-26.09.5-remove-mypy-protobuf.patch
+	"${FILESDIR}"/${PN}-26.09.5-retain-d3-transition.patch
+	"${FILESDIR}"/${PN}-26.05-revert-cert-store-hack.patch
+	"${FILESDIR}"/${PN}-25.09.2-no-yarn-install.patch
 	"${FILESDIR}"/23.12.1/ninja-rules-for-cargo.patch
 )
 
@@ -159,25 +158,21 @@ python_prepare_all() {
 	# Expected files and directories
 	mkdir .git out/env || die
 	mkdir -p out/pyenv/bin || die
-
-	if use doc; then
-		sed "/^REPO_ROOT/s|=.*|= \"${S}\"|" -i python/sphinx/conf.py || die
-	fi
+	touch out/pyenv/bin/{mypy,ruff,pytest,complexipy,cog} || die
 
 	# Unpin Yarn
 	sed -e '/"type": "module"/s/,//' \
 		-e '/packageManager/d' -i package.json || die
 
-	# Not running the black formatter on generated files saves a dependency
+	# Not running the formatter on generated files saves a dependency
 	sed '/subprocess/d' -i pylib/tools/hookslib.py || die
 
-	# Fix hardcoded runner location
-	export CARGO_TARGET_DIR="${S}"/out/rust
-	cbuild_dir="$(CHOST=${CBUILD:-${CHOST}} cargo_target_dir)"
-	sed "s,rust/release,${cbuild_dir##*out/}," \
-		-i build/ninja_gen/src/render.rs || die
-	# Separate src_configure from runner build
-	sed '/ConfigureBuild/d' -i build/ninja_gen/src/build.rs || die
+	# Build rule for `build.ninja` is unnecessary and triggers rebuilds
+	# None of our ninja implementations are n2
+	sed -e '/ConfigureBuild/d' \
+		-e 's/which::which("n2").*/false,/' \
+		-i build/ninja_gen/src/build.rs || die
+
 	distutils-r1_python_prepare_all
 }
 
@@ -194,18 +189,13 @@ src_prepare() {
 	mkdir out || die
 	echo -e "${COMMITS[anki]:0:8}" > out/buildhash || die
 
-	# None of our ninja implementations are n2
-	sed 's/which::which("n2").*/false,/' -i build/ninja_gen/src/build.rs || die
-
 	use gui && distutils-r1_src_prepare
 }
 
-_cbuild_cargo_build() {
-	CHOST=${CBUILD:-${CHOST}} cargo_src_compile "${@}"
-}
-
 python_configure_all() {
-	tc-env_build _cbuild_cargo_build -p configure
+	# Match what upstream expects
+	export CARGO_TARGET_DIR="${S}"/out/rust
+	tc-env_build cargo_src_compile -p configure
 
 	local -x NODE_BINARY="${BROOT}"/usr/bin/node \
 	YARN_BINARY="${BROOT}"/usr/bin/yarn \
@@ -218,21 +208,21 @@ python_configure_all() {
 			local -x RELEASE=1
 		fi
 	fi
-	cargo_env edo "${cbuild_dir}"/configure
-	unset cbuild_dir
+	cargo_env edo "$(CHOST=${CBUILD:-${CHOST}} cargo_target_dir)"/configure
 }
 
 src_configure() {
-	cargo_gen_config
 	cargo_src_configure
 	use gui && distutils-r1_src_configure
 }
 
 python_compile() {
-	tc-env_build _cbuild_cargo_build -p runner
-	cargo_env eninja -f out/build.ninja pylib qt
+	# Invert the --release logic from cargo_src_compile to output
+	# the build helper at upstream's hardcoded location
+	tc-env_build cargo_src_compile $(usev debug --release) -p runner
+	DESTDIR="${ED}" cargo_env eninja -f out/build.ninja pylib qt
 	declare -A wheel_tags=(
-		[pylib]="cp39-abi3-manylinux_2_36_x86_64"
+		[pylib]="cp310-abi3-manylinux_2_35_${CHOST%%-*}"
 		[qt]="py3-none-any"
 	)
 	local dir
@@ -258,7 +248,7 @@ python_test() {
 }
 
 python_test_all() {
-	local -x NEXTEST_TEST_THREADS="$(makeopts_jobs)"
+	local -x NEXTEST_TEST_THREADS="$(get_makeopts_jobs)"
 	edo "${CARGO}" nextest run $(usev !debug '--release') \
 			--color always \
 			--all-features \
@@ -273,7 +263,7 @@ src_test() {
 }
 
 python_install_all() {
-	pushd qt/launcher/lin > /dev/null || die
+	pushd "qt/installer/linux-template/{{ cookiecutter.format }}/{{ cookiecutter.app_name }}" > /dev/null || die
 	doman anki.1
 	doicon anki.{png,xpm}
 	domenu anki.desktop
@@ -286,13 +276,13 @@ python_install_all() {
 src_install() {
 	greadme_stdin <<- EOF
 	Anki's user manual is located online at https://docs.ankiweb.net/
-	Anki's add-on developer manual is located online at https://addon-docs.ankiweb.net/
+	Anki's add-on developer manual is located online at https://docs.ankiweb.net/addons/intro
 	EOF
 
 	if use gui; then
 		distutils-r1_src_install
 	else
-		cargo_src_install --path rslib/sync
+		dobin "$(cargo_target_dir)"/anki-sync-server
 	fi
 }
 
@@ -302,9 +292,8 @@ pkg_postinst() {
 		xdg_desktop_database_update
 		xdg_mimeinfo_database_update
 		optfeature "LaTeX in cards" "app-text/texlive[extra] app-text/dvipng"
-		optfeature "sound support" media-video/mpv media-video/mplayer
+		optfeature "sound support" media-video/mpv[cli] media-video/mplayer
 		optfeature "recording support" "media-sound/lame[frontend] dev-python/pyqt6[multimedia]"
-		optfeature "faster database operations" dev-python/orjson
 		optfeature "Vulkan driver" "media-libs/vulkan-loader dev-qt/qtbase:6[vulkan]
 			dev-qt/qtdeclarative:6[vulkan] dev-qt/qtwebengine:6[vulkan]"
 

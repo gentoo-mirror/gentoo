@@ -133,10 +133,10 @@ distutils_enable_tests pytest
 
 PATCHES=(
 	"${FILESDIR}"/${P}-no-auto-update.patch
+	"${FILESDIR}"/${P}-remove-mypy-protobuf.patch
 	"${FILESDIR}"/${P}-retain-d3-transition.patch
 	"${FILESDIR}"/${PN}-26.05-revert-cert-store-hack.patch
 	"${FILESDIR}"/${PN}-25.09.2-no-yarn-install.patch
-	"${FILESDIR}"/24.04.1/remove-mypy-protobuf.patch
 	"${FILESDIR}"/23.12.1/ninja-rules-for-cargo.patch
 )
 
@@ -158,6 +158,7 @@ python_prepare_all() {
 	# Expected files and directories
 	mkdir .git out/env || die
 	mkdir -p out/pyenv/bin || die
+	touch out/pyenv/bin/{mypy,ruff,pytest,complexipy,cog} || die
 
 	# Unpin Yarn
 	sed -e '/"type": "module"/s/,//' \
@@ -166,13 +167,12 @@ python_prepare_all() {
 	# Not running the black formatter on generated files saves a dependency
 	sed '/subprocess/d' -i pylib/tools/hookslib.py || die
 
-	# Fix hardcoded runner location
-	export CARGO_TARGET_DIR="${S}"/out/rust
-	cbuild_dir="$(CHOST=${CBUILD:-${CHOST}} cargo_target_dir)"
-	sed "s,rust/release,${cbuild_dir##*out/}," \
-		-i build/ninja_gen/src/render.rs || die
-	# Separate src_configure from runner build
-	sed '/ConfigureBuild/d' -i build/ninja_gen/src/build.rs || die
+	# Build rule for `build.ninja` is unnecessary and triggers rebuilds
+	# None of our ninja implementations are n2
+	sed -e '/ConfigureBuild/d' \
+		-e 's/which::which("n2").*/false,/' \
+		-i build/ninja_gen/src/build.rs || die
+
 	distutils-r1_python_prepare_all
 }
 
@@ -189,13 +189,12 @@ src_prepare() {
 	mkdir out || die
 	echo -e "${COMMITS[anki]:0:8}" > out/buildhash || die
 
-	# None of our ninja implementations are n2
-	sed 's/which::which("n2").*/false,/' -i build/ninja_gen/src/build.rs || die
-
 	use gui && distutils-r1_src_prepare
 }
 
 python_configure_all() {
+	# Match what upstream expects
+	export CARGO_TARGET_DIR="${S}"/out/rust
 	tc-env_build cargo_src_compile -p configure
 
 	local -x NODE_BINARY="${BROOT}"/usr/bin/node \
@@ -209,8 +208,7 @@ python_configure_all() {
 			local -x RELEASE=1
 		fi
 	fi
-	cargo_env edo "${cbuild_dir}"/configure
-	unset cbuild_dir
+	cargo_env edo "$(CHOST=${CBUILD:-${CHOST}} cargo_target_dir)"/configure
 }
 
 src_configure() {
@@ -219,8 +217,10 @@ src_configure() {
 }
 
 python_compile() {
-	tc-env_build cargo_src_compile -p runner
-	cargo_env eninja -f out/build.ninja pylib qt
+	# Invert the --release logic from cargo_src_compile to output
+	# the build helper at upstream's hardcoded location
+	tc-env_build cargo_src_compile $(usev debug --release) -p runner
+	DESTDIR="${ED}" cargo_env eninja -f out/build.ninja pylib qt
 	declare -A wheel_tags=(
 		[pylib]="cp310-abi3-manylinux_2_35_${CHOST%%-*}"
 		[qt]="py3-none-any"
@@ -292,9 +292,8 @@ pkg_postinst() {
 		xdg_desktop_database_update
 		xdg_mimeinfo_database_update
 		optfeature "LaTeX in cards" "app-text/texlive[extra] app-text/dvipng"
-		optfeature "sound support" media-video/mpv media-video/mplayer
+		optfeature "sound support" media-video/mpv[cli] media-video/mplayer
 		optfeature "recording support" "media-sound/lame[frontend] dev-python/pyqt6[multimedia]"
-		optfeature "faster database operations" dev-python/orjson
 		optfeature "Vulkan driver" "media-libs/vulkan-loader dev-qt/qtbase:6[vulkan]
 			dev-qt/qtdeclarative:6[vulkan] dev-qt/qtwebengine:6[vulkan]"
 

@@ -80,6 +80,10 @@ BDEPEND="
 	python? ( dev-lang/swig )
 "
 
+PATCHES=(
+	"${FILESDIR}"/ogre-14.6.4-system-gtest.patch
+)
+
 src_prepare() {
 	cmake_src_prepare
 
