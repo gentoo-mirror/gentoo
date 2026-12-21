@@ -4,11 +4,16 @@
 EAPI=8
 
 MY_P=${PN}${PV}
-DESCRIPTION="Hacker magazine by the community, for the community (all issues)"
+DESCRIPTION="A Hacker magazine by the community, for the community"
 HOMEPAGE="http://www.phrack.org/"
+SRC_URI="https://archives.phrack.org/tgz/${MY_P}.tar.gz"
 
-LICENSE="metapackage"
-SLOT="0"
+S=${WORKDIR}
+
+LICENSE="phrack"
+SLOT="${PV}"
 KEYWORDS="~alpha amd64 arm ~arm64 ~hppa ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
 
-printf -v RDEPEND '~app-doc/phrack-%02i ' {1..72}
+src_install() {
+	dodoc -r *
+}
