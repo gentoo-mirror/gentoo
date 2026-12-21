@@ -1,15 +1,15 @@
-BDEPEND=dev-util/xxd dbus? ( virtual/pkgconfig ) readline? ( virtual/pkgconfig ) app-alternatives/ninja >=dev-build/cmake-3.28.5
+BDEPEND=dev-util/xxd dbus? ( virtual/pkgconfig ) app-alternatives/ninja >=dev-build/cmake-3.28.5
 DEFINED_PHASES=compile configure install postinst prepare test
-DEPEND=dev-libs/nettle:=[gmp] net-dns/libidn2:= conntrack? ( net-libs/libnetfilter_conntrack ) dbus? ( sys-apps/dbus ) nftables? ( net-firewall/nftables:= ) readline? ( sys-libs/ncurses:= sys-libs/readline:= )
+DEPEND=dev-libs/nettle:=[gmp] net-dns/libidn2:= conntrack? ( net-libs/libnetfilter_conntrack ) dbus? ( sys-apps/dbus ) nftables? ( net-firewall/nftables:= ) readline? ( sys-libs/readline:= )
 DESCRIPTION=The Pi-hole FTL engine
 EAPI=8
 HOMEPAGE=https://pi-hole.net/
-INHERIT=cmake toolchain-funcs
+INHERIT=cmake
 IUSE=conntrack dbus nftables +readline
 KEYWORDS=~amd64 ~arm64 ~x86
 LICENSE=EUPL-1.2
-RDEPEND=dev-libs/nettle:=[gmp] net-dns/libidn2:= conntrack? ( net-libs/libnetfilter_conntrack ) dbus? ( sys-apps/dbus ) nftables? ( net-firewall/nftables:= ) readline? ( sys-libs/ncurses:= sys-libs/readline:= ) acct-group/pihole acct-user/pihole
+RDEPEND=dev-libs/nettle:=[gmp] net-dns/libidn2:= conntrack? ( net-libs/libnetfilter_conntrack ) dbus? ( sys-apps/dbus ) nftables? ( net-firewall/nftables:= ) readline? ( sys-libs/readline:= ) acct-group/pihole acct-user/pihole
 SLOT=0
 SRC_URI=https://github.com/pi-hole/FTL/archive/v6.9.1.tar.gz -> pihole-ftl-6.9.1.tar.gz
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6
-_md5_=7d4dd8be29f72bdd07634831ec235375
+_md5_=771989c39403bdf76f3693173429d65d
