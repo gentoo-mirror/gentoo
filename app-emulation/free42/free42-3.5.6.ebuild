@@ -27,16 +27,18 @@ RDEPEND="${DEPEND}"
 DOCS=( CREDITS HISTORY README )
 
 PATCHES=(
-	"${FILESDIR}/${PN}-3.0.14-fix-makefile.patch"
+	"${FILESDIR}/${PN}-3.5.1-fix-makefile.patch"
 	"${FILESDIR}/${PN}-3.0.16-fix-build-intel-lib.patch"
 )
 
 src_compile() {
 	local myconf
 	use alsa && myconf="AUDIO_ALSA=yes"
-	emake CC="$(tc-getCC)" CXX="$(tc-getCXX)" ${myconf} -C gtk
+	emake CC="$(tc-getCC)" CXX="$(tc-getCXX)" EXTRA_CXXFLAGS="${CXXFLAGS}" \
+		${myconf} -C gtk
 	emake -C gtk clean
-	emake CC="$(tc-getCC)" CXX="$(tc-getCXX)" BCD_MATH=1 ${myconf} -C gtk
+	emake CC="$(tc-getCC)" CXX="$(tc-getCXX)" EXTRA_CXXFLAGS="${CXXFLAGS}" \
+		BCD_MATH=1 ${myconf} -C gtk
 }
 
 src_install() {

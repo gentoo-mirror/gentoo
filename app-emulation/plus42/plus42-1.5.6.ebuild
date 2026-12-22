@@ -5,11 +5,11 @@ EAPI=8
 
 inherit toolchain-funcs
 
-MY_PV="${PN}-nologo-${PV}"
+MY_PV="${PN}-upstream-${PV}"
 
-DESCRIPTION="An HP-42S Calculator Simulator"
-HOMEPAGE="https://thomasokken.com/free42/"
-SRC_URI="https://thomasokken.com/free42/upstream/${MY_PV}.tgz"
+DESCRIPTION="An Enhanced HP-42S Calculator Simulator"
+HOMEPAGE="https://thomasokken.com/plus42/"
+SRC_URI="https://thomasokken.com/plus42/upstream/${MY_PV}.tgz"
 S=${WORKDIR}/${MY_PV}
 
 LICENSE="GPL-2"
@@ -27,19 +27,21 @@ RDEPEND="${DEPEND}"
 DOCS=( CREDITS HISTORY README )
 
 PATCHES=(
-	"${FILESDIR}/${PN}-3.0.14-fix-makefile.patch"
-	"${FILESDIR}/${PN}-3.0.16-fix-build-intel-lib.patch"
+	"${FILESDIR}/${PN}-1.5.1-fix-makefile.patch"
+	"${FILESDIR}/${PN}-1.0.12-fix-build-intel-lib.patch"
 )
 
 src_compile() {
 	local myconf
 	use alsa && myconf="AUDIO_ALSA=yes"
-	emake CC="$(tc-getCC)" CXX="$(tc-getCXX)" ${myconf} -C gtk
+	emake CC="$(tc-getCC)" CXX="$(tc-getCXX)" EXTRA_CXXFLAGS="${CXXFLAGS}" \
+		${myconf} -C gtk
 	emake -C gtk clean
-	emake CC="$(tc-getCC)" CXX="$(tc-getCXX)" BCD_MATH=1 ${myconf} -C gtk
+	emake CC="$(tc-getCC)" CXX="$(tc-getCXX)" EXTRA_CXXFLAGS="${CXXFLAGS}" \
+		BCD_MATH=1 ${myconf} -C gtk
 }
 
 src_install() {
 	default
-	dobin gtk/free42bin gtk/free42dec
+	dobin gtk/plus42bin gtk/plus42dec
 }
