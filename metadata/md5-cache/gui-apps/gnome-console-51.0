@@ -1,0 +1,17 @@
+BDEPEND=>=dev-build/meson-1.5.0 >=dev-util/gdbus-codegen-2.80.5-r1 virtual/pkgconfig test? ( dev-util/desktop-file-utils dev-libs/appstream-glib ) app-arch/xz-utils >=dev-build/meson-1.2.3 app-alternatives/ninja virtual/pkgconfig test? ( x11-base/xorg-server[xvfb] x11-apps/xhost )
+DEFINED_PHASES=compile configure install postinst postrm preinst test
+DEPEND=>=dev-libs/glib-2.88:2 >=gui-libs/gtk-4.22:4 >=gui-libs/libadwaita-1.9:1 >=gui-libs/vte-0.77.0:2.91-gtk4 gnome-base/libgtop:2= >=dev-libs/libpcre2-10.32:0= gnome-base/gsettings-desktop-schemas >=x11-libs/pango-1.51.2
+DESCRIPTION=A simple user-friendly terminal emulator for the GNOME desktop
+EAPI=8
+HOMEPAGE=https://apps.gnome.org/Console/ https://gitlab.gnome.org/GNOME/console
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=gnome.org gnome2-utils meson virtualx xdg
+IUSE=test test
+KEYWORDS=~amd64 ~arm64 ~loong
+LICENSE=LGPL-3+
+RDEPEND=>=dev-libs/glib-2.88:2 >=gui-libs/gtk-4.22:4 >=gui-libs/libadwaita-1.9:1 >=gui-libs/vte-0.77.0:2.91-gtk4 gnome-base/libgtop:2= >=dev-libs/libpcre2-10.32:0= gnome-base/gsettings-desktop-schemas >=x11-libs/pango-1.51.2
+RESTRICT=!test? ( test ) !test? ( test )
+SLOT=0
+SRC_URI=mirror://gnome/sources/gnome-console/51/gnome-console-51.0.tar.xz
+_eclasses_=gnome.org	e1b4f392dbfedfb8974b71b017937f08	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	gnome2-utils	a8cf148ec7f5ae0b1f1d33ae5f7f9e88	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	python-utils-r1	cbe123a11188819ffec431de2c5f2d5a	sysroot	4c36abaf94ebd3ab32f8abea9a444121	rust-toolchain	76468983281b0a7fc167ca224f84ecfd	meson	f990f5a3b7a6d0e70ea5571a03a763dd	virtualx	9741d451eb64ea8bb9faee90d68a9b68	xdg	3ef49a87c52c8b77c476351195dfe575
+_md5_=d79b2bd0871f1cfdd32e8eeba35575e0
