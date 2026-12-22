@@ -3,23 +3,28 @@
 
 EAPI=8
 
-inherit meson virtualx xdg
+inherit meson virtualx
 
-DESCRIPTION="Gedit Technology - Source code editing widget"
-HOMEPAGE="https://gitlab.gnome.org/World/gedit/libgedit-gtksourceview"
+DESCRIPTION="GtkSourceView-based text editors and IDE helper library"
+HOMEPAGE="https://gitlab.gnome.org/World/gedit/libgedit-tepl"
 SRC_URI="https://gitlab.gnome.org/World/gedit/${PN}/-/archive/${PV}/${P}.tar.bz2"
 
-LICENSE="LGPL-2.1+"
-SLOT="300"
-KEYWORDS="~alpha amd64 ~arm arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc x86"
-
-IUSE="gtk-doc test"
+LICENSE="LGPL-3+"
+SLOT="6/4"
+KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86"
+IUSE="gtk-doc"
+RESTRICT="!test? ( test )"
 
 RDEPEND="
+	!gui-libs/tepl
 	>=dev-libs/glib-2.74:2
-	>=x11-libs/gtk+-3.20:3[introspection]
-	>=dev-libs/libxml2-2.6:2=
-
+	>=x11-libs/gtk+-3.22:3[introspection]
+	>=gui-libs/libgedit-gtksourceview-299.8:300
+	>=gui-libs/libgedit-amtk-5.11:5=[introspection]
+	>=gui-libs/libgedit-gfls-0.5
+	dev-libs/icu:=
+	>=gnome-base/gsettings-desktop-schemas-42
+	>=gui-libs/libhandy-1.6:1
 	>=dev-libs/gobject-introspection-1.82.0-r2:=
 "
 DEPEND="${RDEPEND}"
@@ -43,5 +48,5 @@ src_configure() {
 }
 
 src_test() {
-	virtx dbus-run-session meson test -C "${BUILD_DIR}" || die 'tests failed'
+	virtx meson_src_test
 }

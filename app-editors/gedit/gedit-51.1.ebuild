@@ -2,20 +2,18 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-PYTHON_COMPAT=( python3_{11..14} )
+
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit gnome2-utils meson python-single-r1 vala xdg
 
 DESCRIPTION="A text editor for the GNOME desktop"
 HOMEPAGE="https://gedit-text-editor.org/ https://gitlab.gnome.org/World/gedit"
 SRC_URI="https://gitlab.gnome.org/World/gedit/${PN}/-/archive/${PV}/${P}.tar.bz2"
-# Upstream does not provide a proper tarball, rely on Fedora snapshot
-LIBGD_COMMIT="3cccf99234288a6121b3945a25cd4ec3b7445c74"
-SRC_URI+=" https://gitlab.gnome.org/GNOME/libgd/-/archive/${LIBGD_COMMIT}/libgd-${LIBGD_COMMIT}.tar.bz2"
 
 LICENSE="GPL-2+ CC-BY-SA-3.0"
 SLOT="0"
-KEYWORDS="amd64 ~arm arm64 ~loong ~ppc64 ~riscv x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86"
 
 IUSE="+python gtk-doc"
 REQUIRED_USE="python? ( ${PYTHON_REQUIRED_USE} )"
@@ -24,8 +22,8 @@ DEPEND="
 	>=dev-libs/glib-2.76:2
 	>=x11-libs/gtk+-3.22.0:3[introspection]
 	>=gui-libs/libgedit-amtk-5.6:=
-	>=gui-libs/libgedit-tepl-6.13
-	>=dev-libs/libpeas-1.14.1:0[gtk]
+	>=gui-libs/libgedit-tepl-6.15.0
+	>=dev-libs/libpeas-1.14.1:0=[gtk]
 	>=dev-libs/gobject-introspection-1.82.0-r2:=
 	>=app-text/gspell-0.2.5:0=
 	python? (
@@ -40,7 +38,7 @@ DEPEND="
 	gui-libs/libgedit-gtksourceview:300
 "
 RDEPEND="${DEPEND}
-	!<app-editors/gedit-plugins-48
+	!app-editors/gedit-plugins
 	x11-themes/adwaita-icon-theme
 	gnome-base/gsettings-desktop-schemas
 	gnome-base/gvfs
@@ -59,10 +57,6 @@ pkg_setup() {
 }
 
 src_prepare() {
-	# Prepare libgd subproject for building
-	rmdir subprojects/libgd || die
-	ln -s "${WORKDIR}"/libgd-* subprojects/libgd || die
-
 	default
 	vala_setup
 	xdg_environment_reset
