@@ -2,7 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-PYTHON_COMPAT=( python3_{11..14} )
+
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit elisp-common gnome.org meson python-single-r1 readme.gentoo-r1
 
@@ -11,7 +12,7 @@ HOMEPAGE="https://gitlab.gnome.org/GNOME/gtk-doc"
 
 LICENSE="GPL-2+ FDL-1.1"
 SLOT="0"
-KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~m68k ~mips ppc ppc64 ~riscv ~s390 ~sparc x86 ~x64-solaris"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86 ~x64-solaris"
 
 IUSE="emacs test"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
@@ -19,7 +20,7 @@ RESTRICT="!test? ( test )"
 
 RDEPEND="
 	${PYTHON_DEPS}
-	>=dev-libs/glib-2.38:2
+	>=dev-libs/glib-2.68:2
 	dev-libs/libxslt
 	>=dev-libs/libxml2-2.3.6:2=
 	~app-text/docbook-xml-dtd-4.3
@@ -39,6 +40,7 @@ DEPEND="${RDEPEND}
 	)
 "
 BDEPEND="
+	test? ( dev-python/parameterized  )
 	~dev-build/gtk-doc-am-${PV}
 	dev-util/itstool
 	virtual/pkgconfig
@@ -47,12 +49,6 @@ BDEPEND="
 PATCHES=(
 	# Remove global Emacs keybindings, bug #184588
 	"${FILESDIR}"/${PN}-1.8-emacs-keybindings.patch
-
-	# https://gitlab.gnome.org/GNOME/gtk-doc/-/issues/150
-	"${FILESDIR}"/${PN}-1.34.0-mkhtml-test.patch
-
-	# https://gitlab.gnome.org/GNOME/gtk-doc/-/merge_requests/101
-	"${FILESDIR}"/${PN}-1.34.0-cmake4.patch # bug 957671
 )
 
 pkg_setup() {
@@ -92,6 +88,8 @@ src_install() {
 	# used during the build. We need to fix it.
 	sed -i -e 's:^#!.*python3:#!/usr/bin/env python3:' "${ED}"/usr/bin/* || die
 	python_fix_shebang "${ED}"/usr/bin
+
+	python_optimize "${ED}"/usr/share/gtk-doc/python/gtkdoc
 
 	# Don't install this file, it's in gtk-doc-am now
 	rm "${ED}"/usr/share/aclocal/gtk-doc.m4 || die "failed to remove gtk-doc.m4"
