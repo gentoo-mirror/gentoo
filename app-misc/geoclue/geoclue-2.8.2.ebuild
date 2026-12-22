@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..14} )
 PYTHON_REQ_USE="xml(+)"
 inherit meson python-any-r1 systemd vala xdg
 
@@ -65,4 +65,10 @@ src_configure() {
 		-Ddbus-srv-user=geoclue
 	)
 	meson_src_configure
+}
+
+src_install () {
+	meson_src_install
+	# sysusers.d file is provided by acct-user/geoclue, #973676
+	rm "${ED}"/usr/lib/sysusers.d/geoclue-sysusers.conf || die
 }

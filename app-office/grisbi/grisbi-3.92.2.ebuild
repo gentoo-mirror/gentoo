@@ -1,27 +1,27 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-inherit gnome2
+inherit autotools gnome2
 
 DESCRIPTION="Grisbi is a personal accounting application for Linux"
 HOMEPAGE="http://www.grisbi.org https://github.com/grisbi/grisbi"
-SRC_URI="https://downloads.sourceforge.net/${PN}/grisbi%20stable/$(ver_cut 1-2).x/${P}.tar.bz2"
+SRC_URI="https://downloads.sourceforge.net/${PN}/grisbi%20stable/3.0.x/${PV}/${P}.tar.xz"
 LICENSE="GPL-2+"
 
 SLOT="0"
-KEYWORDS="amd64 ~ppc ~x86"
+KEYWORDS="~amd64 ~ppc ~x86"
 IUSE="goffice nls ofx ssl"
 
 RDEPEND="
-	dev-libs/glib:2
+	>=dev-libs/glib-2.72:2
 	dev-libs/libxml2:2=
-	gnome-extra/libgsf
 	virtual/zlib:=
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf:2
-	x11-libs/gtk+:3
+	>=x11-libs/gtk+-3.24:3
+	>=gnome-extra/libgsf-1.14
 	x11-libs/pango
 	x11-misc/xdg-utils
 	ssl? ( >=dev-libs/openssl-1.0.0:0= )
@@ -30,7 +30,13 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="dev-util/intltool
-	virtual/pkgconfig"
+	virtual/pkgconfig
+"
+
+src_prepare() {
+	default
+	eautoreconf
+}
 
 src_configure() {
 	gnome2_src_configure \
