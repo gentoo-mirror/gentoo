@@ -1,20 +1,20 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
-inherit bash-completion-r1 gnome.org gnome2-utils meson systemd virtualx xdg
+EAPI=8
+
+inherit gnome.org gnome2-utils meson shell-completion systemd xdg
 
 DESCRIPTION="Simple low-level configuration system"
 HOMEPAGE="https://wiki.gnome.org/Projects/dconf"
 
 LICENSE="LGPL-2.1+"
 SLOT="0"
-KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 IUSE="gtk-doc"
-RESTRICT="!test? ( test )" # IUSE=test comes from virtualx.eclass
 
 RDEPEND="
-	>=dev-libs/glib-2.44.0:2
+	>=dev-libs/glib-2.76:2
 	sys-apps/dbus
 "
 DEPEND="${RDEPEND}"
@@ -29,8 +29,9 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/0.40.0-bash-completion-dir.patch
-	"${FILESDIR}"/0.32.0-drop-vapigen-dep.patch # .vapi/.deps are pregenerated, just install them without a vala dep
+	"${FILESDIR}"/0.49.0-bash-completion-dir.patch
+	# .vapi/.deps are pregenerated, just install them without a vala dep
+	"${FILESDIR}"/0.49.0-drop-vapigen-dep.patch
 )
 
 src_configure() {
@@ -56,10 +57,6 @@ src_install() {
 	echo 'CONFIG_PROTECT_MASK="/etc/dconf"' >> 51dconf
 	echo 'GSETTINGS_BACKEND="dconf"' >> 51dconf
 	doenvd 51dconf
-}
-
-src_test() {
-	virtx meson_src_test
 }
 
 pkg_postinst() {
