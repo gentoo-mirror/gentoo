@@ -1401,7 +1401,7 @@ app-containers/earthly 0.8.16-r1: Build automation tool that executes in contain
 app-containers/flannel 0.26.3: An etcd backed network fabric for containers
 app-containers/grype 0.59.1 0.61.0 0.72.0 0.73.0 0.79.3 0.86.1: A vulnerability scanner for container images and filesystems
 app-containers/img 0.5.11: Standalone daemon-less unprivileged Dockerfile and OCI container image builder
-app-containers/incus 7.0.2-r2 7.6 7.7 7.8 9999: Modern, secure and powerful system container and virtual machine manager
+app-containers/incus 7.0.2-r2 7.0.2_p20261218 7.6 7.7 7.8 9999: Modern, secure and powerful system container and virtual machine manager
 app-containers/k3d 5.8.3 5.9.0: k3d creates k3s clusters in docker
 app-containers/kompose 1.35.0 1.38.0: Tool to move from docker-compose to Kubernetes
 app-containers/lxc 7.0.0-r1 7.0.0-r2: A userspace interface for the Linux kernel containment features
@@ -3886,7 +3886,7 @@ dev-build/cython-cmake 0.3.0: CMake helpers for building Cython modules
 dev-build/dagger 0.9.8: ci/cd as code that runs anywhere
 dev-build/dolphin-plugins-makefileactions 26.08.3 26.12.0: Dolphin plugin for Makefile targets integration
 dev-build/gn 0.2122 0.2217 0.2227 0.2235 0.2289 0.2318 0.2354 0.2374 9999: GN is a meta-build system that generates build files for Ninja
-dev-build/gtk-doc-am 1.34.0 1.36.1: Automake files from gtk-doc
+dev-build/gtk-doc-am 1.36.1 1.37.1: Automake files from gtk-doc
 dev-build/guildmaster 0_pre20250712 9999: FIFO-like jobserver node via CUSE
 dev-build/gyp 20200512145953-r1 99999999999999: GYP (Generate Your Projects) meta-build system
 dev-build/icmake 9.03.01-r1: Hybrid between a make utility and a shell scripting language
@@ -3987,7 +3987,7 @@ dev-cpp/mvfst 2024.11.04.00-r1 2025.04.14.00 2025.04.14.00-r1: An implementation
 dev-cpp/nlohmann_json 3.12.0-r1: JSON for Modern C++
 dev-cpp/notcurses 3.0.5-r1 3.0.8 3.0.8-r1: Blingful TUIs and character graphics
 dev-cpp/opentelemetry-cpp 1.6.0-r3 1.24.0 1.25.0: The OpenTelemetry C++ Client
-dev-cpp/pangomm 2.46.4 2.46.5 2.56.2: C++ interface for pango
+dev-cpp/pangomm 2.46.5 2.56.2 2.58.0: C++ interface for pango
 dev-cpp/parallel-hashmap 1.4.1 2.0.0: Family of header-only, fast and memory-friendly hashmap and btree containers
 dev-cpp/pcg-cpp 0.98.1_p20220408: Family of better random number generators
 dev-cpp/picojson 1.3.0: Header-file-only, JSON parser serializer in C++
@@ -5364,7 +5364,7 @@ dev-lang/cue 0.14.1: open-source data validation language and inference engine
 dev-lang/cxprolog 0.98.2-r3: A WAM based Prolog system
 dev-lang/dafny 4.11.0: Dafny is a verification-aware programming language
 dev-lang/dafny-bin 4.11.0-r2: Verification-aware programming language
-dev-lang/deno-bin 2.9.8 2.9.9: Modern runtime for JavaScript and TypeScript
+dev-lang/deno-bin 2.9.8 2.9.9 2.9.10: Modern runtime for JavaScript and TypeScript
 dev-lang/duktape 2.7.0-r3: Embeddable Javascript engine
 dev-lang/dzaima-bqn 0.2.2 9999: A BQN language implementation written in Java, also know as dbqn
 dev-lang/eisl 5.69 5.80 5.85: Interpreter and compiler compatible with the ISLisp standard
@@ -5488,7 +5488,7 @@ dev-libs/angelscript 2.38.0 2.39.0: A flexible, cross-platform scripting library
 dev-libs/antlr-c 3.5.2-r3: The ANTLR3 C Runtime
 dev-libs/apache-arrow 23.0.1 26.0.1 9999: A cross-language development platform for in-memory data
 dev-libs/appstream 1.0.6: Cross-distro effort for providing metadata for software in the Linux ecosystem
-dev-libs/appstream-glib 0.8.2 0.8.3: Provides GObjects and helper methods to read and write AppStream metadata
+dev-libs/appstream-glib 0.8.3 0.8.4: Provides GObjects and helper methods to read and write AppStream metadata
 dev-libs/apr 1.7.6-r1: Apache Portable Runtime Library
 dev-libs/apr-util 1.6.3 1.6.4 1.6.5 1.6.6: Apache Portable Runtime Utility Library
 dev-libs/argtable 2.13-r4: An ANSI C library for parsing GNU-style command-line options with minimal fuss
@@ -5586,7 +5586,7 @@ dev-libs/flatbuffers 25.12.19 26.12.11: Memory efficient serialization library
 dev-libs/folks 0.15.12: Library for aggregating people from multiple sources
 dev-libs/foma 0.10.0_p20220612-r2: Multi-purpose finite-state toolkit
 dev-libs/freexl 2.0.0-r1: Simple XLS data extraction library
-dev-libs/fribidi 1.0.13 1.0.16: A free implementation of the unicode bidirectional algorithm
+dev-libs/fribidi 1.0.16 1.0.18: A free implementation of the unicode bidirectional algorithm
 dev-libs/fstrm 0.6.1-r1: Frame Streams implementation in C
 dev-libs/fuzzylite 6.0: A fuzzy logic control library in C++
 dev-libs/gdl 3.40.0-r2: GNOME docking library
@@ -5825,7 +5825,7 @@ dev-libs/libscfg 0.1.1 0.2.0: C library for a simple configuration file format
 dev-libs/libsecp256k1 0.5.1 0.7.0 0.7.1: Optimized C library for EC operations on curve secp256k1
 dev-libs/libserdes 5.4.0-r2: Avro SerializationDeserialization w/ Confluent schema-registry support
 dev-libs/libserialport 0.1.2-r1 9999: Cross platform serial port access library
-dev-libs/libsigc++ 2.12.1 3.6.0 3.8.0: Typesafe callback system for standard C++
+dev-libs/libsigc++ 2.12.1 3.8.0 3.8.1: Typesafe callback system for standard C++
 dev-libs/libsigsegv 2.14-r1 2.15: Library for handling page faults in user mode
 dev-libs/libslz 1.2.0-r1 1.3.1 1.3.2 1.4.0: Stateless, zlib-compatible, and very fast compression library
 dev-libs/libsodium 1.0.21_p20260122 1.0.22 1.0.23: Portable fork of NaCl, a higher-level cryptographic library
@@ -11042,7 +11042,7 @@ dev-util/gpp 2.28: A generic preprocessor
 dev-util/gprof2dot 2025.4.14 2025.4.14-r1 2026.12.5: Converts profiling output to dot graphs
 dev-util/gtest-parallel 20250716-r1: Run Google Test suites in parallel
 dev-util/gtk-builder-convert 2.24.33: Converts Glade files to GtkBuilder XML format
-dev-util/gtk-doc 1.34.0-r2 1.36.1: GTK+ Documentation Generator
+dev-util/gtk-doc 1.36.1 1.37.1: GTK+ Documentation Generator
 dev-util/gtk-update-icon-cache 3.24.42: GTK update icon cache
 dev-util/heaptrack 1.5.80_pre20251017 9999: Fast heap memory profiler
 dev-util/herdtools7 7.51: The Herd toolsuite to deal with .cat memory models
@@ -11460,7 +11460,7 @@ games-arcade/gav 0.9.0-r1: GPL Arcade Volleyball
 games-arcade/gish-demo 1.6-r1: Play as an amorphous ball of tar that rolls and squishes around
 games-arcade/gnake 0.94b-r3: ncurses-based Nibbles clone
 games-arcade/gnome-nibbles 4.4.2: Nibbles clone for GNOME
-games-arcade/gnome-robots 40.0: Avoid the robots and make them crash into each other
+games-arcade/gnome-robots 40.0 50.0: Avoid the robots and make them crash into each other
 games-arcade/gnujump 1.0.8-r2: Xjump clone with added features
 games-arcade/grande-KXL 0.6-r3: ZANAC type game
 games-arcade/gunocide2ex 1.0-r3: Fast-paced 2D shoot'em'up
@@ -12786,9 +12786,9 @@ mail-client/mutt-wizard 3.3.1 9999: A system for automatically configuring neomu
 mail-client/neomutt 20260616-r1 99999999: A small but very powerful text-based mail client
 mail-client/roundcube 1.6.19 1.6.21 1.6.22 1.7.6 1.7.7 9999: Browser-based multilingual IMAP client with an application-like user interface
 mail-client/s-nail 14.9.25 14.9.25-r1: Enhanced mailx-compatible mail client based on Heirloom mailx (nail)
-mail-client/thunderbird 153.8.0 153.9.0 161.0 162.0: Thunderbird Mail Client
-mail-client/thunderbird-bin 153.8.0 153.9.0 161.0 162.0: Thunderbird Mail Client
-mail-client/thunderbird-l10n 153.8.0-r1 153.9.0 161.0-r1 162.0: Thunderbird mail client's translation files
+mail-client/thunderbird 153.9.0 162.0: Thunderbird Mail Client
+mail-client/thunderbird-bin 153.9.0 162.0: Thunderbird Mail Client
+mail-client/thunderbird-l10n 153.9.0 162.0: Thunderbird mail client's translation files
 mail-filter/MailScanner 4.84.5.2-r1: Free Anti-Virus and Anti-Spam Filter
 mail-filter/amavisd-milter 1.7.2-r1: sendmail milter for amavisd-new
 mail-filter/amavisd-new 2.13.1-r1 2.14.0-r1 2.15.0: High-performance interface between the MTA and content checkers
@@ -18465,9 +18465,9 @@ www-client/elinks 0.18.0 0.19.0 0.19.1 9999: Advanced and well-established text-
 www-client/epiphany 49.8.1 50.6: GNOME webbrowser based on Webkit
 www-client/falkon 26.08.3 26.12.0: Cross-platform web browser using QtWebEngine
 www-client/fetch 1.0-r4: HTTP download tool built atop the HTTP fetcher library
-www-client/firefox 153.8.0 153.9.0 161.0 161.0.1 162.0 162.0.1 162.0.2: Firefox Web Browser
-www-client/firefox-bin 153.8.0 153.9.0 161.0 161.0.1 162.0 162.0.1 162.0.2: Firefox Web Browser
-www-client/firefox-l10n 153.8.0-r1 153.9.0 161.0-r1 161.0.1 162.0 162.0.1 162.0.2: Firefox Web Browser's translation files
+www-client/firefox 153.9.0 162.0.2: Firefox Web Browser
+www-client/firefox-bin 153.9.0 162.0.2: Firefox Web Browser
+www-client/firefox-l10n 153.9.0 162.0.2: Firefox Web Browser's translation files
 www-client/google-chrome 158.0.8127.107 159.0.8154.58 159.0.8154.112: The web browser from Google
 www-client/google-chrome-beta 160.0.8195.7 160.0.8195.19 161.0.8219.4: The web browser from Google
 www-client/google-chrome-unstable 160.0.8171.0 161.0.8198.0 162.0.8222.0: The web browser from Google
