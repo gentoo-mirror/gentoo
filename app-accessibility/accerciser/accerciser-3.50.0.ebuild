@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..13} )
+PYTHON_COMPAT=( python3_{12..15} )
 PYTHON_REQ_USE="xml(+)"
 
 inherit gnome2 meson python-single-r1
@@ -13,7 +13,7 @@ HOMEPAGE="https://gitlab.gnome.org/GNOME/accerciser"
 
 LICENSE="BSD CC-BY-SA-3.0"
 SLOT="0"
-KEYWORDS="amd64 x86"
+KEYWORDS="~amd64 ~x86"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
 RDEPEND="
@@ -22,6 +22,7 @@ RDEPEND="
 	$(python_gen_cond_dep '
 		>=dev-python/pygobject-2.90.3:3[${PYTHON_USEDEP}]
 		>=dev-python/ipython-0.11[${PYTHON_USEDEP}]
+		dev-python/packaging[${PYTHON_USEDEP}]
 		>=dev-python/pyatspi-2.1.5[${PYTHON_USEDEP}]
 		dev-python/pycairo[${PYTHON_USEDEP}]
 		dev-python/python-xlib[${PYTHON_USEDEP}]
@@ -42,12 +43,6 @@ BDEPEND="
 	>=sys-devel/gettext-0.19.8
 	virtual/pkgconfig
 "
-
-PATCHES=(
-	"${FILESDIR}/${P}-ipython9-pre_prompt_hook.patch"
-	"${FILESDIR}/${P}-ipython9-KeyboardInterrupt.patch"
-	"${FILESDIR}/${P}-ipython9-ansi-color.patch"
-)
 
 src_install() {
 	meson_src_install
