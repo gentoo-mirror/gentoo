@@ -42,7 +42,7 @@ else
 		SRC_URI="https://github.com/mumble-voip/mumble/releases/download/v${MY_PV}/${MY_P}.tar.gz"
 		S="${WORKDIR}/${MY_PN}-${PV/_*}"
 	fi
-	KEYWORDS="~amd64 ~arm ~arm64 ~x86"
+	KEYWORDS="amd64 ~arm ~arm64 ~x86"
 fi
 
 LICENSE="BSD"
@@ -121,7 +121,6 @@ src_configure() {
 		-DBUILD_TESTING="$(usex test)"
 		-Dbundled-cli11="OFF"
 		-Dbundled-json="OFF"
-		-Dbundled-soci="OFF"
 		-Dbundled-spdlog="OFF"
 		-Dbundled-utfcpp="OFF"
 		-Dclient="OFF"

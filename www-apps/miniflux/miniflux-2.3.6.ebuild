@@ -6,7 +6,7 @@ EAPI=8
 inherit go-module systemd
 
 # git rev-parse --short HEAD
-MY_GIT_COMMIT="238c5614"
+MY_GIT_COMMIT="a5ff7e74"
 
 DESCRIPTION="Minimalist and opinionated feed reader"
 HOMEPAGE="https://miniflux.app https://github.com/miniflux/v2"
