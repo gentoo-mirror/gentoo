@@ -2,7 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-PYTHON_COMPAT=( python3_{11..14} )
+
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit gnome.org gnome2-utils meson python-any-r1 vala xdg
 
@@ -11,13 +12,12 @@ HOMEPAGE="https://gitlab.gnome.org/GNOME/gnome-mines"
 
 LICENSE="GPL-3+ CC-BY-SA-3.0"
 SLOT="0"
-KEYWORDS="amd64 ~arm arm64 ~loong ~riscv x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~loong ~riscv ~x86"
 
 RDEPEND="
 	>=dev-libs/glib-2.40:2
-	dev-libs/libgee:0.8
 	>=gui-libs/gtk-4.6:4
-	gui-libs/libadwaita:1
+	>=gui-libs/libadwaita-1.8_alpha:1
 	dev-libs/libgnome-games-support:2=
 	>=gnome-base/librsvg-2.32.0:2
 "
