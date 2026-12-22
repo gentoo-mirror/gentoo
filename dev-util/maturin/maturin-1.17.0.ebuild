@@ -6,7 +6,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 DISTUTILS_UPSTREAM_PEP517=standalone
 PYTHON_COMPAT=( python3_{12..15} python3_{14..15}t )
-RUST_MIN_VER=1.89.0
+RUST_MIN_VER=1.93.1
 inherit cargo distutils-r1 flag-o-matic shell-completion toolchain-funcs
 
 DESCRIPTION="Build and publish crates with pyo3, rust-cpython and cffi bindings"
@@ -20,12 +20,11 @@ SRC_URI="
 
 LICENSE="|| ( Apache-2.0 MIT ) doc? ( Apache-2.0 OFL-1.1 )"
 LICENSE+="
-	0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD
-	CDLA-Permissive-2.0 ISC MIT MIT-0 MPL-2.0 openssl Unicode-3.0 ZLIB
-	BZIP2
+	0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD
+	CDLA-Permissive-2.0 MIT MIT-0 MPL-2.0 Unicode-3.0 ZLIB BZIP2
 " # crates
 SLOT="0"
-KEYWORDS="amd64 arm arm64 ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 IUSE="doc +ssl test"
 RESTRICT="!test? ( test )"
 
@@ -39,6 +38,7 @@ BDEPEND="
 	virtual/pkgconfig
 	doc? ( >=app-text/mdbook-0.5 )
 	test? (
+		dev-python/attrs[${PYTHON_USEDEP}]
 		dev-python/boltons[${PYTHON_USEDEP}]
 		dev-python/cffi[${PYTHON_USEDEP}]
 		dev-python/virtualenv[${PYTHON_USEDEP}]
@@ -137,8 +137,9 @@ python_test() {
 		integration::integration_cases::case_07_cffi_mixed_py_subdir
 		integration::integration_cases::case_16_pyo3_stub_generation_zig
 		integration::integration_cases::case_16_pyo3_stub_generation_pure_zig
-		# avoid need for wasm over a single hello world test
+		# not worth requiring wasm over
 		integration::integration_wasm_hello_world
+		integration::integration_wasm_host_only_dependency
 		# these currently attempt to install tomli regardless of python version
 		pep517::pep517_default_profile
 		pep517::pep517_editable_profile
