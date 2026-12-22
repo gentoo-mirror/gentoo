@@ -7,12 +7,7 @@ CRATES="
 "
 RUST_MIN_VER="1.92.0"
 
-declare -A GIT_CRATES=(
-	[smithay-drm-extras]='https://github.com/smithay/smithay;0a29aecf9e07a2227712ab470b0ab0ee56752272;smithay-%commit%/smithay-drm-extras'
-	[smithay]='https://github.com/smithay/smithay;0a29aecf9e07a2227712ab470b0ab0ee56752272;smithay-%commit%'
-)
-
-inherit cargo meson
+inherit cargo meson xdg-utils
 
 DESCRIPTION="Xfce's [experimental] Wayland Compositor"
 HOMEPAGE="
@@ -28,10 +23,11 @@ SRC_URI="
 LICENSE="GPL-3+"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD ISC LGPL-2.1 MIT
-	MPL-2.0 Unicode-3.0 ZLIB
+	AGPL-3+ Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD ISC LGPL-2.1
+	MIT Unicode-3.0 ZLIB
 "
 SLOT="0"
+KEYWORDS="~amd64"
 IUSE="debug"
 
 DEPEND="
@@ -49,6 +45,8 @@ DEPEND="
 	>=x11-libs/libdrm-2.4.0
 	>=x11-libs/libxkbcommon-0.8.0
 	>=x11-libs/pixman-0.44.0
+
+	dev-libs/wayland
 "
 RDEPEND="
 	${DEPEND}
@@ -66,7 +64,6 @@ src_configure() {
 	local emesonargs=(
 		# leave these all at defaults for now, deps are unconditional anyway
 		# -Dbackends=...
-		-Degl=true
 		-Dxwayland=true
 		$(meson_use debug debug-rendering)
 		-Duse-system-gettext=true
@@ -74,4 +71,12 @@ src_configure() {
 	use debug && EMESON_BUILDTYPE=debug
 
 	meson_src_configure
+}
+
+pkg_postinst() {
+	xdg_icon_cache_update
+}
+
+pkg_postrm() {
+	xdg_icon_cache_update
 }

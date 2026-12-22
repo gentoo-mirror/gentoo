@@ -32,6 +32,9 @@ RDEPEND="
 	django? (
 		>=dev-python/django-3.2.9[${PYTHON_USEDEP}]
 	)
+	$(python_gen_cond_dep '
+		>=dev-python/typing-extensions-4.12[${PYTHON_USEDEP}]
+	' 3.12)
 "
 BDEPEND="
 	test? (
