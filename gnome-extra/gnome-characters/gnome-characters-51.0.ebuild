@@ -10,17 +10,17 @@ HOMEPAGE="https://apps.gnome.org/Characters/"
 
 LICENSE="GPL-2+ BSD"
 SLOT="0"
-KEYWORDS="amd64 arm64 ~loong ~ppc64 ~riscv x86"
+KEYWORDS="~amd64 ~arm64 ~loong ~ppc64 ~riscv ~x86"
 
 IUSE="test"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
 	>=dev-libs/gjs-1.50
-	>=dev-libs/glib-2.83.0:2
+	>=dev-libs/glib-2.87.0:2
 	>=dev-libs/gobject-introspection-1.82.0-r2:=
 	>=gui-libs/gtk-4.6:4[introspection]
-	>=gui-libs/libadwaita-1.6:1=
+	>=gui-libs/libadwaita-1.9_alpha:1=
 	x11-libs/gdk-pixbuf:2
 	>=x11-libs/pango-1.36[introspection]
 	gnome-base/gnome-desktop:4
@@ -34,10 +34,6 @@ BDEPEND="
 	virtual/pkgconfig
 	test? ( x11-misc/xvfb-run )
 "
-
-src_test() {
-	meson test -C "${BUILD_DIR}" || die 'tests failed'
-}
 
 pkg_postinst() {
 	xdg_pkg_postinst
