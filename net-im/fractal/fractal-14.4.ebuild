@@ -10,7 +10,7 @@ RUST_MIN_VER="1.96.0"
 inherit cargo gnome2-utils meson
 
 MY_P=${P/_/.}
-CRATE_PV=14.2
+CRATE_PV=${PV}
 
 DESCRIPTION="Matrix messaging app for GNOME written in Rust"
 HOMEPAGE="
@@ -31,11 +31,11 @@ S=${WORKDIR}/${MY_P}
 LICENSE="GPL-3+"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD Boost-1.0
+	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD Boost-1.0
 	CDLA-Permissive-2.0 GPL-3+ ISC MIT MPL-2.0 MPL-2.0 Unicode-3.0 ZLIB
 "
 SLOT="0"
-KEYWORDS="amd64 arm64"
+KEYWORDS="~amd64 ~arm64"
 
 DEPEND="
 	>=dev-libs/glib-2.86
