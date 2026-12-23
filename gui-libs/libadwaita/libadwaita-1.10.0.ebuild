@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit gnome.org meson python-any-r1 vala virtualx xdg
 
 DESCRIPTION="Building blocks for modern GNOME applications"
@@ -20,9 +20,8 @@ REQUIRED_USE="
 "
 
 RDEPEND="
-	>=dev-libs/glib-2.84.0:2
-	>=gui-libs/gtk-4.21.1:4[introspection?]
-	dev-libs/appstream:=
+	>=dev-libs/glib-2.89.3:2
+	>=gui-libs/gtk-4.23.1:4[introspection?]
 	dev-libs/fribidi
 	introspection? ( >=dev-libs/gobject-introspection-1.83.2:= )
 "
@@ -46,9 +45,6 @@ src_prepare() {
 
 src_configure() {
 	local emesonargs=(
-		# Never use gi-docgen subproject
-		--wrap-mode nofallback
-
 		-Dprofiling=false
 		$(meson_feature introspection)
 		$(meson_use vala vapi)
