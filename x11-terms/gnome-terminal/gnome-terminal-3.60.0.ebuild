@@ -2,25 +2,23 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-PYTHON_COMPAT=( python3_{11..14} )
-inherit flag-o-matic gnome.org gnome2-utils meson python-any-r1 readme.gentoo-r1 xdg
+
+PYTHON_COMPAT=( python3_{12..15} )
+inherit flag-o-matic gnome.org gnome2-utils greadme meson python-any-r1 xdg
 
 DESCRIPTION="A terminal emulator for GNOME"
 HOMEPAGE="https://gitlab.gnome.org/GNOME/gnome-terminal"
-
 LICENSE="GPL-3+ GPL-3 CC-BY-SA-3.0 FDL-1.3"
-
 SLOT="0"
 
-KEYWORDS="amd64 ~arm arm64 ~loong ~ppc ~ppc64 ~riscv x86"
-
+KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~x86"
 IUSE="X debug gnome-shell nautilus"
 
 RDEPEND="
 	>=dev-libs/glib-2.52:2
 	>=x11-libs/gtk+-3.22.27:3[X?]
 	>=gui-libs/libhandy-1.6.0:1
-	>=x11-libs/vte-0.80.0:2.91
+	>=x11-libs/vte-0.84.0:2.91
 	>=dev-libs/libpcre2-10
 	>=gnome-base/gsettings-desktop-schemas-0.1.0
 	sys-apps/util-linux
@@ -40,11 +38,6 @@ BDEPEND="
 	>=sys-devel/gettext-0.19.8
 	virtual/pkgconfig
 "
-
-DOC_CONTENTS="To get previous working directory inherited in new opened tab, or
-	notifications of long-running commands finishing, you will need
-	to add the following line to your ~/.bashrc:\n
-	. /etc/profile.d/vte-2.91.sh"
 
 src_prepare() {
 	eapply "${FILESDIR}"/${PN}-3.44.1-fix-missing-wexitcode.patch
@@ -68,13 +61,25 @@ src_configure() {
 
 src_install() {
 	meson_src_install
-	readme.gentoo_create_doc
+
+	greadme_stdin <<-'EOF'
+		To get previous working directory inherited in new opened tab, or
+		notifications of long-running commands finishing, you will need to
+		add the following line to your ~/.bashrc:
+
+		. /etc/profile.d/vte-2.91.sh
+	EOF
+}
+
+pkg_preinst() {
+	xdg_pkg_preinst
+	greadme_pkg_preinst
 }
 
 pkg_postinst() {
 	xdg_pkg_postinst
 	gnome2_schemas_update
-	readme.gentoo_print_elog
+	greadme_pkg_postinst
 }
 
 pkg_postrm() {

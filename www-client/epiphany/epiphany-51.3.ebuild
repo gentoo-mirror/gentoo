@@ -10,7 +10,7 @@ HOMEPAGE="https://apps.gnome.org/Epiphany/"
 
 LICENSE="GPL-3+"
 SLOT="0"
-KEYWORDS="amd64 ~arm arm64 ~loong ~ppc ~ppc64 ~riscv x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~x86"
 IUSE="test selinux"
 RESTRICT="!test? ( test )"
 
@@ -18,10 +18,10 @@ DEPEND="
 	>=x11-libs/cairo-1.2
 	>=app-crypt/gcr-3.9.0:4=[gtk]
 	>=x11-libs/gdk-pixbuf-2.36.5:2
-	>=dev-libs/glib-2.74.0:2
+	>=dev-libs/glib-2.84.0:2
 	gnome-base/gsettings-desktop-schemas
 	media-libs/gstreamer:1.0
-	>=gui-libs/gtk-4.13.3:4
+	>=gui-libs/gtk-4.21.0:4
 	>=app-text/iso-codes-0.35
 	>=dev-libs/json-glib-1.6
 	app-arch/libarchive:=
@@ -31,6 +31,7 @@ DEPEND="
 	>=dev-libs/libxml2-2.6.12:2=
 	>=dev-libs/nettle-3.4:=
 	>=dev-libs/libportal-0.6:0=[gtk]
+	dev-libs/libpwquality
 	>=dev-db/sqlite-3.22:3
 	>=net-libs/webkit-gtk-2.43.4:6
 
