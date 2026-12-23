@@ -6,11 +6,11 @@ EAPI=8
 HOMEPAGE=https://www.openkermit.org/
 INHERIT=flag-o-matic toolchain-funcs
 IUSE=ncurses test
-KEYWORDS=~amd64 arm ~hppa ppc ~ppc64 ~x86
+KEYWORDS=amd64 arm ~hppa ppc ppc64 x86
 LICENSE=BSD
 RDEPEND=ncurses? ( >=sys-libs/ncurses-5.2:= ) net-dialup/lrzsz test? ( dev-libs/check )
 RESTRICT=!test? ( test )
 SLOT=0
 SRC_URI=https://github.com/OpenKermit/ckermit/archive/refs/tags/v11.1.516.tar.gz -> ckermit-11.1.516.tar.gz
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d
-_md5_=6ba4c5c56cc66b29a1cea80013831964
+_md5_=4fcdaa30f130c0e468ee2d9246a7199e
