@@ -1,17 +1,17 @@
 BDEPEND=|| ( dev-lang/vala:0.56 ) dev-libs/glib dev-util/glib-utils dev-util/itstool sys-devel/gettext virtual/pkgconfig test? ( dev-libs/appstream-glib dev-util/desktop-file-utils ) app-arch/xz-utils >=dev-build/meson-1.2.3 app-alternatives/ninja virtual/pkgconfig
 DEFINED_PHASES=compile configure install postinst postrm preinst prepare test
-DEPEND=>=dev-libs/gobject-introspection-1.82.0-r2 >=dev-libs/glib-2.50:2 >=x11-libs/gtk+-3.22:3[introspection] >=sys-fs/fuse-3.9.1 >=net-libs/gtk-vnc-0.4.4[pulseaudio,vala] >=gui-libs/libhandy-1.6.0:1[vala] >=dev-libs/libxml2-2.7.8:= app-crypt/libsecret[vala] >=net-misc/freerdp-2.0.0:= net-misc/spice-gtk[gtk3,introspection,vala]
+DEPEND=>=dev-libs/gobject-introspection-1.82.0-r2:= >=dev-libs/glib-2.50:2 >=x11-libs/gtk+-3.22:3[introspection] >=sys-fs/fuse-3.9.1 >=net-libs/gtk-vnc-0.4.4[pulseaudio,vala] >=gui-libs/libhandy-1.6.0:1[vala] >=dev-libs/libxml2-2.7.8:= app-crypt/libsecret[vala] >=net-misc/freerdp-2.0.0:= net-misc/spice-gtk[gtk3,introspection,vala]
 DESCRIPTION=A remote desktop client for the GNOME desktop environment
 EAPI=8
 HOMEPAGE=https://gitlab.gnome.org/GNOME/gnome-connections
 IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
 INHERIT=gnome.org gnome2-utils meson vala xdg
 IUSE=test
-KEYWORDS=amd64 ~arm64
+KEYWORDS=~amd64 ~arm64
 LICENSE=GPL-3+
-RDEPEND=>=dev-libs/gobject-introspection-1.82.0-r2 >=dev-libs/glib-2.50:2 >=x11-libs/gtk+-3.22:3[introspection] >=sys-fs/fuse-3.9.1 >=net-libs/gtk-vnc-0.4.4[pulseaudio,vala] >=gui-libs/libhandy-1.6.0:1[vala] >=dev-libs/libxml2-2.7.8:= app-crypt/libsecret[vala] >=net-misc/freerdp-2.0.0:= net-misc/spice-gtk[gtk3,introspection,vala]
+RDEPEND=>=dev-libs/gobject-introspection-1.82.0-r2:= >=dev-libs/glib-2.50:2 >=x11-libs/gtk+-3.22:3[introspection] >=sys-fs/fuse-3.9.1 >=net-libs/gtk-vnc-0.4.4[pulseaudio,vala] >=gui-libs/libhandy-1.6.0:1[vala] >=dev-libs/libxml2-2.7.8:= app-crypt/libsecret[vala] >=net-misc/freerdp-2.0.0:= net-misc/spice-gtk[gtk3,introspection,vala]
 RESTRICT=!test? ( test )
 SLOT=0
-SRC_URI=mirror://gnome/sources/gnome-connections/49/gnome-connections-49.0.tar.xz
+SRC_URI=mirror://gnome/sources/gnome-connections/51/gnome-connections-51.0.tar.xz
 _eclasses_=gnome.org	e1b4f392dbfedfb8974b71b017937f08	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	gnome2-utils	a8cf148ec7f5ae0b1f1d33ae5f7f9e88	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	python-utils-r1	cbe123a11188819ffec431de2c5f2d5a	sysroot	4c36abaf94ebd3ab32f8abea9a444121	rust-toolchain	76468983281b0a7fc167ca224f84ecfd	meson	f990f5a3b7a6d0e70ea5571a03a763dd	vala	b2f2aa400d77b841d952dda847e24d53	xdg	3ef49a87c52c8b77c476351195dfe575
-_md5_=eaad6b2577d2546ad3ca3ec4d87b7ad6
+_md5_=b95026d37bbf06ee2bbdf606b708fe83
