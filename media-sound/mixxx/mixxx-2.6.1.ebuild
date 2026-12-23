@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake dot-a udev xdg
+inherit cmake udev xdg
 
 DESCRIPTION="Advanced Digital DJ tool based on Qt"
 HOMEPAGE="https://mixxx.org/"
@@ -15,13 +15,21 @@ if [[ ${PV} == *9999 ]] ; then
 	EGIT_REPO_URI="https://github.com/mixxxdj/${PN}.git"
 else
 	SRC_URI="https://github.com/mixxxdj/${PN}/archive/${PV}.tar.gz -> ${P}.tar.gz"
-	KEYWORDS="amd64 ~arm64 x86"
+	KEYWORDS="~amd64 ~arm64 ~x86"
 fi
 
-LICENSE="GPL-2"
+# Licenses for bundled-libs, see installed PACK_LICENSE
+# BSD: qm-dsp
+# GPL-2+: qm-dsp
+# GPL-3: xwax
+# GPL-3+: reverb
+# LGPL-2+: libshout-jdc
+# LGPL-2.1+: fidlib mp3guessenc replaygain
+# MIT: kaitai portaudio rigtorp
+# || ( EPL-2.0 MPL-2.0 LGPL-3 ): rekordbox
+LICENSE="GPL-2+ BSD GPL-3 GPL-3+ LGPL-2+ LGPL-2.1+ MIT || ( EPL-2.0 MPL-2.0 LGPL-3 )"
 SLOT="0"
-# gles2-only: at least not before 2.6 for keyworded ebuild
-IUSE="aac benchmark ffmpeg keyfinder lv2 midi modplug mp3 mp4 opus"
+IUSE="aac alsa benchmark ffmpeg gles2-only keyfinder lv2 midi modplug mp3 mp4 opus"
 IUSE+=" qtkeychain rubberband shout test upower wavpack +X"
 REQUIRED_USE="
 	benchmark? ( test )
@@ -33,10 +41,10 @@ RESTRICT="!test? ( test )"
 RDEPEND="
 	dev-db/sqlite:3
 	dev-cpp/abseil-cpp:=
-	dev-libs/hidapi
+	>=dev-libs/hidapi-0.14.0
 	dev-libs/protobuf:=
 	dev-qt/qt5compat:6
-	dev-qt/qtbase:6[concurrent,dbus,-gles2-only,gui,icu,network,opengl,sql,sqlite,ssl,widgets,xml,X?]
+	dev-qt/qtbase:6[concurrent,dbus,gles2-only=,gui,icu,network,opengl,sql,sqlite,ssl,widgets,xml,X?]
 	dev-qt/qtdeclarative:6
 	dev-qt/qtshadertools:6
 	dev-qt/qtsvg:6
@@ -48,7 +56,7 @@ RDEPEND="
 	media-libs/libsndfile
 	media-libs/libsoundtouch:=
 	media-libs/libvorbis
-	media-libs/portaudio
+	media-libs/portaudio[alsa?]
 	media-libs/taglib:=
 	media-sound/lame
 	virtual/libusb:1
@@ -107,10 +115,18 @@ CMAKE_SKIP_TESTS=(
 	EngineBufferE2ETest
 )
 
-src_configure() {
-	# prevent ld error as package builds static libs.
-	lto-guarantee-fat
+src_prepare() {
+	cmake_src_prepare
 
+	# Always prefer xcb if available
+	# see https://github.com/mixxxdj/mixxx/wiki/Troubleshooting#mixxx-on-wayland
+	if use X; then
+		sed -e '/Exec=.*/s@mixxx@mixxx -platform xcb@g' \
+			-i res/linux/org.mixxx.Mixxx.desktop || die
+	fi
+}
+
+src_configure() {
 	local mycmakeargs=(
 		-DBATTERY="$(usex upower)"
 		-DBROADCAST="$(usex shout)"
@@ -134,13 +150,26 @@ src_configure() {
 		-DOPTIMIZE=OFF
 		-DOPUS="$(usex opus)"
 		-DPORTMIDI="$(usex midi)"
+		-DQGLES2="$(usex gles2-only)"
 		# new QML-UI, experimental and not functionnal for now
 		-DQML=OFF
 		-DQTKEYCHAIN="$(usex qtkeychain)"
 		-DRUBBERBAND="$(usex rubberband)"
 		-DVINYLCONTROL=ON
 		-DWAVPACK="$(usex wavpack)"
+
+		# Handle PA_USE_ALSA for PaAlsa_EnableRealtimeScheduling
+		# See cmake/modules/FindPortAudio.cmake
+		$(usev !alsa -DPortAudio_ALSA_H=)
+
+		# respect userflags for linker
+		-DLLD_SUPPORT=OFF
+		-DMOLD_SUPPORT=OFF
 	)
+
+	# Define GIT_COMMIT_DATE to prevent gitinfo.h from being regenerated
+	# with a different timestamp during installation, triggering a relink
+	[[ ${PV} == *9999 ]] || mycmakeargs+=( -DGIT_COMMIT_DATE="$(date -u +"%Y-%m-%dT%H:%M:%S+00:00")" )
 
 	cmake_src_configure
 }
@@ -162,6 +191,10 @@ pkg_postinst() {
 		elog "Launch benchmark : ${EROOT}/usr/bin/mixxx-test --benchmark"
 		elog "Launch Unittests : ${EROOT}/usr/bin/mixxx-test"
 		elog "Some test suites may not be available without source files."
+	fi
+
+	if ! use X; then
+		elog "The Qt Wayland backend may cause graphical performance issues. Consider enabling X as a workaround."
 	fi
 }
 
