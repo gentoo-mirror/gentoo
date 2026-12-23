@@ -13,7 +13,7 @@ if [[ ${PV} = 9999 ]]; then
 	S="${WORKDIR}/${PN}"
 else
 	SRC_URI="https://distfiles.gentoo.org/pub/proj/emacs/${P}.tar.xz"
-	KEYWORDS="amd64 ~hppa x86"
+	KEYWORDS="~amd64 ~hppa ~x86"
 fi
 
 DESCRIPTION="Emacs modes for editing ebuilds and other Gentoo specific files"
@@ -25,7 +25,8 @@ SLOT="0"
 RDEPEND=">=app-editors/xemacs-21.5.35
 	app-xemacs/sh-script
 	app-xemacs/tty-format"
-BDEPEND="${RDEPEND}"
+BDEPEND="${RDEPEND}
+	sys-apps/texinfo"
 
 EMACS="${EPREFIX}/usr/bin/xemacs"
 EMACSFLAGS="-batch -q -no-site-file"
@@ -41,6 +42,8 @@ src_compile() {
 		-eval "(setq generated-autoload-file \"${S}/auto-autoloads.el\")" \
 		-l autoload -f batch-update-autoloads \
 		ebuild-mode.el gentoo-newsitem-mode.el || die
+
+	makeinfo --no-split ebuild-mode.texi || die
 }
 
 src_test() {
@@ -52,6 +55,12 @@ src_install() {
 	doins ebuild-mode.{el,elc} ebuild-mode-keywords.el \
 		gentoo-newsitem-mode.{el,elc} ebuild-mode-kw-gen.el \
 		auto-autoloads.el
+
+	insinto /usr/lib/xemacs/site-packages/info
+	doins ebuild-mode.info
+
+	docinto xemacs      # avoid file collisions with app-emacs/${PF}
+	dodoc README.org ChangeLog
 }
 
 pkg_postinst() {

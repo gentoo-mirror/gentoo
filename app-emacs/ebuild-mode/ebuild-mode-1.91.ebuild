@@ -13,7 +13,7 @@ if [[ ${PV} = 9999 ]]; then
 	S="${WORKDIR}/${PN}"
 else
 	SRC_URI="https://distfiles.gentoo.org/pub/proj/emacs/${P}.tar.xz"
-	KEYWORDS="~alpha amd64 arm arm64 ~hppa ppc ppc64 ~riscv ~sparc x86 ~x64-macos"
+	KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~ppc ~ppc64 ~riscv ~sparc ~x86 ~x64-macos"
 fi
 
 DESCRIPTION="Emacs modes for editing ebuilds and other Gentoo specific files"
@@ -26,9 +26,15 @@ RDEPEND="app-emacs/tty-format"
 BDEPEND="${RDEPEND}
 	sys-apps/texinfo"
 
-DOCS="ChangeLog"
+DOCS="README.org ChangeLog"
 ELISP_TEXINFO="${PN}.texi"
 SITEFILE="50${PN}-gentoo-1.81.el"
+
+src_install() {
+	DOCS="" elisp_src_install
+	docinto emacs       # avoid file collisions with app-xemacs/${PF}
+	dodoc ${DOCS}
+}
 
 pkg_postinst() {
 	elisp_pkg_postinst
