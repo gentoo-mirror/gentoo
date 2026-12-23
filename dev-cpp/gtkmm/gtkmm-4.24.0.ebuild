@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit gnome.org meson python-any-r1 virtualx
 
 DESCRIPTION="C++ interface for GTK+"
@@ -11,7 +11,7 @@ HOMEPAGE="https://gtkmm.gnome.org/en/index.html"
 
 LICENSE="LGPL-2.1+"
 SLOT="4.0"
-KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ppc ppc64 ~riscv ~sparc x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
 IUSE="gtk-doc test vulkan"
 
 RESTRICT="!test? ( test )"
@@ -21,8 +21,8 @@ PATCHES=(
 )
 
 RDEPEND="
-	>=dev-cpp/glibmm-2.75.0:2.68[gtk-doc?]
-	>=gui-libs/gtk-4.19.4:4[vulkan?]
+	>=dev-cpp/glibmm-2.89.0:2.68[gtk-doc?]
+	>=gui-libs/gtk-4.23.4:4[vulkan?]
 	>=dev-cpp/cairomm-1.15.4:1.16[gtk-doc?]
 	>=dev-cpp/pangomm-2.50.0:2.48[gtk-doc?]
 	>=x11-libs/gdk-pixbuf-2.35.5:2
@@ -54,4 +54,12 @@ src_configure() {
 
 src_test() {
 	virtx meson_src_test
+}
+
+src_install() {
+	meson_src_install
+	if use gtk-doc; then
+		mkdir -p "${ED}"/usr/share/gtk-doc/html/ || die
+		mv "${ED}"/usr/share/doc/gtkmm-4.0 "${ED}"/usr/share/gtk-doc/html/ || die
+	fi
 }
