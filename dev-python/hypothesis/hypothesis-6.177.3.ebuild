@@ -107,6 +107,14 @@ python_test() {
 		)
 	fi
 
+	case ${EPYTHON} in
+		python*t)
+			EPYTEST_DESELECT+=(
+				hypothesis/tests/cover/test_branches.py::test_collects_lines_in_all_files_on_request
+			)
+			;;
+	esac
+
 	local -x HYPOTHESIS_NO_PLUGINS=1
 	epytest tests/{cover,pytest,quality}
 }

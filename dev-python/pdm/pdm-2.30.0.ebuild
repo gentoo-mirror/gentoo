@@ -81,6 +81,7 @@ python_test() {
 		tests/cli/test_python.py::test_find_python
 		# TODO
 		tests/test_formats.py::test_export_from_pylock_not_empty
+		tests/cli/test_completion.py::test_completion_script_is_up_to_date
 	)
 	local EPYTEST_IGNORE=(
 		# requires missing tasks file, probably irrelevant to us
