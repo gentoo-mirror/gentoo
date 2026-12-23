@@ -2,7 +2,9 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-PYTHON_COMPAT=( python3_{11..14} )
+
+PYTHON_COMPAT=( python3_{12..15} )
+MESON_MIN_VER="1.8.0"
 inherit flag-o-matic gnome.org gnome2-utils meson optfeature python-any-r1 toolchain-funcs virtualx xdg
 
 DESCRIPTION="GTK is a multi-platform toolkit for creating graphical user interfaces"
@@ -15,18 +17,20 @@ REQUIRED_USE="
 	gtk-doc? ( introspection )
 	test? ( introspection )
 "
-KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ppc ppc64 ~riscv ~sparc x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
 IUSE="aqua broadway cloudproviders colord cups examples gstreamer gtk-doc +introspection sysprof test vulkan wayland +X cpu_flags_x86_f16c"
 
-# TODO: Optional gst build dep on >=gst-plugins-base-1.23.1, so depend on it once we can
+# NOTE: Add below libcloudproviders once accesskit-c is in ::gentoo:
+# accesskit? ( app-accessibility/accesskit-c:0.18 )
 COMMON_DEPEND="
-	>=dev-libs/glib-2.76.0:2
+	>=dev-libs/glib-2.90:2
 	>=x11-libs/cairo-1.18.2[aqua?,glib,svg(+),X?]
-	>=x11-libs/pango-1.56.0[introspection?]
+	>=x11-libs/pango-1.58.0[introspection?]
 	>=dev-libs/fribidi-1.0.6
 	>=media-libs/harfbuzz-8.4.0:=
 	>=x11-libs/gdk-pixbuf-2.30:2[introspection?]
 	media-libs/libpng:=
+	media-libs/mesa[vulkan?,wayland?,X?]
 	media-libs/tiff:=
 	media-libs/libjpeg-turbo:=
 	>=media-libs/libepoxy-1.4[egl(+),X(+)?]
@@ -39,24 +43,22 @@ COMMON_DEPEND="
 	cups? ( >=net-print/cups-2.0 )
 	examples? ( gnome-base/librsvg:2 )
 	gstreamer? (
-		>=media-libs/gstreamer-1.24.0:1.0
-		>=media-libs/gst-plugins-bad-1.24.0:1.0
+		>=media-libs/gstreamer-1.28.0:1.0
+		>=media-libs/gst-plugins-bad-1.28.0:1.0
 		|| (
-			>=media-libs/gst-plugins-base-1.24.0:1.0[gles2]
-			>=media-libs/gst-plugins-base-1.24.0:1.0[opengl]
+			>=media-libs/gst-plugins-base-1.28.0:1.0[gles2,wayland?]
+			>=media-libs/gst-plugins-base-1.28.0:1.0[opengl,wayland?]
 		)
 	)
-	introspection? ( >=dev-libs/gobject-introspection-1.82.0-r2:= )
+	introspection? ( >=dev-libs/gobject-introspection-1.84:= )
 	vulkan? ( >=media-libs/vulkan-loader-1.3:=[wayland?,X?] )
 	wayland? (
-		>=dev-libs/wayland-1.23.0
-		>=dev-libs/wayland-protocols-1.41
-		media-libs/mesa[wayland]
+		>=dev-libs/wayland-1.24.0
+		>=dev-libs/wayland-protocols-1.48
 		>=x11-libs/libxkbcommon-0.2
 	)
 	X? (
 		media-libs/fontconfig
-		media-libs/mesa[X(+)]
 		x11-libs/libX11
 		>=x11-libs/libXi-1.8
 		x11-libs/libXext
@@ -73,18 +75,17 @@ DEPEND="${COMMON_DEPEND}
 		sys-kernel/linux-headers
 	)
 	sysprof? ( >=dev-util/sysprof-capture-3.40.1:4 )
-	vulkan? ( dev-util/vulkan-headers )
+	vulkan? ( >=dev-util/vulkan-headers-1.3 )
 	X? ( x11-base/xorg-proto )
 "
 RDEPEND="${COMMON_DEPEND}
 	>=dev-util/gtk-update-icon-cache-3
 "
-# librsvg for svg icons (PDEPEND to avoid circular dep on wd40 profiles with librsvg[tools]), bug #547710
 PDEPEND="
-	gnome-base/librsvg:2
 	>=x11-themes/adwaita-icon-theme-3.14
 "
 BDEPEND="
+	>=dev-build/meson-1.5.0
 	introspection? (
 		${PYTHON_DEPS}
 		$(python_gen_any_dep '
@@ -92,7 +93,7 @@ BDEPEND="
 		')
 	)
 	dev-python/docutils
-	>=dev-libs/glib-2.80
+	>=dev-libs/glib-2.82
 	>=dev-util/gdbus-codegen-2.80.5-r1
 	dev-util/glib-utils
 	>=sys-devel/gettext-0.19.7
@@ -100,12 +101,14 @@ BDEPEND="
 	gtk-doc? ( dev-util/gi-docgen )
 	vulkan? ( media-libs/shaderc )
 	wayland? (
-		dev-util/wayland-scanner
+		>=dev-util/wayland-scanner-1.24.0
 	)
 	test? (
 		dev-libs/glib:2
 		media-fonts/cantarell
 		wayland? ( dev-libs/weston[headless] )
+		>=gnome-base/librsvg-2.48:2
+		dev-cpp/catch
 	)
 "
 
@@ -144,10 +147,12 @@ src_prepare() {
 			-e "/^xfails =/a 'border-image-excess-size.ui'," \
 			testsuite/reftests/meson.build || die
 	fi
+
+	sed -i -e '/more-text-interface/d' testsuite/a11y/inscription.c || die #963855
 }
 
 src_configure() {
-	use x86 && append-flags -DDISABLE_X64=1 #943705 https://gitlab.gnome.org/GNOME/gtk/-/issues/4173
+	use x86 && append-flags -DDISABLE_X64=1 #943705 https://gitlab.gnome.org/GNOME/gtk/-/work_items/4173
 
 	local emesonargs=(
 		# GDK backends
@@ -174,7 +179,7 @@ src_configure() {
 		# Expected to fail with GCC < 11
 		# See https://gcc.gnu.org/bugzilla/show_bug.cgi?id=71993
 		$(meson_feature cpu_flags_x86_f16c f16c)
-
+		-Dandroid-runtime=disabled
 		# Introspection
 		$(meson_feature introspection)
 
@@ -198,22 +203,36 @@ src_test() {
 
 	addwrite /dev/dri
 
+	export LIBGL_ALWAYS_SOFTWARE=true
+	export GDK_DISABLE=vulkan
+
 	# Note that skipping gsk-compare entirely means we do run *far*
 	# fewer tests, but a reliable testsuite for us is more important
 	# than absolute-maximum coverage if we can't trust the results and
 	# dismiss any failures as "probably font related" and so on.
+	# Upstream said those are going to give slightly different results
+	# depending on the renderers and the software rendering stack and are
+	# meant to be used in CI in a well defined environment and not really
+	# suitable for distros
+	# https://gitlab.gnome.org/GNOME/gtk/-/issues/6383
 	if use X; then
 		einfo "Running tests under X"
 		GSETTINGS_SCHEMA_DIR="${S}/gtk" virtx meson_src_test --timeout-multiplier=130 \
 			--setup=x11 \
+			--no-suite=docs \
 			--no-suite=failing \
 			--no-suite=x11_failing \
 			--no-suite=flaky \
 			--no-suite=headless \
 			--no-suite=gsk-compare \
 			--no-suite=gsk-compare-broadway \
+			--no-suite=gsk-compare-gl \
+			--no-suite=gsk-compare-cairo \
+			--no-suite=gsk-compare-ngl \
+			--no-suite=gsk-compare-vulkan \
 			--no-suite=needs-udmabuf \
-			--no-suite=pango
+			--no-suite=pango \
+			--no-suite=svg
 	fi
 
 	if use wayland; then
@@ -227,13 +246,20 @@ src_test() {
 
 		GSETTINGS_SCHEMA_DIR="${S}/gtk" meson_src_test --timeout-multiplier=130 \
 			--setup=wayland \
+			--no-suite=docs \
 			--no-suite=failing \
 			--no-suite=wayland_failing \
+			--no-suite=wayland_gles_failing \
 			--no-suite=flaky \
 			--no-suite=headless \
 			--no-suite=gsk-compare \
 			--no-suite=gsk-compare-broadway \
-			--no-suite=needs-udmabuf
+			--no-suite=gsk-compare-gl \
+			--no-suite=gsk-compare-cairo \
+			--no-suite=gsk-compare-ngl \
+			--no-suite=gsk-compare-vulkan \
+			--no-suite=needs-udmabuf \
+			--no-suite=svg
 
 		exit_code=$?
 		kill ${compositor}
@@ -275,13 +301,10 @@ pkg_preinst() {
 
 pkg_postinst() {
 	xdg_pkg_postinst
+	xdg_mimeinfo_database_update
 	gnome2_schemas_update
 
-	if ! has_version "app-text/evince"; then
-		elog "Please install app-text/evince for print preview functionality."
-		elog "Alternatively, check \"gtk-print-preview-command\" documentation and"
-		elog "add it to your settings.ini file."
-	fi
+	optfeature "default application for gtk-print-preview-command" app-text/evince
 
 	if use examples ; then
 		optfeature "syntax highlighting in gtk4-demo" app-text/highlight

@@ -3,30 +3,31 @@
 
 EAPI=8
 
-MESON_MIN_VER="1.4.0"
 PYTHON_REQ_USE="xml(+)"
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..15} )
+MESON_MIN_VER="1.4.0"
 
 inherit dot-a eapi9-ver gnome.org gnome2-utils linux-info meson-multilib multilib python-any-r1 toolchain-funcs xdg
 
 DESCRIPTION="The GLib library of C routines"
-HOMEPAGE="https://www.gtk.org/"
+HOMEPAGE="https://www.gtk.org/ https://gitlab.gnome.org/GNOME/glib"
 
 INTROSPECTION_PN="gobject-introspection"
 INTROSPECTION_PV="1.86.0"
 INTROSPECTION_P="${INTROSPECTION_PN}-${INTROSPECTION_PV}"
 SRC_URI="
 	${SRC_URI}
-	https://distfiles.gentoo.org/pub/dev/sam%40gentoo.org/${CATEGORY}/${PN}/${PN}-2.88.2-const-whoops.patch.xz
 	introspection? ( mirror://gnome/sources/gobject-introspection/${INTROSPECTION_PV%.*}/gobject-introspection-${INTROSPECTION_PV}.tar.${GNOME_TARBALL_SUFFIX} )
 "
 INTROSPECTION_SOURCE_DIR="${WORKDIR}/${INTROSPECTION_P}"
 INTROSPECTION_BUILD_DIR="${WORKDIR}/${INTROSPECTION_P}-build"
 
-LICENSE="LGPL-2.1+"
+LICENSE="LGPL-2.1+
+	gtk-doc? ( CC-BY-SA-3.0 )
+"
 SLOT="2"
-KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~m68k ~mips ppc ppc64 ~riscv ~s390 ~sparc x86 ~arm64-macos ~x64-macos ~x64-solaris"
-IUSE="dbus debug +elf doc +introspection +mime selinux static-libs sysprof systemtap test utils xattr"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86 ~arm64-macos ~x64-macos ~x64-solaris"
+IUSE="dbus debug +elf gtk-doc +introspection +mime selinux static-libs sysprof systemtap test utils xattr"
 RESTRICT="!test? ( test )"
 
 # * elfutils (via libelf) does not build on Windows. gresources are not embedded
@@ -59,10 +60,9 @@ DEPEND="
 # libxml2 used for optional tests that get automatically skipped
 BDEPEND="
 	app-text/docbook-xsl-stylesheets
-	>=dev-build/meson-1.4.0
 	dev-libs/libxslt
 	>=sys-devel/gettext-0.19.8
-	doc? ( >=dev-util/gi-docgen-2026.1 )
+	gtk-doc? ( >=dev-util/gi-docgen-2026.1 )
 	dev-python/docutils
 	systemtap? ( >=dev-debug/systemtap-1.3 )
 	${PYTHON_DEPS}
@@ -93,8 +93,7 @@ MULTILIB_CHOST_TOOLS=(
 )
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-2.64.1-mark-gdbus-server-auth-test-flaky.patch
-	"${WORKDIR}"/${PN}-2.88.2-const-whoops.patch
+	"${FILESDIR}"/${PN}-2.90.2-mark-gdbus-server-auth-test-flaky.patch
 )
 
 python_check_deps() {
@@ -142,6 +141,13 @@ src_prepare() {
 
 		# Play nice with network-sandbox, but this approach would defeat the purpose of the test
 		#sed -i -e "s/localhost/127.0.0.1/g" gio/tests/gsocketclient-slow.c || die
+
+		# Keep Unix socket path below 108-byte sun_path limit under Portage's
+		# TMPDIR, otherwise memory-monitor-psi-env-set can fail.
+		sed -i \
+			-e 's/"memory-monitor-psi-env-set-XXXXXX"/"p-XXXXXX"/' \
+			-e 's/"memory-monitor-socket"/"s"/' \
+			gio/tests/memory-monitor-psi-env-set.c || die
 	else
 		# Don't build tests, also prevents extra deps, bug #512022
 		sed -i -e '/subdir.*tests/d' {.,gio,glib}/meson.build || die
@@ -346,7 +352,7 @@ multilib_src_configure() {
 		$(meson_feature systemtap dtrace)
 		$(meson_feature systemtap)
 		$(meson_feature sysprof)
-		$(meson_use doc documentation)
+		$(meson_use gtk-doc documentation)
 		$(meson_use test tests)
 		-Dinstalled_tests=false
 		-Dnls=enabled
@@ -409,6 +415,14 @@ multilib_src_install_all() {
 	rm "${ED}/usr/share/man/man1/gtester-report.1" || die
 	# gdbus-codegen manpage installed by dev-util/gdbus-codegen
 	rm "${ED}/usr/share/man/man1/gdbus-codegen.1" || die
+
+	if use gtk-doc; then
+		mkdir -p "${ED}"/usr/share/gtk-doc/html/ || die
+		local doc
+		for doc in {gio,glib}{,-unix}-2.0 girepository-2.0 g{module,object}-2.0; do
+			mv "${ED}/usr/share/doc/${doc}" "${ED}/usr/share/gtk-doc/html/" || die
+		done
+	fi
 }
 
 pkg_preinst() {
