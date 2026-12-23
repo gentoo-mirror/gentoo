@@ -1,0 +1,15 @@
+BDEPEND=dev-util/gperf media-gfx/graphicsmagick[jpeg,png] sys-devel/gettext
+DEFINED_PHASES=compile install postinst postrm preinst prepare
+DEPEND=app-text/libpaper:= dev-libs/fribidi dev-libs/glib:2 dev-libs/libxml2:= gnome-base/librsvg:2 media-gfx/libimagequant media-libs/fontconfig >=media-libs/freetype-2:2 >=media-libs/libpng-1.2:0= media-libs/libsdl2[joystick] media-libs/sdl2-gfx media-libs/sdl2-image[png] media-libs/sdl2-mixer media-libs/sdl2-pango media-libs/sdl2-ttf virtual/zlib:= x11-libs/cairo x11-libs/pango
+DESCRIPTION=Drawing program designed for young children
+EAPI=8
+HOMEPAGE=https://tuxpaint.org/
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=desktop flag-o-matic optfeature shell-completion toolchain-funcs xdg
+KEYWORDS=~amd64 ~ppc ~x86
+LICENSE=GPL-2
+RDEPEND=app-text/libpaper:= dev-libs/fribidi dev-libs/glib:2 dev-libs/libxml2:= gnome-base/librsvg:2 media-gfx/libimagequant media-libs/fontconfig >=media-libs/freetype-2:2 >=media-libs/libpng-1.2:0= media-libs/libsdl2[joystick] media-libs/sdl2-gfx media-libs/sdl2-image[png] media-libs/sdl2-mixer media-libs/sdl2-pango media-libs/sdl2-ttf virtual/zlib:= x11-libs/cairo x11-libs/pango
+SLOT=0
+SRC_URI=https://downloads.sourceforge.net/project/tuxpaint/tuxpaint/0.9.35/tuxpaint-0.9.35.tar.gz
+_eclasses_=desktop	e447b5f77146d69797e9f03ff177f3f1	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	optfeature	58cc13bdc4e9a204077e1e7c9a1d7988	shell-completion	42587a281b8b546975e45fad82edcb50	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	xdg	3ef49a87c52c8b77c476351195dfe575
+_md5_=334cfb0f978059aa2c04a1034750c7ee
