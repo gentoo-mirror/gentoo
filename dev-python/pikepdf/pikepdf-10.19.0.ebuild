@@ -24,7 +24,7 @@ IUSE="big-endian"
 # Check QPDF_MIN_VERSION in pyproject.toml on bumps, as well as
 # https://qpdf.readthedocs.io/en/stable/release-notes.html.
 DEPEND="
-	>=app-text/qpdf-12.4.2:0=
+	>=app-text/qpdf-12.4.4:0=
 "
 RDEPEND="
 	${DEPEND}
@@ -59,4 +59,10 @@ src_prepare() {
 	sed -e '/-n auto/d' -i pyproject.toml || die
 	# remove bundled qpdf
 	rm -rf qpdf || die
+}
+
+src_configure() {
+	DISTUTILS_ARGS=(
+		-DPIKEPDF_LTO=OFF
+	)
 }

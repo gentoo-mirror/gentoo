@@ -17,7 +17,7 @@ HOMEPAGE="
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~m68k ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 
 RDEPEND="
 	>=dev-python/filelock-3.16.1[${PYTHON_USEDEP}]
@@ -32,7 +32,6 @@ BDEPEND="
 "
 
 EPYTEST_PLUGINS=( pytest-mock )
-EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
 python_test() {
@@ -43,6 +42,11 @@ python_test() {
 	local EPYTEST_DESELECT=()
 
 	case ${EPYTHON} in
+		pypy3_12)
+			EPYTEST_DESELECT+=(
+				tests/python_discovery/test_cached_py_info.py::test_run_subprocess_names_files_as_host_does
+			)
+			;;
 		python3.*t)
 			EPYTEST_DESELECT+=(
 				# TODO

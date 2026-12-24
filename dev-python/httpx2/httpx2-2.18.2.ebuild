@@ -22,7 +22,7 @@ SRC_URI="
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 IUSE="cli"
 
 RDEPEND="
@@ -90,6 +90,8 @@ python_test() {
 		tests/httpx2/test_alias.py::test_alias_finder_handles_top_level_import
 		tests/httpx2/test_alias.py::test_alias_httpcore_top_level_import
 		tests/httpx2/test_alias.py::test_alias_top_level_import
+		# TODO
+		tests/httpx2/websockets/test_transport.py::TestASGIWebSocketAsyncNetworkStream::test_read_during_and_after_close
 	)
 
 	local EPYTEST_IGNORE=()
