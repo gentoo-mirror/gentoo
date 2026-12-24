@@ -469,12 +469,6 @@ src_test() {
 
 		# Reason: fails with app-crypt/freepg
 		%lisp/epg-tests.el
-
-		# Reason: 1900-01-01 is not representable in 32-bit time_t
-		# icalendar-test-recur-tz-observance-on
-		# gnus-icalendary-byday
-		%lisp/calendar/icalendar-recur-tests.el
-		%lisp/gnus/gnus-icalendar-tests.el
 	)
 	use threads || exclude_tests+=(
 			%src/emacs-module-tests.el
@@ -562,7 +556,7 @@ src_install() {
 	X	(re "\\\\\`${EPREFIX}/usr/share\\\\>"))
 	X    (and path
 	X	 ;; move Emacs Info dir before anything else in /usr/share
-	X	 (let* ((p (cons nil (split-string path ":" t))) (q p))
+	X	 (let* ((p (cons nil (split-string path ":"))) (q p))
 	X	   (while (and (cdr q) (not (string-match re (cadr q))))
 	X	     (setq q (cdr q)))
 	X	   (setcdr q (cons dir (delete dir (cdr q))))
