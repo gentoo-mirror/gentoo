@@ -1,4 +1,4 @@
-BDEPEND=test? ( dev-gap/atlasrep dev-gap/cvec dev-gap/io ) test? ( sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp sci-mathematics/gap:= )
+BDEPEND=test? ( dev-gap/atlasrep dev-gap/cvec dev-gap/io ) test? ( sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp || ( <sci-mathematics/gap-4.17.0 dev-gap/perfgrp ) sci-mathematics/gap:= )
 DEFINED_PHASES=compile configure install setup test
 DEPEND=sci-mathematics/gap:=
 DESCRIPTION=GAP methods to enumerate orbits
@@ -8,9 +8,9 @@ INHERIT=gap-pkg toolchain-funcs
 IUSE=examples test test
 KEYWORDS=~amd64 ~riscv
 LICENSE=GPL-3+
-RDEPEND=sci-mathematics/gap:= sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp
+RDEPEND=sci-mathematics/gap:= sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp || ( <sci-mathematics/gap-4.17.0 dev-gap/perfgrp )
 RESTRICT=!test? ( test ) !test? ( test )
 SLOT=0
 SRC_URI=https://github.com/gap-packages/orb/releases/download/v5.1.1/orb-5.1.1.tar.gz
-_eclasses_=estack	c61c368a76fdf3a82fdf8dbaebea3804	gap-pkg	97eaaa00d91cd412949d9f187cc63e7c	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
+_eclasses_=estack	c61c368a76fdf3a82fdf8dbaebea3804	gap-pkg	b010d39f18210a263f6722c8000e2dc7	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
 _md5_=085d0cbece0addf95e902273d44a24af

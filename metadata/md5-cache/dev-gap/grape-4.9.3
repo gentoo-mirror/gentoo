@@ -1,4 +1,4 @@
-BDEPEND=test? ( sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp bliss? ( sci-libs/bliss ) !bliss? ( sci-mathematics/nauty ) )
+BDEPEND=test? ( sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp || ( <sci-mathematics/gap-4.17.0 dev-gap/perfgrp ) bliss? ( sci-libs/bliss ) !bliss? ( sci-mathematics/nauty ) )
 DEFINED_PHASES=compile configure install prepare test
 DESCRIPTION=GRaph Algorithms using PErmutation groups
 EAPI=8
@@ -7,9 +7,9 @@ INHERIT=gap-pkg prefix
 IUSE=bliss test
 KEYWORDS=~amd64 ~riscv
 LICENSE=Apache-2.0 GPL-2+
-RDEPEND=bliss? ( sci-libs/bliss ) !bliss? ( sci-mathematics/nauty ) sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp
+RDEPEND=bliss? ( sci-libs/bliss ) !bliss? ( sci-mathematics/nauty ) sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp || ( <sci-mathematics/gap-4.17.0 dev-gap/perfgrp )
 RESTRICT=!test? ( test )
 SLOT=0
 SRC_URI=https://github.com/gap-packages/grape/releases/download/v4.9.3/grape-4.9.3.tar.gz
-_eclasses_=estack	c61c368a76fdf3a82fdf8dbaebea3804	gap-pkg	97eaaa00d91cd412949d9f187cc63e7c	prefix	2765cb74ebcf9f9ac73893d4503c8cb6
+_eclasses_=estack	c61c368a76fdf3a82fdf8dbaebea3804	gap-pkg	b010d39f18210a263f6722c8000e2dc7	prefix	2765cb74ebcf9f9ac73893d4503c8cb6
 _md5_=95fb60a5d47ab3ae0dfe20a084556216

@@ -1,4 +1,4 @@
-BDEPEND=test? ( dev-gap/congruence dev-gap/edim dev-gap/hapcryst dev-gap/laguna dev-gap/polymaking dev-gap/singular media-gfx/imagemagick[png] ) test? ( sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp dev-gap/aclib dev-gap/crystcat dev-gap/fga dev-gap/nq dev-gap/polycyclic )
+BDEPEND=test? ( dev-gap/congruence dev-gap/edim dev-gap/hapcryst dev-gap/laguna dev-gap/polymaking dev-gap/singular media-gfx/imagemagick[png] ) test? ( sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp || ( <sci-mathematics/gap-4.17.0 dev-gap/perfgrp ) dev-gap/aclib dev-gap/crystcat dev-gap/fga dev-gap/nq dev-gap/polycyclic )
 DEFINED_PHASES=compile configure install postinst test
 DESCRIPTION=Homological Algebra Programming (HAP) in GAP
 EAPI=8
@@ -7,9 +7,9 @@ INHERIT=gap-pkg
 IUSE=test test
 KEYWORDS=~amd64 ~riscv
 LICENSE=GPL-2+
-RDEPEND=dev-gap/aclib dev-gap/crystcat dev-gap/fga dev-gap/nq dev-gap/polycyclic sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp
+RDEPEND=dev-gap/aclib dev-gap/crystcat dev-gap/fga dev-gap/nq dev-gap/polycyclic sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp || ( <sci-mathematics/gap-4.17.0 dev-gap/perfgrp )
 RESTRICT=!test? ( test ) !test? ( test )
 SLOT=0
 SRC_URI=https://github.com/gap-packages/hap/releases/download/v1.79/hap-1.79.tar.gz
-_eclasses_=estack	c61c368a76fdf3a82fdf8dbaebea3804	gap-pkg	97eaaa00d91cd412949d9f187cc63e7c
+_eclasses_=estack	c61c368a76fdf3a82fdf8dbaebea3804	gap-pkg	b010d39f18210a263f6722c8000e2dc7
 _md5_=dc77752face2d995c67c9fd5885fd050

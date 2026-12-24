@@ -1,4 +1,4 @@
-BDEPEND=test? ( sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp dev-gap/autpgrp dev-gap/alnuth )
+BDEPEND=test? ( sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp || ( <sci-mathematics/gap-4.17.0 dev-gap/perfgrp ) dev-gap/autpgrp dev-gap/alnuth )
 DEFINED_PHASES=compile configure install test
 DESCRIPTION=Computation with polycyclic groups
 EAPI=8
@@ -8,9 +8,9 @@ IUSE=test
 KEYWORDS=amd64 ~riscv
 LICENSE=GPL-2+
 PDEPEND=dev-gap/alnuth
-RDEPEND=dev-gap/autpgrp sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp
+RDEPEND=dev-gap/autpgrp sci-mathematics/gap dev-gap/gapdoc dev-gap/smallgrp dev-gap/primgrp dev-gap/transgrp || ( <sci-mathematics/gap-4.17.0 dev-gap/perfgrp )
 RESTRICT=!test? ( test )
 SLOT=0
 SRC_URI=https://github.com/gap-packages/polycyclic/releases/download/v2.18/polycyclic-2.18.tar.gz
-_eclasses_=estack	c61c368a76fdf3a82fdf8dbaebea3804	gap-pkg	97eaaa00d91cd412949d9f187cc63e7c
+_eclasses_=estack	c61c368a76fdf3a82fdf8dbaebea3804	gap-pkg	b010d39f18210a263f6722c8000e2dc7
 _md5_=b2c7e729d0f43fb26d8c5b766edee6db

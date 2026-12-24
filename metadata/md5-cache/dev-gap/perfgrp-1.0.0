@@ -1,0 +1,15 @@
+BDEPEND=test? ( dev-gap/atlasrep dev-gap/smallgrp ) test? ( sci-mathematics/gap )
+DEFINED_PHASES=compile configure install test
+DESCRIPTION=The GAP Perfect Groups Library
+EAPI=9
+HOMEPAGE=https://gap-packages.github.io/perfgrp/
+INHERIT=gap-pkg
+IUSE=test
+KEYWORDS=~amd64 ~riscv
+LICENSE=GPL-2+
+RDEPEND=sci-mathematics/gap
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/gap-packages/perfgrp/releases/download/v1.0.0/PerfGrp-1.0.0.tar.gz
+_eclasses_=estack	c61c368a76fdf3a82fdf8dbaebea3804	gap-pkg	b010d39f18210a263f6722c8000e2dc7
+_md5_=3036f05d1bb31d882661a70796dc1455
