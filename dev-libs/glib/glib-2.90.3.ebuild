@@ -133,7 +133,6 @@ src_prepare() {
 		sed -i -e "/timer\/stop/d" glib/tests/timer.c || die
 		sed -i -e "/timer\/basic/d" glib/tests/timer.c || die
 
-		ewarn "Tests for search-utils have been skipped"
 		sed -i -e "/search-utils/d" glib/tests/meson.build || die
 
 		# Running gdb inside a test within sandbox is brittle
@@ -152,6 +151,9 @@ src_prepare() {
 		# Don't build tests, also prevents extra deps, bug #512022
 		sed -i -e '/subdir.*tests/d' {.,gio,glib}/meson.build || die
 	fi
+
+	# -Werror=format can raise false positives, bug #983210
+	sed -i -e '/Werror=format/d' meson.build || die
 
 	# Don't build fuzzing binaries - not used
 	sed -i -e '/subdir.*fuzzing/d' meson.build || die
