@@ -5502,7 +5502,7 @@ dev-libs/aws-c-cal 1.0.0: Crypto Abstraction Layer: Cross-Platform C99 wrapper f
 dev-libs/aws-c-common 1.0.5 1.0.6 1.0.7 1.0.8: Core c99 package for AWS SDK for C
 dev-libs/aws-c-compression 1.0.0: AWS C Compression cross-platform algorithms
 dev-libs/aws-c-event-stream 1.0.0: Core c99 package for AWS SDK for C
-dev-libs/aws-c-http 1.2.0 1.3.0 1.3.1 1.3.2: AWS C Http: C99 implementation of the HTTP/1.1 and HTTP/2 specifications
+dev-libs/aws-c-http 1.2.0 1.3.0 1.3.1 1.3.2 1.3.3: AWS C Http: C99 implementation of the HTTP/1.1 and HTTP/2 specifications
 dev-libs/aws-c-io 1.1.2 1.1.3 1.1.4 1.1.5: AWS C IO: It handles all IO and TLS work for application protocols
 dev-libs/aws-c-mqtt 1.1.2 1.1.3 1.1.4 1.1.5: AWS C MQTT: C99 implementation
 dev-libs/aws-c-s3 1.3.1 1.4.1 1.5.0 1.5.1 1.5.2 1.5.3: AWS C S3 async library
@@ -5992,7 +5992,7 @@ dev-libs/rocm-opencl-runtime 6.4.3 7.0.2 7.1.0 7.2.0 10.1.0-r1: Radeon Open Comp
 dev-libs/rocr-runtime 6.4.3 7.0.2 7.1.0 7.2.0 10.1.0: Radeon Open Compute Runtime
 dev-libs/roct-thunk-interface 6.4.3 7.0.2 7.1.0 7.2.0 10.1.0: Radeon Open Compute Thunk Interface
 dev-libs/rremove 1.0.5: A simple library to recursively delete non-empty directories
-dev-libs/s2n-tls 1.7.13 1.7.14 1.7.15 1.7.16: s2n-tls is a C99 implementation of the TLS/SSL protocols
+dev-libs/s2n-tls 1.7.14 1.7.15 1.7.16 1.7.17: s2n-tls is a C99 implementation of the TLS/SSL protocols
 dev-libs/sentry-native 0.7.2 0.7.6: Sentry SDK for C, C++ and native applications
 dev-libs/serd 0.32.2 0.32.4: Library for RDF syntax which supports reading and writing Turtle and NTriples
 dev-libs/serdisplib 2.02-r3: Library to drive several displays with built-in controllers or display modules
@@ -8445,7 +8445,7 @@ dev-python/cherrypy 18.10.0: CherryPy is a pythonic, object-oriented HTTP framew
 dev-python/cjkwrap 2.2-r2: A library for wrapping and filling UTF-8 CJK text
 dev-python/clang 20.1.8 21.1.8 22.1.8 23.1.6 23.1.7 23.1.8 24.0.0_pre20261128 24.0.0_pre20261203 24.0.0.9999: Python bindings for llvm-core/clang
 dev-python/cleo 2.1.0: Python tool for building testable command-line interfaces
-dev-python/cli-helpers 2.15.3 2.15.4 2.15.5 2.15.6 2.15.7 2.16.0 9999: Python helpers for common CLI tasks
+dev-python/cli-helpers 2.15.3 2.15.4 2.15.5 2.15.6 2.15.7 2.16.0 3.0.1 9999: Python helpers for common CLI tasks
 dev-python/cli-ui 0.19.0-r1: Python library for better command line interfaces
 dev-python/click 8.5.1: A Python package for creating beautiful command line interfaces
 dev-python/click-default-group 1.2.4: Extends click.Group to invoke a command without explicit subcommand name
@@ -8746,7 +8746,7 @@ dev-python/httptools 0.9.0: A collection of framework independent HTTP protocol 
 dev-python/httpx 0.28.1-r1 0.29.0: Fully-featured HTTP client which provides sync and async APIs
 dev-python/httpx-aiohttp 0.2.0 0.3.0: Aiohttp transport for HTTPX
 dev-python/httpx-socks 0.13.1: Proxy (HTTP, SOCKS) transports for httpx
-dev-python/httpx2 2.16.0 2.16.2 2.17.0 2.17.1 2.18.0 2.18.1: The next generation HTTP client (Pydantic fork)
+dev-python/httpx2 2.16.2 2.17.0 2.17.1 2.18.0 2.18.1 2.18.2: The next generation HTTP client (Pydantic fork)
 dev-python/httpx2-pytest 2.0.0: Send responses to HTTPX2 using pytest
 dev-python/huawei-lte-api 3.2.0 3.2.2: API For huawei LAN/WAN LTE Modems
 dev-python/humanfriendly 10.0-r2 10.1: Human friendly output for text interfaces using Python
@@ -8818,7 +8818,7 @@ dev-python/jaraco-test 5.7.0: Testing support by jaraco
 dev-python/jaraco-text 4.3.0: Text utilities used by other projects by developer jaraco
 dev-python/jaraco-vcs 2.4.1: Facilities for working with VCS repositories
 dev-python/jaraco-versioning 1.1.0: More sophisticated version manipulation (than packaging)
-dev-python/jc 1.26.2 1.26.3: Converts the output of popular command-line tools and file-types to JSON
+dev-python/jc 1.26.3 1.27.0: Converts the output of popular command-line tools and file-types to JSON
 dev-python/jdcal 1.4.1-r1: Julian dates from proleptic Gregorian and Julian calendars
 dev-python/jedi 0.20.1 0.20.2: Autocompletion library for Python
 dev-python/jeepney 0.9.0: Low-level, pure Python DBus protocol wrapper
@@ -8841,7 +8841,7 @@ dev-python/jsonmerge 1.9.2: Merge a series of JSON documents
 dev-python/jsonpatch 1.47 1.48 1.49: Apply JSON-Patches like http://tools.ietf.org/html/draft-pbryan-json-patch-04
 dev-python/jsonpath-ng 1.16.0 1.17.0 1.18.0: Python JSONPath Next-Generation
 dev-python/jsonpickle 4.1.4: Python library for serializing any arbitrary object graph into JSON
-dev-python/jsonpointer 3.12: Identify specific nodes in a JSON document (according to draft 08)
+dev-python/jsonpointer 3.12 3.13: Identify specific nodes in a JSON document (according to draft 08)
 dev-python/jsonref 1.1.0: An implementation of JSON Reference for Python
 dev-python/jsonrpclib 0.4.3.2 9999: python implementation of the JSON-RPC spec (1.0 and 2.0)
 dev-python/jsonschema 4.26.0: An implementation of JSON-Schema validation for Python
@@ -8932,7 +8932,7 @@ dev-python/looseversion 1.3.0: A backwards/forwards-compatible fork of distutils
 dev-python/lrcalc 2.1-r3: Python bindings for sci-mathematics/lrcalc
 dev-python/lsprotocol 2025.0.0-r1: Language Server Protocol types code generator packages
 dev-python/lxml 6.1.3 6.2.0 6.2.1: A Pythonic binding for the libxml2 and libxslt libraries
-dev-python/lxml-html-clean 0.4.6 0.4.7 0.4.8: Separate project for HTML cleaning functionalities copied from lxml.html.clean
+dev-python/lxml-html-clean 0.4.6 0.4.7 0.4.8 0.4.9: Separate project for HTML cleaning functionalities copied from lxml.html.clean
 dev-python/lz4 4.4.5: LZ4 Bindings for Python
 dev-python/lzallright 0.3.0: Python bindings for lzokay library
 dev-python/makefun 1.16.0: Small library to dynamically create Python functions
@@ -9129,7 +9129,7 @@ dev-python/picobox 4.0.0: Dependency injection framework designed with Python in
 dev-python/pid 3.0.4-r1 3.0.5: Pidfile featuring stale detection and file-locking
 dev-python/piexif 1.1.3-r4: Exif manipulation with pure Python
 dev-python/pika 1.5.1 1.5.2: Pure-Python implementation of the AMQP
-dev-python/pikepdf 10.5.1 10.17.0 10.18.0 10.18.1 10.18.2 10.18.3 10.18.4 10.18.5: Python library to work with pdf files based on qpdf
+dev-python/pikepdf 10.18.2 10.18.3 10.18.4 10.18.5 10.19.0: Python library to work with pdf files based on qpdf
 dev-python/pillow 13.0.0: Python Imaging Library (fork)
 dev-python/pip 26.3-r1 26.3.1: The PyPA recommended tool for installing Python packages
 dev-python/pivy 0.6.11: Coin3D bindings for Python
@@ -9139,7 +9139,7 @@ dev-python/pkgconfig 1.5.5-r1: Interface Python with pkg-config
 dev-python/pkgcraft 0.0.11 9999: Python bindings for pkgcraft
 dev-python/pkginfo 2.0: Provides an API for querying the distutils metadata written in a PKG-INFO file
 dev-python/platformdirs 4.14.5 4.14.7 4.14.8 4.14.9 4.14.10 4.15.1 4.16.0: A small Python module for determining appropriate platform-specific dirs
-dev-python/plotly 7.2.0: Browser-based graphing library for Python
+dev-python/plotly 7.2.0 7.3.0: Browser-based graphing library for Python
 dev-python/plotly-geo 1.0.0-r2: Browser-based graphing library for Python
 dev-python/pluggy 1.7.0: Plugin and hook calling mechanisms for Python
 dev-python/pluginbase 1.0.1-r1: Support library for building plugins systems in Python
@@ -9174,14 +9174,14 @@ dev-python/propcache 0.5.4: Accelerated property cache
 dev-python/proto-plus 1.29.0: Beautiful, Pythonic protocol buffers
 dev-python/protobuf 5.29.6 7.35.1: Google's Protocol Buffers - Python bindings
 dev-python/psutil 7.2.2: Retrieve information on running processes and system utilization
-dev-python/psycopg 2.9.13 3.3.8 3.3.9 3.3.10: PostgreSQL database adapter for Python
+dev-python/psycopg 2.9.13 3.3.8 3.3.9 3.3.10 3.3.11: PostgreSQL database adapter for Python
 dev-python/ptyprocess 0.7.0-r2: Run a subprocess in a pseudo terminal
 dev-python/publicsuffix2 2.20191221-r2: Get a public suffix for a domain name using the Public Suffix List
 dev-python/pudb 2026.1: A full-screen, console-based Python debugger
 dev-python/pulsectl 24.12.0: Python high-level interface and ctypes-based bindings for PulseAudio (libpulse)
 dev-python/pulsectl-asyncio 1.3.2: Asyncio frontend for pulsectl, Python bindings of libpulse
 dev-python/pure-eval 0.2.4: Safely evaluate AST nodes without side effects
-dev-python/puremagic 2.2.1 2.3.0: Pure python implementation of magic file detection
+dev-python/puremagic 2.3.0 2.3.1: Pure python implementation of magic file detection
 dev-python/py 1.11.0-r1 1.11.0-r2: library with cross-python path, ini-parsing, io, code, log facilities
 dev-python/py-cpuinfo 9.0.0: Get CPU info with pure Python 2 & 3
 dev-python/py-landlock 0.1.1: Python bindings for the Linux Landlock security module
@@ -9226,7 +9226,7 @@ dev-python/pydata-sphinx-theme 0.24.0 0.25.0: Bootstrap-based Sphinx theme from 
 dev-python/pydbus 0.6.0-r1: Pythonic DBus library
 dev-python/pydecomp 0.3-r3 9999: A python library of common (de)compression and contents handling
 dev-python/pydes 2.0.1-r3: Python implementation of DES and TRIPLE DES
-dev-python/pydevd 3.5.0: PyDev.Debugger (used in PyDev, PyCharm and VSCode Python)
+dev-python/pydevd 3.5.0 4.0.0: PyDev.Debugger (used in PyDev, PyCharm and VSCode Python)
 dev-python/pydiffx 1.1: Python module for reading and writing DiffX files
 dev-python/pydot 4.0.1: Python interface to Graphviz's Dot language
 dev-python/pydyf 0.13.0: A low-level PDF generator
@@ -9390,7 +9390,7 @@ dev-python/pytest-param-files 0.6.0: Pytest parametrize decorators from external
 dev-python/pytest-plus 0.8.1: PyTest Plus Plugin - extends pytest functionality
 dev-python/pytest-qt 4.5.0-r1: Pytest plugin for PyQt6 and PySide6 applications
 dev-python/pytest-recording 0.14.1 0.15.0: A pytest plugin to record network interactions via VCR.py
-dev-python/pytest-regressions 2.11.0 3.0.0: Easy to use fixtures to write regression tests
+dev-python/pytest-regressions 2.11.0 3.0.0 3.1.1: Easy to use fixtures to write regression tests
 dev-python/pytest-repeat 0.9.4: pytest plugin for repeating tests
 dev-python/pytest-reraise 2.1.2: Make multi-threaded pytest test cases fail when they should
 dev-python/pytest-rerunfailures 16.7: pytest plugin to re-run tests to eliminate flaky failures
@@ -9423,7 +9423,7 @@ dev-python/python-daemon 3.1.2: Library to implement a well-behaved Unix daemon 
 dev-python/python-dateutil 3.0.0 4.0.0-r1: Extensions to the standard Python datetime module
 dev-python/python-dbusmock 0.38.1 0.38.2 0.39.0: Easily create mock objects on D-Bus for software testing
 dev-python/python-debian 1.1.1: Python modules to work with Debian-related data formats
-dev-python/python-discovery 1.9.5 1.9.6 1.9.8 1.9.9 1.9.10 1.9.11 1.9.12 1.9.14 1.9.15: Python interpreter discovery
+dev-python/python-discovery 1.9.6 1.9.8 1.9.9 1.9.10 1.9.11 1.9.12 1.9.14 1.9.15 1.9.16: Python interpreter discovery
 dev-python/python-distutils-extra 2.47 3.3: Gettext support, themed icons and scrollkeeper-based documentation in distutils
 dev-python/python-dotenv 1.2.4: Manage .env files
 dev-python/python-editor 1.0.4-r2: Programmatically open an editor, capture the result
@@ -9523,14 +9523,14 @@ dev-python/ratelimit 2.2.1-r1: An API rate limit decorator for Python
 dev-python/rdflib 7.6.0: RDF library containing a triple store and parser/serializer
 dev-python/re-assert 1.1.0-r4: Show where your regex match assertion failed
 dev-python/readme-renderer 46.0-r1: A library for rendering 'readme' descriptions for Warehouse
-dev-python/rebulk 6.0.2 6.0.3 6.0.4: Python library that performs advanced searches in strings
+dev-python/rebulk 6.0.2 6.0.3 6.0.4 6.0.6: Python library that performs advanced searches in strings
 dev-python/recommonmark 0.7.1-r1: Python docutils-compatibility bridge to CommonMark
 dev-python/recurring-ical-events 3.8.2 3.10.0 3.10.3: Repeat ICalendar events by RRULE, RDATE and EXDATE
 dev-python/redis 8.1.0 8.2.0 8.2.1: Python client for Redis key-value store
 dev-python/reedsolo 2.1.1_beta1-r2: Python Reed Solomon encoder/decoder
 dev-python/referencing 0.37.0: Cross-specification JSON referencing (JSON Schema, OpenAPI...)
 dev-python/reflink 0.2.2: Python wrapper around the reflink system calls
-dev-python/regex 2026.11.19 2026.11.23 2026.11.25 2026.11.30 2026.12.2 2026.12.6 2026.12.8 2026.12.10 2026.12.19: Alternative regular expression module to replace re
+dev-python/regex 2026.11.19 2026.11.23 2026.11.25 2026.11.30 2026.12.2 2026.12.6 2026.12.8 2026.12.10 2026.12.19 2026.12.23: Alternative regular expression module to replace re
 dev-python/regress 2026.9.1: Python bindings to the Rust regress crate
 dev-python/rencode 1.0.9: Serialization similar to bencode from the BitTorrent project
 dev-python/reno 4.1.0 4.2.0: Release notes manager, storing release notes in a git repo and building docs
@@ -9762,7 +9762,7 @@ dev-python/testscenarios 0.7.0: A pyunit extension for dependency injection
 dev-python/testtools 2.9.1 2.9.2: Extensions to the Python standard library unit testing framework
 dev-python/text-unidecode 1.3-r1: The most basic port of the Text::Unidecode Perl library
 dev-python/textdistance 4.6.3: Compute distance between the two texts
-dev-python/textile 4.0.5 4.0.6: A Python port of Textile, A humane web text generator
+dev-python/textile 4.0.5 4.0.6 4.0.7: A Python port of Textile, A humane web text generator
 dev-python/texttable 1.7.2 1.7.4 1.7.5 1.7.6: Module to create simple ASCII tables
 dev-python/textx 4.4.0: Meta-language for DSL implementation inspired by Xtext
 dev-python/threadpoolctl 3.8.0: Limit the number of threads used in native libs that have their own threadpool
@@ -9814,8 +9814,8 @@ dev-python/typeguard 4.6.0 4.6.1 4.7.0: Run-time type checker for Python
 dev-python/typer 0.29.1 0.29.2 0.29.3 0.29.4 0.29.5: Build great CLIs. Easy to code. Based on Python type hints
 dev-python/types-docutils 0.23.0.20261107 0.23.0.20261122 0.23.1.20261212 0.23.1.20261215 0.23.2.20261219: Typing stubs for docutils
 dev-python/types-gdb 16.3.0.20260712 16.3.0.20261116 16.3.0.20261122: Typing stubs for gdb
-dev-python/types-psutil 7.2.2.20261111 7.2.2.20261122 7.2.2.20261206 7.2.2.20261216 7.2.2.20261217: Typing stubs for psutil
-dev-python/types-python-dateutil 2.9.0.20261104 2.9.0.20261116 2.9.0.20261122 2.9.0.20261215 2.9.0.20261216 2.9.0.20261217 2.9.0.20261218: Typing stubs for python-dateutil
+dev-python/types-psutil 7.2.2.20261111 7.2.2.20261122 7.2.2.20261206 7.2.2.20261216 7.2.2.20261217 7.2.2.20261223: Typing stubs for psutil
+dev-python/types-python-dateutil 2.9.0.20261116 2.9.0.20261122 2.9.0.20261215 2.9.0.20261216 2.9.0.20261217 2.9.0.20261218 2.9.0.20261223: Typing stubs for python-dateutil
 dev-python/types-setuptools 84.2.0.20261122 84.2.0.20261204: Typing stubs for setuptools
 dev-python/typing-extensions 4.16.0: Backported and Experimental Type Hints for Python 3.7+
 dev-python/typing-inspection 0.4.4: Runtime typing introspection tools
