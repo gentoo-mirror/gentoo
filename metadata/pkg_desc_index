@@ -934,7 +934,7 @@ app-admin/apg 2.3.0b_p20240821: Another Password Generator
 app-admin/augeas 1.14.1-r1: A library for changing configuration files
 app-admin/authbind 2.1.3: Bind sockets to privileged ports without root
 app-admin/aws-session-manager-plugin 1.2.814.0 1.2.835.0 1.2.896.0: AWS Session Manager Plugin for aws-cli
-app-admin/awscli 1.46.3 1.46.4 2.39.3 2.39.6 2.40.3 2.42.1 2.42.5 2.43.3 2.43.7 2.44.5: Universal Command Line Environment for AWS
+app-admin/awscli 1.46.3 1.46.4 2.39.3 2.39.6 2.40.3 2.42.1 2.42.5 2.43.3 2.43.7 2.44.5 2.44.8: Universal Command Line Environment for AWS
 app-admin/bitwarden-cli-bin 2026.8.0 2026.9.1: CLI client for Bitwarden compatible servers
 app-admin/bitwarden-desktop-bin 2026.10.4 2026.11.0 2026.11.1: Bitwarden password manager desktop client
 app-admin/bpftune 0.4_p2: BPF driven auto-tuning
@@ -1185,7 +1185,7 @@ app-arch/lrzip 0.7.4 0.651 0.651-r1: Long Range ZIP or Lzma RZIP optimized for c
 app-arch/lrzip-next 0.14.1 9999: Fork of Con Kolivas' lrzip program for compressing large files
 app-arch/lunzip 1.16: Decompressor for the lzip format, written in C
 app-arch/lxqt-archiver 1.4.0 1.5.0: Qt GUI File Archiver
-app-arch/lz4 1.10.0-r1 1.11.0 1.11.1: Extremely Fast Compression algorithm
+app-arch/lz4 1.11.1 1.12.0: Extremely Fast Compression algorithm
 app-arch/lz5 2.0-r1: An efficient compressor with very fast decompression
 app-arch/lzip 1.26: Lossless data compressor based on the LZMA algorithm
 app-arch/lziprecover 1.26 1.27_pre1: Lziprecover is a data recovery tool and decompressor for lzip compressed files
@@ -8406,8 +8406,8 @@ dev-python/bluelet 0.2.0-r1: Module for pure Python asynchronous I/O using corou
 dev-python/blurb 2.3.0: Tool to create and manage NEWS blurbs for CPython
 dev-python/boltons 26.2.0: Pure-python utilities in the same spirit as the standard library
 dev-python/boolean-py 5.0: Define boolean algebras, create and parse boolean expressions
-dev-python/boto3 1.43.126 1.44.3 1.44.9 1.44.13 1.44.19 1.44.23 1.45.5: The AWS SDK for Python
-dev-python/botocore 1.43.126 1.44.3 1.44.9 1.44.13 1.44.19 1.44.23 1.45.5: Low-level, data-driven core of boto 3
+dev-python/boto3 1.43.126 1.44.3 1.44.9 1.44.13 1.44.19 1.44.23 1.45.5 1.45.8: The AWS SDK for Python
+dev-python/botocore 1.43.126 1.44.3 1.44.9 1.44.13 1.44.19 1.44.23 1.45.5 1.45.8: Low-level, data-driven core of boto 3
 dev-python/bottle 0.13.4 0.13.5: A fast and simple micro-framework for small web-applications
 dev-python/bottleneck 1.6.1: Fast NumPy array functions written in C
 dev-python/bpython 0.26: Syntax highlighting and autocompletion for the Python interpreter
@@ -8629,7 +8629,7 @@ dev-python/fastexcel 0.21.0 0.22.0: A fast excel file reader for Python, written
 dev-python/fastimport 0.9.16: Library for parsing the fastimport VCS serialization format
 dev-python/fastjsonschema 2.22.3: Fast JSON schema validator for Python
 dev-python/fastpybase64 0.1.1 0.3.0: Fast Base64 encoding and decoding for Python, built on simdutf
-dev-python/fastsimdjson 2.2.0 2.3.0: fast JSON in Python
+dev-python/fastsimdjson 2.2.0 2.3.0 2.4.0: fast JSON in Python
 dev-python/feedgenerator 2.2.1: Standalone version of django.utils.feedgenerator
 dev-python/feedparser 6.0.12 6.0.14: Parse RSS and Atom feeds in Python
 dev-python/feedparser-sgmllib 2.1.0 2.2.0: sgmllib from Python 2.7 for feedparser use
@@ -8757,7 +8757,7 @@ dev-python/hvac 2.4.0: HashiCorp Vault API client
 dev-python/hypercorn 0.18.0: A ASGI Server based on Hyper libraries and inspired by Gunicorn
 dev-python/hyperframe 6.1.0 6.2.0 6.2.1: HTTP/2 framing layer for Python
 dev-python/hyperlink 21.0.0-r1: A featureful, correct URL for Python
-dev-python/hypothesis 6.170.17 6.170.23 6.170.24 6.170.27 6.170.29 6.170.32 6.170.33 6.170.43 6.173.2 6.177.1 6.177.3: A library for property based testing
+dev-python/hypothesis 6.170.17 6.170.23 6.170.24 6.170.27 6.170.29 6.170.32 6.170.33 6.170.43 6.173.2 6.177.1 6.177.3 6.179.0: A library for property based testing
 dev-python/hypothesis-gentoo 4: Plugin to create 'gentoo' hypothesis profile, disabling health checks
 dev-python/icalendar 7.3.0 7.3.2 7.3.3: RFC 5545 compatible parser and generator of iCalendar files
 dev-python/id 1.6.1: A tool for generating OIDC identities
@@ -8944,7 +8944,7 @@ dev-python/manuel 1.13.0: Lets you mix and match traditional doctests with custo
 dev-python/mapbox-earcut 2.1.0: Python bindings to the mapbox earcut C++ library
 dev-python/mapbox-vector-tile 2.2.0 2.3.0: Mapbox Vector Tile encoding and decoding
 dev-python/marisa-trie 1.4.2: Static memory-efficient Trie-like structures for Python
-dev-python/markdown 3.11.3 3.11.4: Python implementation of the markdown markup language
+dev-python/markdown 3.11.3 3.11.4 3.11.5: Python implementation of the markdown markup language
 dev-python/markdown-include 0.8.1: Python-Markdown extension providing LaTeX-style 'include' function
 dev-python/markdown-it-py 4.3.0 4.4.0: Python port of markdown-it, Markdown parser
 dev-python/markdown2 2.5.5-r1 2.5.6: Python Markdown language reimplementation
@@ -9416,7 +9416,7 @@ dev-python/pytest-xdist 3.8.0 3.8.0-r1 3.9.0: Distributed testing and loop-on-fa
 dev-python/pytest-xprocess 1.0.2: Manage external processes across test runs
 dev-python/pytest-xvfb 3.1.1: Pytest plugin to run Xvfb for tests
 dev-python/python-augeas 1.2.0: Python bindings for Augeas
-dev-python/python-box 8.0.0 8.0.1 8.1.0: Python dictionaries with advanced dot notation access
+dev-python/python-box 8.0.1 8.1.0 8.3.0: Python dictionaries with advanced dot notation access
 dev-python/python-bugzilla 3.3.0: A python module for interacting with Bugzilla over XMLRPC
 dev-python/python-caja 1.28.0: Python bindings for the Caja file manager
 dev-python/python-cinderclient 9.10.0: A client for the OpenStack Cinder API
@@ -9429,7 +9429,7 @@ dev-python/python-discovery 1.9.6 1.9.8 1.9.9 1.9.10 1.9.11 1.9.12 1.9.14 1.9.15
 dev-python/python-distutils-extra 2.47 3.3: Gettext support, themed icons and scrollkeeper-based documentation in distutils
 dev-python/python-dotenv 1.2.4: Manage .env files
 dev-python/python-editor 1.0.4-r2: Programmatically open an editor, capture the result
-dev-python/python-engineio 4.15.2 4.15.3: Python implementation of the Engine.IO realtime server
+dev-python/python-engineio 4.15.3 4.16.0: Python implementation of the Engine.IO realtime server
 dev-python/python-gammu 3.5.1 3.5.2: Python bindings for Gammu
 dev-python/python-gflags 3.1.2-r2: Google's Python argument parsing library
 dev-python/python-glanceclient 4.13.0 4.14.0: A client for the OpenStack Glance API
@@ -9574,7 +9574,7 @@ dev-python/roman-numerals 4.1.0: Manipulate roman numerals
 dev-python/rope 1.15.2 1.16.0: Python refactoring library
 dev-python/ropemode 0.6.1: A helper for using rope refactoring library in IDEs
 dev-python/routes 2.5.1-r2: A re-implementation of Rails routes system, mapping URLs to Controllers/Actions
-dev-python/rpds-py 2026.9.1: Python bindings to Rust's persistent data structures (rpds)
+dev-python/rpds-py 2026.9.1 2026.12.2: Python bindings to Rust's persistent data structures (rpds)
 dev-python/rply 0.7.8-r1: Pure python parser generator that also works with RPython
 dev-python/rpy2 3.6.4: Python interface to the R language
 dev-python/rpy2-rinterface 3.6.3: Low-level interface from Python to the R
@@ -9746,7 +9746,7 @@ dev-python/tagpy 2025.1-r1: Python Bindings for TagLib
 dev-python/tap-py 3.2.1: Test Anything Protocol (TAP) tools
 dev-python/tasklib 2.5.1: A Python library for interacting with taskwarrior databases
 dev-python/tavalidate 0.0.6-r1: Utities to validate Tavern responses
-dev-python/tavern 3.7.2 4.0.2: A tool, library, and Pytest plugin for testing RESTful APIs
+dev-python/tavern 3.7.2 4.0.2 4.0.3: A tool, library, and Pytest plugin for testing RESTful APIs
 dev-python/tblib 3.2.2: Traceback fiddling library for Python
 dev-python/tcolorpy 0.1.7: tcolorpy is a Python library to apply true color for terminal text
 dev-python/tekore 6.2.0 7.0.0: Spotify Web API client
@@ -9790,7 +9790,7 @@ dev-python/tox 4.67.15 4.67.17 4.67.19 4.67.20 4.67.21 4.68.0 4.68.3 4.68.4 4.69
 dev-python/tpm2-pytss 3.0.0: Python bindings for TSS
 dev-python/tqdm 4.70.1 4.70.2: Add a progress meter to your loops in a second
 dev-python/traitlets 5.16.1: A configuration system for Python applications
-dev-python/trakit 0.4.0 0.5.0 0.6.0: Identify a track from its title
+dev-python/trakit 0.5.0 0.6.0 0.7.0: Identify a track from its title
 dev-python/translate-toolkit 3.20.6 3.21.0 3.21.1 3.21.2 3.21.3 3.21.4: Toolkit to convert between many translation formats
 dev-python/tree-sitter 0.26.1-r1: Python bindings to the Tree-sitter parsing library
 dev-python/treq 26.7.0: A requests-like API built on top of twisted.web's Agent
@@ -9917,7 +9917,7 @@ dev-python/xmltodict 1.0.4 1.0.5 1.0.6 1.1.0 1.1.1: Makes working with XML feel 
 dev-python/xvfbwrapper 0.2.38 0.2.39: Python wrapper for running a display inside X virtual framebuffer
 dev-python/xxhash 4.1.0: Python binding for the xxHash library
 dev-python/yapf 0.43.0-r1: A formatter for Python files
-dev-python/yappi 1.7.6: Yet Another Python Profiler
+dev-python/yappi 1.7.6 1.7.8: Yet Another Python Profiler
 dev-python/yapsy 1.12.2-r2: A fat-free DIY Python plugin management toolkit
 dev-python/yara-python 4.5.5-r1 9999: Python interface for a malware identification and classification tool
 dev-python/yarl 1.25.1: Yet another URL library
