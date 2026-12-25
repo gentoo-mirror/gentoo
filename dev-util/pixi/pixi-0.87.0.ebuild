@@ -95,7 +95,7 @@ src_test() {
 	set -- cargo nextest run --verbose --no-fail-fast \
 		"${ECARGO_ARGS[@]}" $(usev !debug '--release')
 	echo "${@@Q}" >&2
-	"${@}" || die "cargo nextest failed"
+	cargo_env "${@}" || die "cargo nextest failed"
 }
 
 src_install() {
