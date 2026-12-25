@@ -1,4 +1,4 @@
-# Copyright 2023-2025 Gentoo Authors
+# Copyright 2023-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -69,7 +69,7 @@ src_compile() {
 		$(usev !debug '--release')
 	)
 
-	edo cargo cbuild "${cargoargs[@]}"
+	cargo_env edo cargo cbuild "${cargoargs[@]}"
 }
 
 src_install() {
@@ -81,5 +81,5 @@ src_install() {
 		$(usev !debug '--release')
 	)
 
-	edo cargo cinstall "${cargoargs[@]}"
+	cargo_env edo cargo cinstall "${cargoargs[@]}"
 }
