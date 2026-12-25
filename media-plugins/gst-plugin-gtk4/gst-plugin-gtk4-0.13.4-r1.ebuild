@@ -209,7 +209,7 @@ src_configure() {
 src_compile() {
 	set -- cargo cbuild "${ECARGO_ARGS[@]}"
 	echo "${@@Q}" >&2
-	"${@}" || die
+	cargo_env "${@}" || die
 }
 
 src_test() {
@@ -220,5 +220,5 @@ src_test() {
 src_install() {
 	set -- cargo cinstall "${ECARGO_ARGS[@]}" --destdir="${D}"
 	echo "${@@Q}" >&2
-	"${@}" || die
+	cargo_env "${@}" || die
 }
