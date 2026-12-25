@@ -85,7 +85,7 @@ src_test() {
 
 	local -x NEXTEST_TEST_THREADS="$(makeopts_jobs)"
 
-	edo ${CARGO} nextest run $(usev !debug '--release') \
+	cargo_env edo ${CARGO} nextest run $(usev !debug '--release') \
 		--color always \
 		--tests \
 		--no-fail-fast
