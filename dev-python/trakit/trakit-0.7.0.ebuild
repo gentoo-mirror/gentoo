@@ -8,7 +8,7 @@ PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 
-DESCRIPTION="Guess additional information from titles in media tracks"
+DESCRIPTION="Identify a track from its title"
 HOMEPAGE="
 	https://github.com/ratoaq2/trakit/
 	https://pypi.org/project/trakit/
@@ -16,7 +16,7 @@ HOMEPAGE="
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="amd64 ~arm ~arm64 ~x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
 RDEPEND="
 	>=dev-python/babelfish-0.6.0[${PYTHON_USEDEP}]
