@@ -42,13 +42,13 @@ RESTRICT="!test? ( test ) test"
 # Strict dependency versioning is required since the system library must match
 # the vendored copy as scallop exports many parts of bash that aren't meant to
 # be a public interface and compatibility is not guaranteed between releases.
-RDEPEND="~sys-libs/scallop-${SCALLOP_VERSION}"
-DEPEND="
-	${RDEPEND}
+RDEPEND="
 	<dev-libs/libgit2-1.10.0
 	>=dev-libs/libgit2-1.9.7:=
 	dev-libs/openssl:=
+	~sys-libs/scallop-${SCALLOP_VERSION}
 "
+DEPEND="${RDEPEND}"
 # clang needed by bindgen to generate bash bindings
 BDEPEND+="
 	dev-libs/protobuf[protoc(+)]
