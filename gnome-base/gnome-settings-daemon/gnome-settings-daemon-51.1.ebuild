@@ -2,7 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-PYTHON_COMPAT=( python3_{11..14} )
+
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit gnome.org gnome2-utils python-any-r1 meson udev virtualx xdg
 
@@ -12,15 +13,15 @@ HOMEPAGE="https://gitlab.gnome.org/GNOME/gnome-settings-daemon"
 LICENSE="GPL-2+ LGPL-2+"
 SLOT="0"
 
-KEYWORDS="~alpha amd64 ~arm arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc x86"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
 
-IUSE="+colord +cups debug elogind modemmanager networkmanager smartcard systemd test +xwayland X"
+IUSE="+colord +cups debug elogind modemmanager networkmanager smartcard systemd test +xwayland"
 RESTRICT="!test? ( test )"
 REQUIRED_USE="^^ ( elogind systemd )"
 
 COMMON_DEPEND="
 	>=sci-geosciences/geocode-glib-3.10:2
-	>=dev-libs/glib-2.70:2
+	>=dev-libs/glib-2.80:2
 	gnome-base/gnome-desktop:4=
 	>=gnome-base/gsettings-desktop-schemas-46.0
 	>=dev-libs/libgweather-4.2.0:4=
@@ -43,13 +44,8 @@ COMMON_DEPEND="
 	media-libs/fontconfig
 	elogind? ( >=sys-auth/elogind-209 )
 	systemd? ( >=sys-apps/systemd-243 )
-	>=x11-libs/libnotify-0.7.3
+	>=x11-libs/libnotify-0.8.7
 	xwayland? (
-		x11-libs/libXext
-		x11-libs/libX11
-		>=x11-libs/libXfixes-6.0.0
-	)
-	X? (
 		x11-libs/libXext
 		x11-libs/libX11
 		>=x11-libs/libXfixes-6.0.0
@@ -81,7 +77,6 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-3.38.1-build-Allow-NM-optional-on-Linux.patch
-	"${FILESDIR}"/${P}-not-unidle-for-inactive-session.patch
 )
 
 python_check_deps() {
@@ -99,6 +94,7 @@ src_configure() {
 	local emesonargs=(
 		-Dudev_dir="$(get_udevdir)"
 		$(meson_use systemd)
+		$(meson_use systemd systemd-units)
 		$(meson_use elogind)
 		-Dalsa=true
 		-Dgudev=true
@@ -108,7 +104,6 @@ src_configure() {
 		$(meson_use networkmanager network_manager)
 		-Drfkill=true
 		$(meson_use smartcard)
-		$(meson_use X x11)
 		$(meson_use xwayland)
 		$(meson_use modemmanager wwan)
 	)

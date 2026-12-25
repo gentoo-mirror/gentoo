@@ -16,7 +16,7 @@ KEYWORDS="~amd64 ~arm64 ~loong ~x86"
 IUSE="dkms flatpak +firmware gtk-doc sysprof udev snap test"
 
 RDEPEND="
-	>=dev-libs/appstream-0.14.0:0=
+	>=dev-libs/appstream-0.16.4:0=
 	>=x11-libs/gdk-pixbuf-2.32.0:2
 	>=dev-libs/libxmlb-0.3.22:=
 	>=gui-libs/gtk-4.17.5:4
@@ -53,6 +53,11 @@ BDEPEND="
 	)
 "
 
+PATCHES=(
+	# https://gitlab.gnome.org/GNOME/gnome-software/-/work_items/3066
+	"${FILESDIR}"/${PN}-51.1-glib-testing-tests-only.patch
+)
+
 src_prepare() {
 	default
 	xdg_environment_reset
@@ -76,7 +81,6 @@ src_configure() {
 		-Dmalcontent=false
 		-Drpm_ostree=false
 		-Dwebapps=true
-		-Ddefault_featured_apps=true
 		-Dhardcoded_curated=true
 		-Dhardcoded_foss_webapps=true
 		-Dhardcoded_proprietary_webapps=true
@@ -85,7 +89,6 @@ src_configure() {
 		$(meson_use snap)
 		-Dexternal_appstream=false
 		$(meson_use gtk-doc gtk_doc)
-		-Dhardcoded_curated=true
 		# TODO: Will this be beneficial to us with flatpak at least? If
 		# enabled, it shows some apps under installed (probably merely due to
 		# /usr/share/app-info presence), but launching and removal of them is

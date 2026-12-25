@@ -1,22 +1,25 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
+
 inherit gnome2-utils
 
 DESCRIPTION="Show tooltip with full name and description"
-HOMEPAGE="https://github.com/RaphaelRochet/applications-overview-tooltip"
-SRC_URI="https://github.com/RaphaelRochet/applications-overview-tooltip/archive/v${PV}.tar.gz -> ${P}.tar.gz"
-S="${WORKDIR}/${P/gnome-shell-extension-}"
+HOMEPAGE="https://codeberg.org/RaphaelRochet/applications-overview-tooltip"
+COMMIT="7403042fb62904c2a563912b0f225dfb6de53d36"
+SRC_URI="https://codeberg.org/RaphaelRochet/applications-overview-tooltip/archive/${COMMIT}.tar.gz -> ${P}.tar.gz"
+S="${WORKDIR}/${PN/gnome-shell-extension-}"
+
 extension_uuid="applications-overview-tooltip@RaphaelRochet"
 
 LICENSE="CC0-1.0"
 SLOT="0"
-KEYWORDS="amd64 x86"
+KEYWORDS="~amd64 ~x86"
 
 RDEPEND="
 	app-eselect/eselect-gnome-shell-extensions
-	>=gnome-base/gnome-shell-46
+	>=gnome-base/gnome-shell-51
 "
 
 src_install() {

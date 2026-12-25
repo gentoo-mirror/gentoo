@@ -5,29 +5,37 @@ EAPI=8
 
 inherit gnome2-utils
 
-DESCRIPTION="Customization extension for the gnome-shell lock screen"
-HOMEPAGE="https://github.com/phenrique-coder/lockscreen-studio"
-SRC_URI="https://github.com/phenrique-coder/lockscreen-studio/archive/v${PV}.tar.gz -> ${P}.tar.gz"
-S="${WORKDIR}/${P/gnome-shell-extension-}"
+DESCRIPTION="Customize the GNOME Shell screenshot area selector"
+HOMEPAGE="https://github.com/abdallah-alkanani/no-screenshot-box"
+COMMIT="972431ffbb669e1de638fbce76b308375a286391"
+SRC_URI="https://github.com/abdallah-alkanani/no-screenshot-box/archive/${COMMIT}.tar.gz -> ${P}.tar.gz"
+
+extension_uuid="no-screenshot-box@screenshot"
+S="${WORKDIR}/no-screenshot-box-${COMMIT}"
 
 LICENSE="GPL-3+"
 SLOT="0"
 KEYWORDS="~amd64"
 
-RDEPEND="
+# glib for glib-compile-schemas at build time, needed at runtime anyways
+COMMON_DEPEND="
 	dev-libs/glib:2
+"
+RDEPEND="${COMMON_DEPEND}
 	app-eselect/eselect-gnome-shell-extensions
 	>=gnome-base/gnome-shell-45
 "
+DEPEND="${COMMON_DEPEND}"
 
-extension_uuid="lockscreen-studio@pedro.projects"
+src_compile() { :; }
 
 src_install() {
 	einstalldocs
 	insinto /usr/share/glib-2.0/schemas
 	doins schemas/*.xml
+	rm -rf LICENSE README.md schemas
 	insinto /usr/share/gnome-shell/extensions/"${extension_uuid}"
-	doins metadata.json extension.js prefs.js
+	doins -r *
 }
 
 pkg_preinst() {
