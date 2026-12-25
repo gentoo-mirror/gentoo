@@ -1,0 +1,16 @@
+BDEPEND=virtual/pkgconfig test? ( app-misc/jq media-sound/playerctl media-video/ffmpeg[vorbis] net-misc/socat sys-apps/dbus x11-apps/xauth x11-base/xorg-server[xvfb] x11-themes/sound-theme-freedesktop )
+DEFINED_PHASES=compile install prepare
+DEPEND=dev-libs/glib:2 media-video/ffmpeg:= media-video/mpv:=
+DESCRIPTION=MPRIS interface plugin for mpv
+EAPI=9
+HOMEPAGE=https://github.com/hoyon/mpv-mpris/
+INHERIT=toolchain-funcs
+IUSE=test
+KEYWORDS=~amd64
+LICENSE=MIT
+RDEPEND=dev-libs/glib:2 media-video/ffmpeg:= media-video/mpv:=
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/hoyon/mpv-mpris/archive/refs/tags/1.3.tar.gz -> mpv-mpris-1.3.gh.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
+_md5_=6289277040932ae80c95a9f29b6038b7
