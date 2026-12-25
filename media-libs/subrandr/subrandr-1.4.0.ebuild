@@ -31,7 +31,7 @@ QA_FLAGS_IGNORED="usr/lib.*/lib${PN}.*"
 src_compile() {
 	# xtask is a bundled builder aliased in .cargo/config.toml, note that
 	# it lacks its own test handler causing `cargo test` to rebuild as-is
-	edo cargo xtask build --verbose
+	cargo_env edo cargo xtask build --verbose
 }
 
 src_install() {
@@ -43,5 +43,5 @@ src_install() {
 		--verbose
 	)
 
-	edo cargo xtask install "${xtaskargs[@]}"
+	cargo_env edo cargo xtask install "${xtaskargs[@]}"
 }
