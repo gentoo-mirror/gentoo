@@ -249,7 +249,7 @@ python_test() {
 
 python_test_all() {
 	local -x NEXTEST_TEST_THREADS="$(get_makeopts_jobs)"
-	edo "${CARGO}" nextest run $(usev !debug '--release') \
+	cargo_env edo "${CARGO}" nextest run $(usev !debug '--release') \
 			--color always \
 			--all-features \
 			--tests \
