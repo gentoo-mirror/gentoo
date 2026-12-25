@@ -84,7 +84,7 @@ src_test() {
 	unset CLICOLOR CLICOLOR_FORCE
 
 	local -x NEXTEST_TEST_THREADS="$(makeopts_jobs)"
-	edo cargo nextest run $(usev !debug '--release') --color always --tests --no-fail-fast
+	cargo_env edo cargo nextest run $(usev !debug '--release') --color always --tests --no-fail-fast
 }
 
 src_install() {
