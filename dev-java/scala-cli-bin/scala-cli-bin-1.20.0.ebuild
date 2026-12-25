@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit shell-completion
+inherit shell-completion sysroot
 
 UPSTREAM_PV=${PV/_/-}
 UPSTREAM_PV=${UPSTREAM_PV/rc/RC}
@@ -29,20 +29,22 @@ S="${WORKDIR}"
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="amd64 arm64"
+KEYWORDS="~amd64 ~arm64"
 
+# The native images link against zlib, and are run in src_compile to
+# generate the shell completions, hence zlib is also needed in DEPEND.
+DEPEND="virtual/zlib:="
 # A JRE is not strictly required if native images of scala-cli are used
 # (amd64, arm64). However we may want a system JRE anyway, and having JRE
 # in RDEPEND reduces the chances that scala-cli needs to install one
 # for the user.
 RDEPEND="
-	>=virtual/jre-11
-	virtual/zlib:=
+	${DEPEND}
+	>=virtual/jre-17
 "
-BDEPEND="!amd64? ( !arm64? ( >=virtual/jre-11 ) )"
+BDEPEND="!amd64? ( !arm64? ( >=virtual/jre-17 ) )"
 
-QA_TEXTRELS="*"
-QA_FLAGS_IGNORED="/usr/bin/scala-cli"
+QA_PREBUILT="usr/bin/scala-cli"
 
 src_prepare() {
 	default
@@ -59,8 +61,9 @@ src_prepare() {
 }
 
 src_compile() {
+	local shell
 	for shell in bash zsh; do
-		./scala-cli install-completions \
+		sysroot_try_run_prefixed ./scala-cli install-completions \
 					--shell ${shell} \
 					--env \
 					--output "${S}" \
@@ -71,6 +74,6 @@ src_compile() {
 src_install() {
 	dobin scala-cli
 
-	newbashcomp bash-completion scala-cli
-	dozshcomp zsh/_scala-cli
+	[[ -s bash-completion ]] && newbashcomp bash-completion scala-cli
+	[[ -s zsh/_scala-cli ]] && dozshcomp zsh/_scala-cli
 }
