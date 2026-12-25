@@ -64,8 +64,8 @@ src_configure() {
 src_compile() {
 	cargo_src_compile
 
-	cargo xtask generate-shell-completion || die
-	cargo xtask generate-manpage || die
+	cargo_env cargo xtask generate-shell-completion || die
+	cargo_env cargo xtask generate-manpage || die
 }
 
 src_install() {
