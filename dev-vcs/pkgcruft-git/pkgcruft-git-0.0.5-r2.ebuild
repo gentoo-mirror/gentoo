@@ -3,7 +3,7 @@
 
 EAPI=8
 
-LLVM_COMPAT=( {19..21} )
+LLVM_COMPAT=( {19..23} )
 RUST_MIN_VER="1.90.0"
 
 # vendored openssl-sys-0.9.111 doesn't support openssl-4
