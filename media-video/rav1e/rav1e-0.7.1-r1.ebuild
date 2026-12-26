@@ -299,7 +299,7 @@ src_compile() {
 
 	if use capi; then
 		local args=$(usev !debug --release)
-		cargo cbuild ${args} --target-dir="capi" \
+		cargo_env cargo cbuild ${args} --target-dir="capi" \
 			--prefix="/usr" --libdir="/usr/$(get_libdir)" \
 			--library-type=cdylib \
 			|| die "cargo cbuild failed"
@@ -311,7 +311,7 @@ src_install() {
 	local args=$(usev debug --debug)
 
 	if use capi; then
-		cargo cinstall ${args} --target-dir="capi" \
+		cargo_env cargo cinstall ${args} --target-dir="capi" \
 			--prefix="/usr" --libdir="/usr/$(get_libdir)" --destdir="${ED}" \
 			--library-type=cdylib \
 			|| die "cargo cinstall failed"

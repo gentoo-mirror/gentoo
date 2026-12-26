@@ -1,4 +1,4 @@
-# Copyright 2023-2025 Gentoo Authors
+# Copyright 2023-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -55,7 +55,7 @@ src_compile() {
 		$(usev !debug '--release')
 	)
 
-	cargo cbuild "${cargoargs[@]}" || die "cargo cbuild failed"
+	cargo_env cargo cbuild "${cargoargs[@]}" || die "cargo cbuild failed"
 }
 
 src_install() {
@@ -67,5 +67,5 @@ src_install() {
 		$(usex debug '--debug' '--release')
 	)
 
-	cargo cinstall "${cargoargs[@]}" || die "cargo cinstall failed"
+	cargo_env cargo cinstall "${cargoargs[@]}" || die "cargo cinstall failed"
 }

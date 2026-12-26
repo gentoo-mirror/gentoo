@@ -63,7 +63,7 @@ src_configure() {
 }
 
 src_compile() {
-	edo cargo cbuild "${CARGO_ARGS[@]}" || die
+	cargo_env edo cargo cbuild "${CARGO_ARGS[@]}" || die
 }
 
 src_install() {
@@ -71,5 +71,5 @@ src_install() {
 		--destdir="${ED}"
 	)
 
-	edo cargo cinstall "${CARGO_ARGS[@]}" || die
+	cargo_env edo cargo cinstall "${CARGO_ARGS[@]}" || die
 }

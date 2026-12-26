@@ -52,7 +52,7 @@ src_compile() {
 	multilib_src_compile() {
 		local -n cargoargs=${PN}_CARGOARGS_${ABI}
 
-		edo cargo cbuild "${cargoargs[@]}"
+		cargo_env edo cargo cbuild "${cargoargs[@]}"
 	}
 
 	multilib-minimal_src_compile
@@ -64,7 +64,7 @@ src_install() {
 	multilib_src_install() {
 		local -n cargoargs=${PN}_CARGOARGS_${ABI}
 
-		edo cargo cinstall --destdir="${D}" "${cargoargs[@]}"
+		cargo_env edo cargo cinstall --destdir="${D}" "${cargoargs[@]}"
 	}
 
 	multilib-minimal_src_install

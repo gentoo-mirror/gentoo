@@ -3,7 +3,7 @@
 
 EAPI=8
 
-LLVM_COMPAT=( {19..22} )
+LLVM_COMPAT=( {19..23} )
 RUST_MIN_VER="1.90.0"
 
 inherit cargo edo llvm-r2 multiprocessing shell-completion
@@ -85,7 +85,7 @@ src_test() {
 
 	local -x NEXTEST_TEST_THREADS="$(makeopts_jobs)"
 
-	edo ${CARGO} nextest run $(usev !debug '--release') \
+	cargo_env edo ${CARGO} nextest run $(usev !debug '--release') \
 		--color always \
 		--tests \
 		--no-fail-fast

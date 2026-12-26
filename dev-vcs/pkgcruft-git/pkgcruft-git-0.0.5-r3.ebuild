@@ -3,7 +3,7 @@
 
 EAPI=8
 
-LLVM_COMPAT=( {19..21} )
+LLVM_COMPAT=( {19..23} )
 RUST_MIN_VER="1.90.0"
 
 # vendored openssl-sys-0.9.111 doesn't support openssl-4
@@ -48,13 +48,13 @@ RESTRICT="!test? ( test ) test"
 # Strict dependency versioning is required since the system library must match
 # the vendored copy as scallop exports many parts of bash that aren't meant to
 # be a public interface and compatibility is not guaranteed between releases.
-RDEPEND="~sys-libs/scallop-${SCALLOP_VERSION}"
-DEPEND="
-	${RDEPEND}
+RDEPEND="
 	<dev-libs/libgit2-1.10.0
 	>=dev-libs/libgit2-1.9.2:=
 	dev-libs/openssl:=
+	~sys-libs/scallop-${SCALLOP_VERSION}
 "
+DEPEND="${RDEPEND}"
 # clang needed by bindgen to generate bash bindings
 BDEPEND+="
 	dev-libs/protobuf[protoc(+)]
@@ -97,5 +97,5 @@ src_prepare() {
 
 src_test() {
 	local -x NEXTEST_TEST_THREADS="$(makeopts_jobs)"
-	edo cargo nextest run $(usev !debug '--release') --color always --tests --no-fail-fast
+	cargo_env edo cargo nextest run $(usev !debug '--release') --color always --tests --no-fail-fast
 }

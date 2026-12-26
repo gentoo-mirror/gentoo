@@ -125,6 +125,7 @@ src_configure() {
 
 	pushd mitmproxy-linux-ebpf >/dev/null || die
 	echo "${cmd[*]}" >&2
+	# Do not wrap with cargo_env to avoid breaking bpf toolchain
 	"${cmd[@]}" || die "${cmd[*]} failed"
 	popd >/dev/null || die
 

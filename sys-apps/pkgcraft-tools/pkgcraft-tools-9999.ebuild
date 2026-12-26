@@ -3,7 +3,7 @@
 
 EAPI=8
 
-LLVM_COMPAT=( {19..22} )
+LLVM_COMPAT=( {19..23} )
 RUST_MIN_VER="1.98"
 
 inherit cargo edo llvm-r2 multiprocessing shell-completion
@@ -84,7 +84,7 @@ src_test() {
 	unset CLICOLOR CLICOLOR_FORCE
 
 	local -x NEXTEST_TEST_THREADS="$(makeopts_jobs)"
-	edo cargo nextest run $(usev !debug '--release') --color always --tests --no-fail-fast
+	cargo_env edo cargo nextest run $(usev !debug '--release') --color always --tests --no-fail-fast
 }
 
 src_install() {

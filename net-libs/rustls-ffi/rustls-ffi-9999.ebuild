@@ -76,7 +76,7 @@ multilib_src_compile() {
 		$(usev !debug '--release')
 	)
 
-	cargo cbuild "${cargoargs[@]}" || die "cargo cbuild failed"
+	cargo_env cargo cbuild "${cargoargs[@]}" || die "cargo cbuild failed"
 }
 
 src_test() {
@@ -91,7 +91,7 @@ multilib_src_test() {
 		$(usex debug '--debug' '--release')
 	)
 
-	cargo ctest "${cargoargs[@]}" || die "cargo ctest failed"
+	cargo_env cargo ctest "${cargoargs[@]}" || die "cargo ctest failed"
 }
 
 src_install() {
@@ -108,5 +108,5 @@ multilib_src_install() {
 		$(usex debug '--debug' '--release')
 	)
 
-	cargo cinstall "${cargoargs[@]}" || die "cargo cinstall failed"
+	cargo_env cargo cinstall "${cargoargs[@]}" || die "cargo cinstall failed"
 }

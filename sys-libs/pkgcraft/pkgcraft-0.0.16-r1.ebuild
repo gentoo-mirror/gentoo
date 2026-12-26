@@ -1,4 +1,4 @@
-# Copyright 2023-2025 Gentoo Authors
+# Copyright 2023-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -66,7 +66,7 @@ src_compile() {
 	append-cflags -std=gnu17
 
 	# Can pass -vv if need more output from e.g. scallop configure
-	edo cargo cbuild "${cargoargs[@]}"
+	cargo_env edo cargo cbuild "${cargoargs[@]}"
 }
 
 src_test() {
@@ -79,7 +79,7 @@ src_test() {
 
 		# Need nextest per README (separate processes required)
 		# Invocation from https://github.com/pkgcraft/pkgcraft/blob/main/.github/workflows/ci.yml#L56
-		edo cargo nextest run $(usev !debug '--release') --color always --all-features --tests
+		cargo_env edo cargo nextest run $(usev !debug '--release') --color always --all-features --tests
 	else
 		# There are no tests for pkgcraft-c. Test via e.g. dev-python/pkgcraft.
 		:;
@@ -95,5 +95,5 @@ src_install() {
 		$(usev !debug '--release')
 	)
 
-	edo cargo cinstall "${cargoargs[@]}"
+	cargo_env edo cargo cinstall "${cargoargs[@]}"
 }

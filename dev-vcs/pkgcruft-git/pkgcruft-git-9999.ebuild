@@ -3,7 +3,7 @@
 
 EAPI=8
 
-LLVM_COMPAT=( {19..21} )
+LLVM_COMPAT=( {19..23} )
 RUST_MIN_VER="1.90.0"
 
 inherit cargo edo llvm-r2 multiprocessing
@@ -42,13 +42,13 @@ RESTRICT="!test? ( test ) test"
 # Strict dependency versioning is required since the system library must match
 # the vendored copy as scallop exports many parts of bash that aren't meant to
 # be a public interface and compatibility is not guaranteed between releases.
-RDEPEND="~sys-libs/scallop-${SCALLOP_VERSION}"
-DEPEND="
-	${RDEPEND}
+RDEPEND="
 	<dev-libs/libgit2-1.10.0
 	>=dev-libs/libgit2-1.9.7:=
 	dev-libs/openssl:=
+	~sys-libs/scallop-${SCALLOP_VERSION}
 "
+DEPEND="${RDEPEND}"
 # clang needed by bindgen to generate bash bindings
 BDEPEND+="
 	dev-libs/protobuf[protoc(+)]
@@ -78,5 +78,5 @@ src_unpack() {
 
 src_test() {
 	local -x NEXTEST_TEST_THREADS="$(makeopts_jobs)"
-	edo cargo nextest run $(usev !debug '--release') --color always --tests --no-fail-fast
+	cargo_env edo cargo nextest run $(usev !debug '--release') --color always --tests --no-fail-fast
 }

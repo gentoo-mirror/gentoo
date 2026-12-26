@@ -101,7 +101,7 @@ src_compile() {
 	cargo_src_compile --bin=nitrocli
 	# Install shell-complete binary into source directory to be able to
 	# use it later on.
-	cargo install --bin=shell-complete --path . --root "${S}" || die
+	cargo_env cargo install --bin=shell-complete --path . --root "${S}" || die
 }
 
 src_install() {
