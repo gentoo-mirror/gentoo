@@ -58,7 +58,7 @@ BDEPEND="
 # eautoreconf deps
 #	app-text/yelp-tools
 
-PDEPEND="gnome-base/gvfs"
+PDEPEND="gnome-base/gvfs[udisks]"
 
 src_configure() {
 	gnome2_src_configure \

@@ -61,7 +61,7 @@ BDEPEND="
 QA_FLAGS_IGNORED="
 	usr/bin/rsvg-convert
 	usr/lib.*/librsvg.*
-	usr/lib.*/gdk-pixbuf*/*/loaders/*
+	usr/lib.*/gdk-pixbuf.*/.*/loaders/.*
 "
 
 python_check_deps() {
