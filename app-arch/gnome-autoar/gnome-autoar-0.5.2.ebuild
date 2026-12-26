@@ -3,6 +3,7 @@
 
 EAPI=8
 
+MESON_MIN_VER="1.8.0"
 VALA_USE_DEPEND="vapigen"
 
 inherit gnome.org meson vala
@@ -24,7 +25,6 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
-	>=dev-build/meson-1.8.0
 	virtual/pkgconfig
 	dev-util/glib-utils
 	gtk-doc? (
