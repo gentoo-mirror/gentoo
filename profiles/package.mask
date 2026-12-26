@@ -36,6 +36,14 @@
 
 #--- END OF EXAMPLES ---
 
+# Pacho Ramos <pacho@gentoo.org> (2026-12-26)
+# This slot and GTK4 were being developed at the same time but GTK decided to not
+# use atk at all in the end [1]. So this slot will never have any reverse
+# dependencies.
+# [1] https://mail.gnome.org/archives/gtkmm-list/2020-December/msg00013.html
+# Removal on 2027-01-25.  Bug #967827.
+dev-cpp/atkmm:2.36
+
 # Michał Górny <mgorny@gentoo.org> (2026-12-26)
 # Broken Gentoo patchset.  Please upgrade to _p1.
 =sys-kernel/gentoo-kernel-6.18.70
