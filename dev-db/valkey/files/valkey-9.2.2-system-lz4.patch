@@ -1,0 +1,58 @@
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -17,6 +17,9 @@ uname_S := $(shell sh -c 'uname -s 2>/dev/null || echo not')
+ uname_M := $(shell sh -c 'uname -m 2>/dev/null || echo not')
+ CLANG := $(findstring clang,$(shell sh -c '$(CC) --version | head -1'))
+ 
++PKG_CONFIG := pkg-config
++LZ4_LIBS := -Wl,--push-state -Wl,-Bstatic $(shell ${PKG_CONFIG} --static --libs liblz4) -Wl,--pop-state
++
+ # Optimization flags. To override, the OPTIMIZATION variable can be passed, but
+ # some automatic defaults are added to it. To specify optimization flags
+ # explicitly without any defaults added, pass the OPT variable instead.
+@@ -31,7 +34,7 @@ endif
+ ifneq ($(OPTIMIZATION),-O0)
+ 	OPTIMIZATION+=-fno-omit-frame-pointer
+ endif
+-DEPENDENCY_TARGETS=libvalkey linenoise hdr_histogram fpconv lz4
++DEPENDENCY_TARGETS=libvalkey linenoise hdr_histogram fpconv
+ NODEPS:=clean distclean
+ CLEAN_ONLY := $(if $(MAKECMDGOALS),$(if $(filter-out $(NODEPS),$(MAKECMDGOALS)),,yes))
+ 
+@@ -262,7 +265,7 @@ ifdef OPENSSL_PREFIX
+ endif
+ 
+ # Include paths to dependencies
+-FINAL_CFLAGS+= -I../deps/libvalkey/include -I../deps/linenoise -I../deps/hdr_histogram -I../deps/fpconv -I../deps/fast_float -I../deps/lz4
++FINAL_CFLAGS+= -I../deps/libvalkey/include -I../deps/linenoise -I../deps/hdr_histogram -I../deps/fpconv -I../deps/fast_float
+ 
+ # Zstandard support is disabled by default.
+ BUILD_ZSTD ?= no
+@@ -774,7 +777,7 @@ endif
+ 
+ # valkey-server
+ $(SERVER_NAME): $(ENGINE_SERVER_OBJ) $(LUA_MODULE)
+-	$(SERVER_LD) -o $@ $(ENGINE_SERVER_OBJ) ../deps/libvalkey/lib/libvalkey.a ../deps/hdr_histogram/libhdrhistogram.a ../deps/fpconv/libfpconv.a ../deps/lz4/liblz4.a $(FINAL_LIBS) $(LUA_LDFLAGS)
++	$(SERVER_LD) -o $@ $(ENGINE_SERVER_OBJ) ../deps/libvalkey/lib/libvalkey.a ../deps/hdr_histogram/libhdrhistogram.a ../deps/fpconv/libfpconv.a $(LZ4_LIBS) $(FINAL_LIBS) $(LUA_LDFLAGS)
+ 
+ # Valkey static library, used to compile against for unit testing
+ $(ENGINE_LIB_NAME): $(ENGINE_SERVER_OBJ)
+--- a/src/unit/Makefile
++++ b/src/unit/Makefile
+@@ -4,6 +4,7 @@ SERVER_AR ?= $(AR)
+ -include ../.make-settings
+ OPT=-Og -g
+ uname_S := $(shell sh -c 'uname -s 2>/dev/null || echo not')
++PKG_CONFIG := pkg-config
+ 
+ # Add -m32 for 32bit builds
+ ifeq ($(findstring -m32,$(CFLAGS)),-m32)
+@@ -100,7 +101,7 @@ HIREDIS_LIB := ../../deps/libvalkey/lib/libvalkey.a
+ JEMALLOC_LIB := ../../deps/jemalloc/lib/libjemalloc.a
+ HDR_HISTOGRAM_LIB := ../../deps/hdr_histogram/libhdrhistogram.a
+ FPCONV_LIB := ../../deps/fpconv/libfpconv.a
+-LZ4_LIB := ../../deps/lz4/liblz4.a
++LZ4_LIB := $(shell ${PKG_CONFIG} --libs liblz4)
+ TLS_LIBS := ../../deps/libvalkey/lib/libvalkey_tls.a -lssl -lcrypto
+ PKG_CONFIG ?= pkg-config
+ GTEST_CFLAGS ?=
