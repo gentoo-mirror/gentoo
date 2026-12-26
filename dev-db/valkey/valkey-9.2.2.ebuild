@@ -60,6 +60,8 @@ PATCHES=(
 src_prepare() {
 	default
 
+	rm -r deps/lz4 || die
+
 	# Respect user CFLAGS in bundled lua
 	sed -i '/LUA_CFLAGS/s: -O2::g' deps/Makefile || die
 

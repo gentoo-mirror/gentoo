@@ -1,0 +1,39 @@
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -21,6 +21,9 @@ uname_S := $(shell sh -c 'uname -s 2>/dev/null || echo not')
+ uname_M := $(shell sh -c 'uname -m 2>/dev/null || echo not')
+ CLANG := $(findstring clang,$(shell sh -c '@CC@ --version | head -1'))
+ 
++PKG_CONFIG := pkg-config
++XXHASH_LIBS := $(shell ${PKG_CONFIG} --libs libxxhash)
++
+ # Optimization flags. To override, the OPTIMIZATION variable can be passed, but
+ # some automatic defaults are added to it. To specify optimization flags
+ # explicitly without any defaults added, pass the OPT variable instead.
+@@ -37,7 +40,7 @@ endif
+ ifneq ($(OPTIMIZATION),-O0)
+ 	OPTIMIZATION+=-fno-omit-frame-pointer
+ endif
+-DEPENDENCY_TARGETS=hiredis linenoise lua hdr_histogram fpconv xxhash tre croaring
++DEPENDENCY_TARGETS=hiredis linenoise lua hdr_histogram fpconv tre croaring
+ NODEPS:=clean distclean
+ 
+ # Default settings
+@@ -281,7 +284,7 @@ ifdef OPENSSL_PREFIX
+ endif
+ 
+ # Include paths to dependencies
+-FINAL_CFLAGS+= -I../deps/hiredis -I../deps/linenoise -I../deps/lua/src -I../deps/hdr_histogram -I../deps/fpconv -I../deps/xxhash -I../deps/croaring/include
++FINAL_CFLAGS+= -I../deps/hiredis -I../deps/linenoise -I../deps/lua/src -I../deps/hdr_histogram -I../deps/fpconv -I../deps/croaring/include
+ 
+ # Determine systemd support and/or build preference (defaulting to auto-detection)
+ BUILD_WITH_SYSTEMD=no
+@@ -478,7 +481,7 @@ endif
+ 
+ # redis-server
+ $(REDIS_SERVER_NAME): $(REDIS_SERVER_OBJ) $(REDIS_VEC_SETS_OBJ)
+-	$(REDIS_LD_RECURSIVE)$(REDIS_LD) -o $@ $^ ../deps/hiredis/libhiredis.a ../deps/lua/src/liblua.a ../deps/hdr_histogram/libhdrhistogram.a ../deps/fpconv/libfpconv.a ../deps/xxhash/libxxhash.a ../deps/tre/libtre.a ../deps/croaring/libroaring.a $(FINAL_LIBS)
++	$(REDIS_LD_RECURSIVE)$(REDIS_LD) -o $@ $^ ../deps/hiredis/libhiredis.a ../deps/lua/src/liblua.a ../deps/hdr_histogram/libhdrhistogram.a ../deps/fpconv/libfpconv.a $(XXHASH_LIBS) ../deps/tre/libtre.a ../deps/croaring/libroaring.a $(FINAL_LIBS)
+ 
+ # redis-sentinel
+ $(REDIS_SENTINEL_NAME): $(REDIS_SERVER_NAME)

@@ -1,0 +1,41 @@
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -23,6 +23,7 @@ CLANG := $(findstring clang,$(shell sh -c '$(CC) --version | head -1'))
+ 
+ PKG_CONFIG := pkg-config
+ XXHASH_LIBS := $(shell ${PKG_CONFIG} --libs libxxhash)
++TRE_LIBS := $(shell ${PKG_CONFIG} --libs tre)
+ 
+ # Optimization flags. To override, the OPTIMIZATION variable can be passed, but
+ # some automatic defaults are added to it. To specify optimization flags
+@@ -40,7 +41,7 @@ endif
+ ifneq ($(OPTIMIZATION),-O0)
+ 	OPTIMIZATION+=-fno-omit-frame-pointer
+ endif
+-DEPENDENCY_TARGETS=hiredis linenoise lua hdr_histogram fpconv tre croaring
++DEPENDENCY_TARGETS=hiredis linenoise lua hdr_histogram fpconv croaring
+ NODEPS:=clean distclean
+ 
+ # Default settings
+@@ -481,7 +482,7 @@ endif
+ 
+ # redis-server
+ $(REDIS_SERVER_NAME): $(REDIS_SERVER_OBJ) $(REDIS_VEC_SETS_OBJ)
+-	$(REDIS_LD_RECURSIVE)$(REDIS_LD) -o $@ $^ ../deps/hiredis/libhiredis.a ../deps/lua/src/liblua.a ../deps/hdr_histogram/libhdrhistogram.a ../deps/fpconv/libfpconv.a $(XXHASH_LIBS) ../deps/tre/libtre.a ../deps/croaring/libroaring.a $(FINAL_LIBS)
++	$(REDIS_LD_RECURSIVE)$(REDIS_LD) -o $@ $^ ../deps/hiredis/libhiredis.a ../deps/lua/src/liblua.a ../deps/hdr_histogram/libhdrhistogram.a ../deps/fpconv/libfpconv.a $(XXHASH_LIBS) $(TRE_LIBS) ../deps/croaring/libroaring.a $(FINAL_LIBS)
+ 
+ # redis-sentinel
+ $(REDIS_SENTINEL_NAME): $(REDIS_SERVER_NAME)
+diff --git a/src/t_array.c b/src/t_array.c
+index 61f4490..fbd5a7e 100644
+--- a/src/t_array.c
++++ b/src/t_array.c
+@@ -14,7 +14,7 @@
+  */
+ 
+ #include "server.h"
+-#include "../deps/tre/local_includes/tre.h"
++#include <tre/tre.h>
+ #include <math.h>
+ 
+ /******************************************************************************
