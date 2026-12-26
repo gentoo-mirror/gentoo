@@ -1,0 +1,39 @@
+From c9ba604ac98d4f5359218cdf6dc0c8b5c1b445fc Mon Sep 17 00:00:00 2001
+From: James Le Cuirot <chewi@gentoo.org>
+Date: Sat, 26 Dec 2026 13:38:39 +0000
+Subject: [PATCH] Fix the Meson feature logic
+
+For example, explicitly disabling lz4 and explicitly enabling the others
+would result in bindgen erroneously getting skipped.
+--- a/meson.build
++++ b/meson.build
+@@ -44,21 +44,11 @@ has_video = false
+ 
+ # compute maximum of with_lz4/with_zstd/with_gbm/with_video features
+ max_feature = get_option('with_lz4')
+-if (max_feature.auto() and get_option('with_zstd').enabled()) or (not max_feature.enabled() and get_option(
+-    'with_zstd',
+-).auto())
+-    max_feature = get_option('with_zstd')
+-endif
+-if (max_feature.auto() and get_option('with_gbm').enabled()) or (not max_feature.enabled() and get_option(
+-    'with_gbm',
+-).auto())
+-    max_feature = get_option('with_gbm')
+-endif
+-if (max_feature.auto() and get_option('with_video').enabled()) or (not max_feature.enabled() and get_option(
+-    'with_video',
+-).auto())
+-    max_feature = get_option('with_video')
+-endif
++foreach feature : ['with_zstd', 'with_gbm', 'with_video']
++    if not max_feature.enabled() and not get_option(feature).disabled()
++        max_feature = get_option(feature)
++    endif
++endforeach
+ 
+ bindgen = find_program(
+     'bindgen',
+-- 
+2.56.0
+
