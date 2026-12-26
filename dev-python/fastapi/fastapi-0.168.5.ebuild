@@ -71,7 +71,12 @@ python_test() {
 		# Wants dev-python/multipart _just_ to complain that it's not the right multipart lib.
 		tests/test_multipart_installation.py
 		# scripts/tests use CliRunner.isolated_filesystem() removed in recent typer
-		scripts/tests
+		scripts/tests/
+		# opentelemetry-exporter
+		tests/test_telemetry/
+		tests/test_tutorial/test_opentelemetry/
+		# benchmarks
+		tests/benchmarks/
 	)
 	local EPYTEST_DESELECT=(
 		# Requires investigation - missing ./image.png test file (?)
