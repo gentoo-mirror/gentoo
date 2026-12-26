@@ -1,0 +1,19 @@
+From 7662d836d422f375346dddf858e2cb5f11233c01 Mon Sep 17 00:00:00 2001
+From: James Le Cuirot <chewi@gentoo.org>
+Date: Sat, 26 Dec 2026 13:11:54 +0000
+Subject: [PATCH] Support cross-compiling by copying from correct Cargo output
+ directory
+
+The build is written to an ${CARGO_BUILD_TARGET} subdirectory when
+cross-compiling. This variable is otherwise blank.
+--- a/compile_wrapper.sh
++++ b/compile_wrapper.sh
+@@ -27,4 +27,4 @@ features:
+   dmabuf: $9
+   video: ${10}"
+ env WAYPIPE_VERSION="$version" cargo build --frozen -v --bin waypipe --profile "$1" --manifest-path "$2" --no-default-features --target-dir "$3" --features "$4"
+-cp "$3/$1/waypipe" "$5"
++cp "$3/${CARGO_BUILD_TARGET-}/$1/waypipe" "$5"
+-- 
+2.56.0
+
