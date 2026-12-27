@@ -1,0 +1,15 @@
+BDEPEND=app-arch/unzip
+DEFINED_PHASES=install postinst preinst
+DEPEND=acct-group/android
+DESCRIPTION=Android SDK command-line tools
+EAPI=9
+HOMEPAGE=https://developer.android.com/tools https://developer.android.com/studio#command-tools
+INHERIT=greadme
+KEYWORDS=~amd64
+LICENSE=android
+RDEPEND=acct-group/android dev-util/android-udev-rules >=virtual/jre-17:*
+RESTRICT=bindist mirror strip
+SLOT=0
+SRC_URI=https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip
+_eclasses_=greadme	97db08517f5884d208c65bf80a547e93
+_md5_=25523aaa50a4e2b06d8cffa0dedea133
