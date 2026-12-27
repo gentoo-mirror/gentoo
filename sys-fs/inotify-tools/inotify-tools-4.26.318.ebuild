@@ -40,26 +40,27 @@ src_prepare() {
 src_compile() {
 	cargo_src_compile
 
-	emake headers man $(usev doc)
-}
-
-src_test() {
-	cargo_src_test
-
-	emake {unit,integration}-test
-}
-
-src_install() {
-	local emakeargs=(
-		CARGO_TARGET_DIR="$(cargo_target_dir)"
-		DESTDIR="${D}"
+	INOTIFY_EMAKEARGS=(
+		CARGO=: # handled by cargo_src_compile instead
+		OUT="$(cargo_target_dir)"
 		ENABLE_STATIC=0
 		prefix="${EPREFIX}"/usr
 		libdir="${EPREFIX}"/usr/$(get_libdir)
 		docdir="${EPREFIX}"/usr/share/doc/${PF}
 	)
 
-	emake "${emakeargs[@]}" install $(usev doc install-doc)
+	emake "${INOTIFY_EMAKEARGS[@]}" headers man $(usev doc)
+}
+
+src_test() {
+	cargo_src_test
+
+	emake "${INOTIFY_EMAKEARGS[@]}" {unit,integration}-test
+}
+
+src_install() {
+	emake "${INOTIFY_EMAKEARGS[@]}" DESTDIR="${D}" \
+		install $(usev doc install-doc)
 
 	dodoc AUTHORS ChangeLog README.md
 }

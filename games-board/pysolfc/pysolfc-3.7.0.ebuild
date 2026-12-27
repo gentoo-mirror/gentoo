@@ -5,23 +5,20 @@ EAPI=8
 
 DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 PYTHON_REQ_USE="tk"
 inherit distutils-r1 xdg
 
-MY_PN="PySolFC"
-MY_P="${MY_PN}-${PV}"
-PS_CARD_P="${MY_PN}-Cardsets-3.1"
-PS_CARD_MIN_P="${MY_PN}-Cardsets--Minimal-3.1.0"
+PS_CARD_P="PySolFC-Cardsets-3.1"
+PS_CARD_MIN_P="PySolFC-Cardsets--Minimal-3.1.0"
 
 DESCRIPTION="Exciting collection of more than 1000 solitaire card games"
 HOMEPAGE="https://pysolfc.sourceforge.io/"
 SRC_URI="
-	https://downloads.sourceforge.net/pysolfc/${MY_P}.tar.xz
+	https://downloads.sourceforge.net/pysolfc/${P}.tar.xz
 	extra-cardsets? ( https://downloads.sourceforge.net/pysolfc/${PS_CARD_P}.tar.bz2 )
 	!extra-cardsets? ( https://downloads.sourceforge.net/pysolfc/${PS_CARD_MIN_P}.tar.xz )
 "
-S=${WORKDIR}/${MY_P}
 
 LICENSE="GPL-3+ GPL-2+"
 SLOT="0"
@@ -48,11 +45,11 @@ python_install_all() {
 
 	doman docs/pysol{,fc}.6
 
-	insinto /usr/share/${MY_PN}
+	insinto /usr/share/PySolFC
 	doins -r ../$(usex extra-cardsets ${PS_CARD_P} ${PS_CARD_MIN_P})/.
 
 	# html files are used at runtime, keep at default location
-	dosym -r /usr/share/{${MY_PN},doc/${PF}}/html
+	dosym -r /usr/share/{PySolFC,doc/${PF}}/html
 
 	# russian translation is not currently displaying right?
 	# (please report if works fine for you and this should be reverted)
