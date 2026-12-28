@@ -1,0 +1,13 @@
+BDEPEND=verify-sig? ( >=sec-keys/openpgp-keys-librecast-20261224 ) verify-sig? ( || ( app-alternatives/gpg app-crypt/gnupg[-alternatives(-)] ) >=app-portage/gemato-20.15 )
+DEFINED_PHASES=compile configure install prepare unpack
+DESCRIPTION=RaptorQ, RLNC, and BATS network coding library for Librecast
+EAPI=8
+HOMEPAGE=https://librecast.net/lcrq.html
+INHERIT=flag-o-matic verify-sig
+IUSE=custom-cflags verify-sig
+KEYWORDS=~amd64
+LICENSE=|| ( GPL-2 GPL-3 )
+SLOT=0/1
+SRC_URI=https://librecast.net/downloads/lcrq-0.5.0.tar.xz verify-sig? ( https://librecast.net/downloads/lcrq-0.5.0.tar.asc )
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	verify-sig	f0b3a8c93ad67e5137bbf53281fed014
+_md5_=6af3ceb602d0f91dc4f80f2e4c341001

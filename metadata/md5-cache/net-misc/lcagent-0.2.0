@@ -1,0 +1,15 @@
+BDEPEND=verify-sig? ( >=sec-keys/openpgp-keys-librecast-20261224 ) verify-sig? ( || ( app-alternatives/gpg app-crypt/gnupg[-alternatives(-)] ) >=app-portage/gemato-20.15 )
+DEFINED_PHASES=install unpack
+DEPEND=acct-group/lcagent acct-user/lcagent net-libs/librecast:=[lcrq,sodium]
+DESCRIPTION=Librecast Multicast Agent
+EAPI=8
+HOMEPAGE=https://librecast.net/lcagent.html
+INHERIT=verify-sig
+IUSE=verify-sig
+KEYWORDS=~amd64
+LICENSE=|| ( GPL-2 GPL-3 )
+RDEPEND=acct-group/lcagent acct-user/lcagent net-libs/librecast:=[lcrq,sodium]
+SLOT=0
+SRC_URI=https://librecast.net/downloads/lcagent-0.2.0.tar.xz verify-sig? ( https://librecast.net/downloads/lcagent-0.2.0.tar.asc )
+_eclasses_=eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	verify-sig	f0b3a8c93ad67e5137bbf53281fed014
+_md5_=6b22378a423b855e54c6165f8620acf8

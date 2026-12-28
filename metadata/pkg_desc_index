@@ -188,6 +188,7 @@ acct-group/kube-controller-manager 0-r3: System group: kube-controller-manager
 acct-group/kube-scheduler 0-r3: System group: kube-scheduler
 acct-group/kvm 0-r3: System group: kvm
 acct-group/languagetool 0: Group for Languagetool server
+acct-group/lcagent 0: System group: lcagent
 acct-group/ldap 0-r2: System group: ldap
 acct-group/libreoffice 0-r1: System group: libreoffice
 acct-group/libvirt 0-r3: System group: libvirt
@@ -634,6 +635,7 @@ acct-user/kube-apiserver 0-r3: user for kube-apiserver
 acct-user/kube-controller-manager 0-r3: user for kube-controller-manager
 acct-user/kube-scheduler 0-r3: user for kube-scheduler
 acct-user/languagetool 0: User for Languagetool server
+acct-user/lcagent 0: User for lcagent
 acct-user/ldap 0-r2: A user for ldap
 acct-user/libreoffice 0-r1: A user for the headless LibreOffice server
 acct-user/lidarr 0-r1: User for lidarr
@@ -5659,6 +5661,7 @@ dev-libs/kpublictransport 26.08.3 26.12.0: Library for accessing public transpor
 dev-libs/ktextaddons 2.1.2: Various text handling addons
 dev-libs/kweathercore 26.08.3 26.12.0: Library for retrieval of weather information including forecasts and alerts
 dev-libs/lager 0.1.1-r1 0.1.2: Library to assist value-oriented design
+dev-libs/lcrq 0.5.0: RaptorQ, RLNC, and BATS network coding library for Librecast
 dev-libs/leancrypto 1.7.2-r3 1.8.0 1.9.1-r1 9999: Lean cryptographic library usable for bare-metal environments
 dev-libs/level-zero 1.30.0-r1 1.32.0-r1 1.34.0 1.35.0 1.36.0 1.37.0: oneAPI Level Zero headers, loader and validation layer
 dev-libs/leveldb 1.23-r6: A fast key-value storage library written at Google
@@ -15149,6 +15152,7 @@ net-libs/libqmi 1.32.4-r1 1.36.0 9999: Qualcomm MSM (Mobile Station Modem) Inter
 net-libs/libqrtr-glib 1.2.2 1.4.0: Qualcomm IPC Router protocol helper library
 net-libs/libquotient 0.9.6.1: Qt-based SDK to develop applications for Matrix
 net-libs/libre-graph-api-cpp-qt-client 1.0.4: API for cloud collaboration inspired by the MS Graph API
+net-libs/librecast 0.12.0: IPv6 multicast networking library
 net-libs/librist 0.2.11: Library for Reliable Internet Stream Transport (RIST) protocol
 net-libs/librouteros 1.1.3: Library for accessing MikroTik's RouterOS via its API
 net-libs/librsync 2.3.2 2.3.4: Remote delta-compression library
@@ -15436,6 +15440,8 @@ net-misc/ktls-utils 1.3.0: Kernel TLS helper utilities
 net-misc/l7-filter-userspace 0.12_beta1-r1: Userspace utilities for layer 7 iptables QoS
 net-misc/l7-protocols 2009.05.28-r1: Protocol definitions of l7-filter kernel modules
 net-misc/lambdamoo 1.8.1-r4: networked mud that can be used for different types of collaborative software
+net-misc/lcagent 0.2.0: Librecast Multicast Agent
+net-misc/lcsync 0.4.0: Librecast Multicast File Sync Tool
 net-misc/libteam 1.32-r1 9999: Library and tools set for controlling team network device
 net-misc/linux-eoip 0.5: Linux support for proprietary MIkrotik EoIP protocol
 net-misc/linuxptp 4.2 4.4-r1: The Linux Precision Time Protocol (PTP) implementation
@@ -16835,6 +16841,7 @@ sec-keys/openpgp-keys-libidn 20261103: OpenPGP keys used to sign libidn releases
 sec-keys/openpgp-keys-libjpeg-turbo 20260124: OpenPGP key used by media-libs/libjpeg-turbo
 sec-keys/openpgp-keys-libmicrohttpd 201906 999999: OpenPGP keys used to sign GNU libmicrohttpd releases
 sec-keys/openpgp-keys-libntlm 20260127 20261103: OpenPGP keys used by net-libs/libntlm
+sec-keys/openpgp-keys-librecast 20261224: Librecast releases signing key
 sec-keys/openpgp-keys-libseccomp 20260210 20261103: OpenPGP key used for sys-libs/libseccomp
 sec-keys/openpgp-keys-libssh 20260121: OpenPGP key used by net-libs/libssh
 sec-keys/openpgp-keys-libtasn1 20260210-r1 20261103: OpenPGP keys used by GNU Libtasn1
@@ -18207,7 +18214,7 @@ sys-process/procenv 0.51-r1 0.60 0.60-r1: command-line utility to show process e
 sys-process/procps 4.0.5-r4 4.0.5-r6 4.0.6 4.0.8: Standard informational utilities and process-handling tools
 sys-process/procs 0.14.6-r1 0.14.9: Modern replacement for ps
 sys-process/psinfo 0.12-r1 0.12-r2: Process information and statistics using the kernel /proc interface
-sys-process/psmisc 23.6 23.7: A set of tools that use the proc filesystem
+sys-process/psmisc 23.7: A set of tools that use the proc filesystem
 sys-process/rtirq 20240220 20240905: Modify realtime scheduling policy and priority of IRQ handlers
 sys-process/runit 2.2.0-r2 2.2.0-r3 2.3.1: A UNIX init scheme with service supervision
 sys-process/rust-parallel 1.24.0 1.25.0: Fast command line app to run commands in parallel
