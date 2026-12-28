@@ -4,13 +4,12 @@
 EAPI=8
 
 ECM_HANDBOOK="optional"
-KFMIN=6.16.0
-QTMIN=6.7.2
+QTMIN=6.11.2
 inherit ecm kde.org xdg
 
 DESCRIPTION="Media player with digital TV support by KDE"
 HOMEPAGE="https://apps.kde.org/kaffeine/ https://userbase.kde.org/Kaffeine"
-SRC_URI="https://dev.gentoo.org/~asturm/distfiles/kde/${P}.tar.xz"
+SRC_URI="https://dev.gentoo.org/~asturm/distfiles/kde/${P}.tar.xz" # git master @8dbaf921
 
 LICENSE="GPL-2+ handbook? ( FDL-1.3 )"
 SLOT="0"
@@ -46,6 +45,8 @@ src_configure() {
 	# tools working on $HOME directory for a local git checkout
 	local mycmakeargs=(
 		-DBUILD_TOOLS=OFF
+		-DENABLE_VLC_BACKEND=ON # default upstream
+		-DENABLE_FFMPEG_BACKEND=OFF # default OFF upstream, experimental
 		$(cmake_use_find_package dvb Libdvbv5)
 	)
 
