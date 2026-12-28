@@ -1,5 +1,5 @@
 DEFINED_PHASES=configure prepare
-DEPEND=x11-libs/libX11 x11-libs/fltk:1= x11-misc/xdg-utils sys-devel/gettext
+DEPEND=x11-libs/libX11 x11-libs/fltk:1=[X(+)] x11-misc/xdg-utils sys-devel/gettext
 DESCRIPTION=Transceiver control program for Amateur Radio use
 EAPI=8
 HOMEPAGE=http://www.w1hkj.com/flrig-help/index.html
@@ -7,8 +7,8 @@ INHERIT=flag-o-matic
 IUSE=nls
 KEYWORDS=amd64 x86
 LICENSE=GPL-2
-RDEPEND=x11-libs/libX11 x11-libs/fltk:1= x11-misc/xdg-utils
+RDEPEND=x11-libs/libX11 x11-libs/fltk:1=[X(+)] x11-misc/xdg-utils
 SLOT=0
 SRC_URI=https://downloads.sourceforge.net/fldigi/flrig-2.0.12.tar.gz
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d
-_md5_=44faddfa513d4afe0c0678761e485e8c
+_md5_=ec51b1c0efa5747dacd17b725fb9b401
