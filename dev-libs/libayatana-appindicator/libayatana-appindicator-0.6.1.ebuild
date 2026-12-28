@@ -2,6 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
+
 VALA_USE_DEPEND="vapigen"
 
 inherit cmake vala virtualx
@@ -12,7 +13,7 @@ SRC_URI="https://github.com/AyatanaIndicators/${PN}/archive/${PV}.tar.gz -> ${P}
 
 LICENSE="GPL-3 LGPL-2 LGPL-3"
 SLOT="0"
-KEYWORDS="amd64 arm arm64 ~loong ppc ppc64 ~riscv ~sparc x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
 IUSE="test"
 RESTRICT="!test? ( test )"
 
@@ -20,12 +21,16 @@ RDEPEND="
 	>=dev-libs/glib-2.37:2
 	>=x11-libs/gtk+-3.24:3[introspection]
 	dev-libs/libdbusmenu[gtk3]
-	>=dev-libs/libayatana-indicator-0.8.4
 "
 DEPEND="${RDEPEND}"
 BDEPEND="$(vala_depend)
 	test? ( dev-util/dbus-test-runner )
 "
+
+PATCHES=(
+	# https://github.com/AyatanaIndicators/libayatana-appindicator/pull/9
+	"${FILESDIR}"/${P}-fallback-test.patch
+)
 
 src_prepare() {
 	vala_setup
@@ -46,5 +51,5 @@ src_configure() {
 }
 
 src_test() {
-	virtx cmake_src_test
+	virtx cmake_src_test -j 1
 }

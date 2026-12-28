@@ -2,7 +2,8 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-PYTHON_COMPAT=( python3_{11..14} )
+
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit flag-o-matic meson-multilib python-any-r1 vala
 
@@ -11,7 +12,7 @@ if [[ ${PV} = 9999* ]]; then
 	inherit git-r3
 else
 	SRC_URI="https://github.com/martinpitt/umockdev/releases/download/${PV}/${P}.tar.xz"
-	KEYWORDS="amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
+	KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 fi
 
 DESCRIPTION="Mock hardware devices for creating unit tests"
@@ -42,7 +43,8 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-0.19.7-selinux-automagic.patch
+	# https://github.com/martinpitt/umockdev/issues/295
+	"${FILESDIR}"/${PN}-0.21.0-selinux-automagic.patch
 )
 
 pkg_setup() {
@@ -52,6 +54,10 @@ pkg_setup() {
 src_prepare() {
 	default
 	vala_setup
+
+	# Keep Unix socket paths below Linux's 108-byte sun_path limit
+	# under Portage's TMPDIR, bug #987866
+	sed -i -e 's/umockdev-test\.XXXXXX/XXXXXX/' tests/tmpdir-wrapper || die
 }
 
 multilib_src_configure() {

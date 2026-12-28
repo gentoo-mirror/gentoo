@@ -2,6 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
+
 inherit desktop unpacker
 
 DESCRIPTION="A Boulderdash clone"
@@ -44,7 +45,7 @@ KEYWORDS="~amd64 ~x86"
 RDEPEND="
 	media-libs/libmodplug
 	media-libs/libsdl2[joystick,video]
-	media-libs/sdl2-mixer[mod,mp3,timidity]
+	media-libs/sdl2-mixer[midi,mod,mp3]
 	media-libs/sdl2-net
 	media-libs/sdl2-image[gif]
 	media-libs/smpeg
