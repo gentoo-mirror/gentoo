@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glsa SYSTEM "http://www.gentoo.org/dtd/glsa.dtd">
+<!-- Licensed under CC-BY-SA-4.0 -->
+<glsa id="202612-01">
+    <title>glibc: Multiple Vulnerabilities</title>
+    <synopsis>Multiple vulnerabilities have been found in glibc, the worst of which could allow root privilege escalation.</synopsis>
+    <product type="ebuild">glibc</product>
+    <announced>2026-12-29</announced>
+    <revised count="1">2026-12-29</revised>
+    <bug>923355</bug>
+    <bug>982541</bug>
+    <bug>982698</bug>
+    <bug>983448</bug>
+    <bug>986172</bug>
+    <bug>988550</bug>
+    <access>local and remote</access>
+    <affected>
+        <package name="sys-libs/glibc" auto="yes" arch="*">
+            <unaffected range="ge">2.43-r8</unaffected>
+            <vulnerable range="lt">2.43-r8</vulnerable>
+        </package>
+    </affected>
+    <background>
+        <p>glibc is a package that contains the GNU C library.</p>
+    </background>
+    <description>
+        <p>Multiple vulnerabilities have been discovered in glibc. Please review the CVE identifiers referenced below for details.</p>
+    </description>
+    <impact type="high">
+        <p>Please review the referenced CVE identifiers for details.</p>
+    </impact>
+    <workaround>
+        <p>There is no known workaround at this time.</p>
+    </workaround>
+    <resolution>
+        <p>All glibc users should upgrade to the latest version:</p>
+        
+        <code>
+          # emerge --sync
+          # emerge --ask --oneshot --verbose ">=sys-libs/glibc-2.43-r8"
+        </code>
+    </resolution>
+    <references>
+        <uri link="https://nvd.nist.gov/vuln/detail/CVE-2026-5435">CVE-2026-5435</uri>
+        <uri link="https://nvd.nist.gov/vuln/detail/CVE-2026-6238">CVE-2026-6238</uri>
+        <uri link="https://nvd.nist.gov/vuln/detail/CVE-2026-6368">CVE-2026-6368</uri>
+        <uri link="https://nvd.nist.gov/vuln/detail/CVE-2026-6791">CVE-2026-6791</uri>
+        <uri link="https://nvd.nist.gov/vuln/detail/CVE-2026-8674">CVE-2026-8674</uri>
+        <uri link="https://nvd.nist.gov/vuln/detail/CVE-2026-19499">CVE-2026-19499</uri>
+        <uri link="https://nvd.nist.gov/vuln/detail/CVE-2026-19542">CVE-2026-19542</uri>
+        <uri link="https://nvd.nist.gov/vuln/detail/CVE-2026-77117">CVE-2026-77117</uri>
+        <uri link="https://nvd.nist.gov/vuln/detail/CVE-2026-80489">CVE-2026-80489</uri>
+        <uri link="https://nvd.nist.gov/vuln/detail/CVE-2026-100290">CVE-2026-100290</uri>
+        <uri link="https://nvd.nist.gov/vuln/detail/CVE-2026-115819">CVE-2026-115819</uri>
+        <uri link="https://nvd.nist.gov/vuln/detail/CVE-2026-136270">CVE-2026-136270</uri>
+        <uri link="https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0027;hb=HEAD">GLIBC-SA-2026-0027</uri>
+        <uri link="https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0028;hb=HEAD">GLIBC-SA-2026-0028</uri>
+        <uri link="https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD">GLIBC-SA-2026-0033</uri>
+    </references>
+    <metadata tag="requester" timestamp="2026-12-29T20:33:02.486888Z">sam</metadata>
+    <metadata tag="submitter" timestamp="2026-12-29T20:33:02.500530Z">sam</metadata>
+</glsa>
