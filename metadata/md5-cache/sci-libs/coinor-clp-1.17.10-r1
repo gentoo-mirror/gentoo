@@ -1,10 +1,10 @@
-BDEPEND=virtual/fortran virtual/pkgconfig test? ( sci-libs/coinor-sample ) doc? ( app-text/doxygen media-gfx/graphviz )
+BDEPEND=virtual/fortran virtual/pkgconfig test? ( sci-libs/coinor-sample ) doc? ( app-text/doxygen media-gfx/graphviz ) >=app-portage/elt-patches-20250306
 DEFINED_PHASES=compile configure install prepare test
 DEPEND=sci-libs/coinor-osi:= sci-libs/coinor-utils:= asl? ( sci-libs/coinasl ) glpk? ( sci-mathematics/glpk:= sci-libs/amd ) metis? ( sci-libs/metis ) mumps? ( sci-libs/mumps[mpi?] ) sparse? ( sci-libs/cholmod )
 DESCRIPTION=COIN-OR linear programming solver
 EAPI=8
 HOMEPAGE=https://github.com/coin-or/Clp
-INHERIT=docs toolchain-funcs
+INHERIT=docs libtool toolchain-funcs
 IUSE=asl examples glpk metis mpi mumps sparse static-libs test doc
 KEYWORDS=~amd64 ~loong ~riscv ~x86
 LICENSE=EPL-1.0
@@ -13,5 +13,5 @@ REQUIRED_USE=mpi? ( mumps )
 RESTRICT=!test? ( test )
 SLOT=0/1
 SRC_URI=https://github.com/coin-or/Clp/archive/releases/1.17.10.tar.gz -> coinor-clp-1.17.10.tar.gz
-_eclasses_=docs	006125f2158d2f16904ebd9114336058	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
-_md5_=899bbe5d862e991f9c007492b85dca44
+_eclasses_=docs	006125f2158d2f16904ebd9114336058	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	libtool	6a96cd90e5da8c7c615015479f46f1a4
+_md5_=93b16bb1dcc8bc9cdf8a58cdad512644

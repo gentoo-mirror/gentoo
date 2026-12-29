@@ -1,9 +1,10 @@
-BDEPEND=virtual/fortran virtual/pkgconfig doc? ( app-text/doxygen[dot] ) test? ( sci-libs/coinor-sample )
+BDEPEND=virtual/fortran virtual/pkgconfig doc? ( app-text/doxygen[dot] ) test? ( sci-libs/coinor-sample ) >=app-portage/elt-patches-20250306
 DEFINED_PHASES=compile configure install prepare test
 DEPEND=sci-libs/coinor-clp:= sci-libs/coinor-osi:= sci-libs/coinor-utils:= sci-libs/coinor-vol:=
 DESCRIPTION=COIN-OR cut-generation library
 EAPI=8
 HOMEPAGE=https://projects.coin-or.org/Cgl/
+INHERIT=libtool
 IUSE=doc examples static-libs test
 KEYWORDS=~amd64 ~loong ~riscv ~x86
 LICENSE=EPL-1.0
@@ -11,4 +12,5 @@ RDEPEND=sci-libs/coinor-clp:= sci-libs/coinor-osi:= sci-libs/coinor-utils:= sci-
 RESTRICT=!test? ( test )
 SLOT=0/1
 SRC_URI=https://github.com/coin-or/Cgl/archive/releases/0.60.9.tar.gz -> coinor-cgl-0.60.9.tar.gz
-_md5_=64acb024d310c33016c6db1282cdb2d1
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	libtool	6a96cd90e5da8c7c615015479f46f1a4
+_md5_=5ee9e04b56156c97c1819f04453a1129
