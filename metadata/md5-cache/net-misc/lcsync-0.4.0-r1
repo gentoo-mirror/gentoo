@@ -1,15 +1,16 @@
 BDEPEND=verify-sig? ( >=sec-keys/openpgp-keys-librecast-20261224 ) verify-sig? ( || ( app-alternatives/gpg app-crypt/gnupg[-alternatives(-)] ) >=app-portage/gemato-20.15 )
-DEFINED_PHASES=test unpack
+DEFINED_PHASES=postinst test unpack
 DEPEND=net-libs/librecast:=[lcrq,sodium]
 DESCRIPTION=Librecast Multicast File Sync Tool
 EAPI=8
 HOMEPAGE=https://librecast.net/lcsync.html
-INHERIT=verify-sig
-IUSE=verify-sig
+IDEPEND=filecaps? ( sys-libs/libcap )
+INHERIT=fcaps verify-sig
+IUSE=+filecaps verify-sig
 KEYWORDS=~amd64
 LICENSE=|| ( GPL-2 GPL-3 )
 RDEPEND=net-libs/librecast:=[lcrq,sodium]
 SLOT=0
 SRC_URI=https://librecast.net/downloads/lcsync-0.4.0.tar.xz verify-sig? ( https://librecast.net/downloads/lcsync-0.4.0.tar.asc )
-_eclasses_=eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	verify-sig	f0b3a8c93ad67e5137bbf53281fed014
-_md5_=f264b4292a1149869ae22c71daf9403d
+_eclasses_=fcaps	c94316d02a37fb5cbe79b7d41c729119	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	verify-sig	f0b3a8c93ad67e5137bbf53281fed014
+_md5_=f90703198c036380bdc62daf42d21a0d
