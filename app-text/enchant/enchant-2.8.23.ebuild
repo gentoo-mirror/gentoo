@@ -47,7 +47,7 @@ src_prepare() {
 	#
 	# TODO: Restore this, we can't currently because it relies on
 	# an unmerged binding (locale_from_utf8)
-	# See https://gitlab.gnome.org/GNOME/vala/-/merge_requests/391
+	# See https://gitlab.gnome.org/GNOME/vala/-/merge_requests/481
 	#vala_setup
 	#find . -name '*.vala' -exec touch {} + || die
 

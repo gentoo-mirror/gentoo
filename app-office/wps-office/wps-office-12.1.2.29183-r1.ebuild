@@ -5,8 +5,6 @@ EAPI=8
 
 inherit unpacker xdg
 
-MY_PV="$(ver_cut 4)"
-
 DESCRIPTION="WPS Office is an office productivity suite"
 HOMEPAGE="https://www.wps.com/office/linux"
 SRC_URI="amd64? ( https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/linux/wps-office.deb -> ${P}_amd64.deb )"
@@ -21,48 +19,45 @@ IUSE="systemd"
 RESTRICT="bindist strip mirror" # mirror as explained at bug #547372
 QA_PREBUILT="*"
 
-# Deps got from this (listed in order):
-# rpm -qpR wps-office-10.1.0.5707-1.a21.x86_64.rpm
-# ldd /opt/kingsoft/wps-office/office6/wps
-# ldd /opt/kingsoft/wps-office/office6/wpp
 RDEPEND="
+	app-accessibility/at-spi2-core
 	app-arch/bzip2:0
-	app-arch/lz4
 	app-arch/xz-utils
 	dev-libs/expat
 	dev-libs/glib:2
-	dev-libs/libbsd
-	dev-libs/libffi:0/8
-	dev-libs/libgcrypt:0
-	dev-libs/libgpg-error
-	dev-libs/libpcre:3
-	dev-libs/openssl-compat:1.1.1
+	dev-libs/libltdl
+	dev-libs/nspr
+	dev-libs/wayland
+	media-libs/alsa-lib
 	media-libs/fontconfig:1.0
 	media-libs/freetype:2
-	media-libs/flac:0/10-12
-	media-libs/libogg
-	media-libs/libsndfile
-	media-libs/libvorbis
-	net-libs/libasyncns
+	media-libs/libglvnd[X]
+	media-libs/libva[X]
+	media-libs/mesa[opengl]
 	net-print/cups
-	sys-apps/attr
-	sys-apps/tcp-wrappers
 	sys-apps/util-linux
-	sys-libs/libcap
-	llvm-runtimes/libcxx
+	virtual/libusb:1
 	virtual/zlib:0
-	virtual/glu
-	x11-libs/gtk+:2
+	x11-libs/cairo[glib]
+	x11-libs/gdk-pixbuf:2
+	x11-libs/gtk+:3[X]
 	x11-libs/libICE
 	x11-libs/libSM
 	x11-libs/libX11
-	x11-libs/libXau
-	x11-libs/libxcb
-	x11-libs/libXdmcp
+	x11-libs/libXcomposite
+	x11-libs/libXdamage
 	x11-libs/libXext
+	x11-libs/libXfixes
+	x11-libs/libXrandr
 	x11-libs/libXrender
 	x11-libs/libXtst
+	x11-libs/libXv
+	x11-libs/libdrm
+	x11-libs/libxcb
+	x11-libs/libxkbcommon[X]
+	x11-libs/pango
 	systemd? ( sys-apps/systemd )
+	!systemd? ( sys-apps/dbus )
 "
 BDEPEND="dev-util/patchelf"
 
