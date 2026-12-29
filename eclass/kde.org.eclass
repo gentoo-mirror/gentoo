@@ -223,8 +223,8 @@ _kde.org_live_corrosion_unpack() {
 	# Need to handle every corrosion "project" individually.
 	local path
 	while IFS= read -r -d '' path ; do
-		S="${path%/*}" cargo_live_src_unpack
-	done < <(find "${S}" -type f -iname CMakeLists.txt -print0 | xargs -0 grep -z -Z -l -i corrosion_import_crate; pipestatus || die)
+		cargo_live_src_unpack "${path%/*}/Cargo.toml"
+	done < <(find "${S}" -type f -iname Cargo.toml -print0)
 }
 
 # @FUNCTION: kde.org_src_unpack
