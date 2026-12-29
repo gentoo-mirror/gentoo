@@ -41,6 +41,11 @@ esac
 
 PYTHON_COMPAT=( python3_{12..15} )
 
+# Bump based on upstream release notes
+if ver_test -ge 1.26; then
+	MESON_MIN_VER="1.4"
+fi
+
 inherit meson multilib python-any-r1 toolchain-funcs xdg-utils
 
 # @ECLASS_VARIABLE: GST_PLUGINS_MULTILIB
@@ -70,11 +75,6 @@ case ${GST_PLUGINS_MULTILIB} in
 		die "Value ${GST_PLUGINS_MULTILIB} is not supported"
 		;;
 esac
-
-# Bump based on upstream release notes
-if ver_test -ge 1.26; then
-	BDEPEND=">=dev-build/meson-1.4"
-fi
 
 # @ECLASS_VARIABLE: GST_PLUGINS_ENABLED
 # @DESCRIPTION:
@@ -226,7 +226,7 @@ gstreamer_system_library() {
 : "${GST_TARBALL_SUFFIX:="xz"}"
 
 # Even though xz-utils are in @system, they must still be added to BDEPEND; see
-# https://archives.gentoo.org/gentoo-dev/msg_a0d4833eb314d1be5d5802a3b710e0a4.xml
+# https://public-inbox.gentoo.org/gentoo-dev/201108231512.24910.vapier@gentoo.org/
 if [[ ${GST_TARBALL_SUFFIX} == "xz" ]]; then
 	BDEPEND="${BDEPEND} app-arch/xz-utils"
 fi
@@ -256,6 +256,7 @@ RDEPEND="
 	>=dev-libs/glib-2.64.0:2${_GST_PLUGINS_MULTILIB_USEDEP}
 "
 BDEPEND="
+	${BDEPEND}
 	${PYTHON_DEPS}
 	virtual/pkgconfig
 "
