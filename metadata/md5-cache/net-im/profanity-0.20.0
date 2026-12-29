@@ -1,0 +1,18 @@
+BDEPEND=virtual/pkgconfig >=dev-build/meson-1.2.3 app-alternatives/ninja virtual/pkgconfig
+DEFINED_PHASES=compile configure install postinst postrm preinst setup test
+DEPEND=dev-db/sqlite:3 >=dev-libs/glib-2.80.0:2 >=dev-libs/libstrophe-0.12.3:= net-misc/curl sys-libs/ncurses:=[unicode(+)] sys-libs/readline:= x11-libs/gdk-pixbuf:2 x11-misc/shared-mime-info gpg? ( app-crypt/gpgme:= ) lua? ( lua_single_target_lua5-3? ( dev-lang/lua:5.3 ) lua_single_target_lua5-4? ( dev-lang/lua:5.4 ) ) omemo? ( dev-libs/libgcrypt:= >=net-libs/libomemo-c-0.5.1 ) omemo-qrcode? ( media-gfx/qrencode:= ) otr? ( net-libs/libotr ) spell? ( app-text/enchant:2 ) test? ( dev-util/cmocka )
+DESCRIPTION=A console based XMPP client inspired by Irssi
+EAPI=8
+HOMEPAGE=https://profanity-im.github.io
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=lua-single meson xdg
+IUSE=gpg lua omemo omemo-qrcode otr spell test lua_single_target_lua5-3 lua_single_target_lua5-4
+KEYWORDS=~amd64 ~arm64
+LICENSE=GPL-3+-with-openssl-exception
+RDEPEND=dev-db/sqlite:3 >=dev-libs/glib-2.80.0:2 >=dev-libs/libstrophe-0.12.3:= net-misc/curl sys-libs/ncurses:=[unicode(+)] sys-libs/readline:= x11-libs/gdk-pixbuf:2 x11-misc/shared-mime-info gpg? ( app-crypt/gpgme:= ) lua? ( lua_single_target_lua5-3? ( dev-lang/lua:5.3 ) lua_single_target_lua5-4? ( dev-lang/lua:5.4 ) ) omemo? ( dev-libs/libgcrypt:= >=net-libs/libomemo-c-0.5.1 ) omemo-qrcode? ( media-gfx/qrencode:= ) otr? ( net-libs/libotr ) spell? ( app-text/enchant:2 )
+REQUIRED_USE=lua? ( ^^ ( lua_single_target_lua5-3 lua_single_target_lua5-4 ) ) omemo-qrcode? ( omemo )
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/profanity-im/profanity/releases/download/0.20.0/profanity-0.20.0.tar.xz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	lua-utils	7c89927eda6f21c4c48136247077ab37	lua-single	75fe955a36b18e199213c8739eaebdbb	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	python-utils-r1	cbe123a11188819ffec431de2c5f2d5a	sysroot	4c36abaf94ebd3ab32f8abea9a444121	rust-toolchain	76468983281b0a7fc167ca224f84ecfd	meson	f990f5a3b7a6d0e70ea5571a03a763dd	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	xdg	3ef49a87c52c8b77c476351195dfe575
+_md5_=d794c58bb429a939e40dfb0303a3be4d
