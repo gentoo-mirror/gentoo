@@ -9,7 +9,7 @@ inherit autotools flag-o-matic toolchain-funcs verify-sig
 
 MY_PV="${PV/_/-}"
 MY_P="util-linux-${MY_PV}"
-LOOPAES_P="loop-AES-v3.8g"
+LOOPAES_P="loop-AES-v3.8k"
 
 DESCRIPTION="Loop-AES losetup utility"
 HOMEPAGE="https://www.kernel.org/pub/linux/utils/util-linux/ https://github.com/util-linux/util-linux"
