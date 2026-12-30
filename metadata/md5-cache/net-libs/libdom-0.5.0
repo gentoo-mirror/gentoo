@@ -1,0 +1,17 @@
+BDEPEND=dev-build/netsurf-buildsystem virtual/pkgconfig
+DEFINED_PHASES=compile install test
+DEPEND=dev-libs/libparserutils dev-libs/libwapcaplet net-libs/libhubbub xml? ( expat? ( dev-libs/expat ) !expat? ( dev-libs/libxml2:= ) ) test? ( dev-perl/XML-XPath dev-perl/libxml-perl dev-perl/Switch )
+DESCRIPTION=Implementation of the W3C DOM in C
+EAPI=9
+HOMEPAGE=https://www.netsurf-browser.org/projects/libdom/
+INHERIT=netsurf
+IUSE=expat test xml
+KEYWORDS=~amd64 ~arm ~arm64 ~ppc ~ppc64 ~riscv ~sparc ~x86
+LICENSE=MIT
+RDEPEND=dev-libs/libparserutils dev-libs/libwapcaplet net-libs/libhubbub xml? ( expat? ( dev-libs/expat ) !expat? ( dev-libs/libxml2:= ) )
+REQUIRED_USE=test? ( xml )
+RESTRICT=!test? ( test )
+SLOT=0/0.5.0
+SRC_URI=https://download.netsurf-browser.org/libs/releases/libdom-0.5.0-src.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	netsurf	1c189bd17852647d6454a70626af45eb
+_md5_=fa0c9411c9080d29ad78c3fc73330ac1
