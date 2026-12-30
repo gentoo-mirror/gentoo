@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -18,26 +18,24 @@ S="${WORKDIR}/${MY_P}"
 
 LICENSE="GPL-2"
 SLOT="0"
-KEYWORDS="amd64 arm ~arm64 x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
-RDEPEND="
+DEPEND="
 	virtual/udev
 	virtual/libusb:1
 "
-DEPEND="${RDEPEND}"
+# dev-lang/tcl for usb_modeswitch_wrapper shebang
+RDEPEND="
+	${DEPEND}
+	dev-lang/tcl
+"
 BDEPEND="virtual/pkgconfig"
 
 CONFIG_CHECK="~USB_SERIAL"
 
 PATCHES=(
 	"${FILESDIR}/usb_modeswitch.sh-tmpdir.patch"
-	"${FILESDIR}/c23.patch"
 )
-
-src_prepare() {
-	default
-	sed -i -e '/install.*BIN/s:-s::' Makefile || die
-}
 
 src_compile() {
 	emake CC="$(tc-getCC)"
