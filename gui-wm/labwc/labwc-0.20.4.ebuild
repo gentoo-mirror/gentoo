@@ -48,7 +48,7 @@ BDEPEND="
 	>=dev-libs/wayland-protocols-1.35
 	virtual/pkgconfig
 	nls? ( sys-devel/gettext )
-	test? ( dev-util/cmocka )
+	test? ( >=dev-util/cmocka-2.0 )
 "
 
 src_configure() {
