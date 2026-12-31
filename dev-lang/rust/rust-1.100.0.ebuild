@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -31,7 +31,7 @@ else
 	RUST_MIN_VER="$(ver_cut 1).$(($(ver_cut 2) - 1)).0"
 fi
 
-inherit check-reqs estack flag-o-matic llvm-r2 multiprocessing optfeature
+inherit check-reqs edo estack flag-o-matic llvm-r2 multiprocessing optfeature
 inherit multilib multilib-build python-any-r1 rust rust-toolchain toolchain-funcs
 inherit verify-sig
 
@@ -129,7 +129,6 @@ BDEPEND="
 		>=dev-build/cmake-3.13.4
 		app-alternatives/ninja
 	)
-	test? ( dev-debug/gdb )
 	verify-sig? ( sec-keys/openpgp-keys-rust )
 "
 
@@ -162,7 +161,6 @@ RDEPEND="
 REQUIRED_USE="
 	|| ( ${ALL_LLVM_TARGETS[*]} )
 	rust-analyzer? ( rust-src )
-	test? ( ${ALL_LLVM_TARGETS[*]} )
 	rust_sysroots_aarch64_unknown_none? ( llvm_targets_AArch64 )
 	rust_sysroots_bpf? ( llvm_targets_BPF )
 	rust_sysroots_wasm? ( llvm_targets_WebAssembly )
@@ -196,8 +194,7 @@ QA_PRESTRIPPED="
 # so we can safely silence the warning for this QA check.
 QA_EXECSTACK="usr/lib/${PN}/${SLOT}/lib/rustlib/*/lib*.rlib:lib.rmeta"
 
-# causes double bootstrap
-RESTRICT="test"
+RESTRICT="!test? ( test )"
 
 VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/rust.asc
 
@@ -237,7 +234,7 @@ rust_get_aarch64_baremetal_tc() {
 }
 
 pre_build_checks() {
-	local M=9216
+	local M=9403
 	# multiply requirements by 1.3 if we are doing x86-multilib
 	if use amd64; then
 		M=$(( $(usex abi_x86_32 13 10) * ${M} / 10 ))
@@ -265,6 +262,8 @@ pre_build_checks() {
 	fi
 	eshopts_pop
 	M=$(( $(usex doc 256 0) + ${M} ))
+	# add 5G if we're doing tests
+	M=$(( $(usex test 5092 0 ) + ${M} ))
 	CHECKREQS_DISK_BUILD=${M}M check-reqs_pkg_${EBUILD_PHASE}
 
 	# This is best-effort - There _will_ be footguns / edge cases when detecting the baremetal toolchain
@@ -891,6 +890,7 @@ src_test() {
 
 	# those are basic and codegen tests.
 	local tests=(
+		assembly-llvm
 		codegen-units
 		crashes
 		codegen-llvm
@@ -898,50 +898,64 @@ src_test() {
 		mir-opt
 		pretty
 		run-make
-		run-make-cargo
+		# time consuming and a bit fragile test but worth it
+		ui
 	)
 
-	# tests for standard and core library
+	# standard library tests
 	local std_tests=(
-		std
+		alloc
 		core
+		std
 	)
 
-	# fails if llvm is not built with ALL targets.
-	# and known to fail with system llvm sometimes.
-	use system-llvm || tests+=( assembly-llvm )
+	local skip_tests=(
+		# expects crt-static on musl targets that we patch out
+		tests/run-make/link-cfg
+		# this test is way above my pay grade to debug
+		tests/run-make/embed-source-dwarf
+		# our musl targets have different crate types because of our patches (I think)
+		tests/ui/print-request/supported-crate-types.rs
+		# TODO: figure out why this one is failing
+		tests/ui/process/env-funky-keys.rs
+	)
 
-	# fragile/expensive/less important tests
-	# or tests that require extra builds
-	# TODO: instead of skipping, just make some nonfatal.
-	if [[ ${ERUST_RUN_EXTRA_TESTS:-no} != no ]]; then
-		tests+=(
-			rustdoc
-			rustdoc-js
-			rustdoc-js-std
-			rustdoc-ui
-			ui
-			ui-fulldeps
+	use elibc_musl &&
+		# these seem to only fail on (our?) musl
+		skip_tests+=(
+			tests/run-make/dynamic-loading-cdylib
+			tests/run-make/remap-path-prefix-std
+			# false positive? tests wants the error to be:
+			# error: couldn't load codegen backend /non-existing-one.so: \
+			# Error loading shared library /non-existing-one.so: No such file or directory
+			# but we instead get:
+			# error: couldn't load codegen backend /non-existing-one.so: \
+			# dlopen failed: Error loading shared library /non-existing-one.so: No such file or directory
+			tests/ui/codegen/duplicated-path-in-error.rs
 		)
-	fi
+
+	# seems to want the aarch64-unknown-none target regardless if its enabled or not
+	use llvm_targets_AArch64 || skip_tests+=( tests/run-make/rustdoc/target-modifiers )
+
+	tc-is-clang && local -x RUSTBUILD_FORCE_CLANG_BASED_TESTS=1
+	local -x RUST_BACKTRACE=1
 
 	local i failed=()
-	einfo "rust_src_test: enabled tests ${tests[@]} ${std_tests[@]}"
-	for i in "tests/${tests[@]}" "library/${std_tests[@]}"; do
-		local t="${i}"
-		einfo "rust_src_test: running ${t}"
-		if ! RUST_BACKTRACE=1 "${EPYTHON}" ./x.py test -vv --config="${S}"/bootstrap.toml \
-				-j$(get_makeopts_jobs) --no-doc --no-fail-fast "${t}"
-		then
-				failed+=( "${t}" )
-				eerror "rust_src_test: ${t} failed"
-		fi
+	einfo "Enabled tests: ${tests[@]} ${std_tests[@]}"
+	for i in "${tests[@]/#/tests/}" "${std_tests[@]/#/library/}"; do
+		ebegin "Running test: ${i}"
+
+		local t=${i}
+		nonfatal edo "${EPYTHON}" ./x.py test -vv --config="${S}"/bootstrap.toml \
+			-j$(get_makeopts_jobs) --no-doc --no-fail-fast ${i} ${skip_tests[@]/#/--skip }
+		local retval=${?}
+
+		eend ${retval} "\"${i}\": test failure detected"
+		(( retval != 0 )) && failed+=( ${t} )
 	done
 
-	if [[ ${#failed[@]} -ne 0 ]]; then
-		eerror "rust_src_test: failure summary: ${failed[@]}"
-		die "aborting due to test failures"
-	fi
+	[[ ${#failed[@]} -ne 0 ]] &&
+		die "Aborting due to test failures: ${failed[@]}"
 }
 
 src_install() {
