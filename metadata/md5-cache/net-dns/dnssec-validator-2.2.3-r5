@@ -1,0 +1,16 @@
+BDEPEND=sys-devel/gnuconfig >=app-portage/elt-patches-20250306 || ( >=dev-build/automake-1.20:1.20 >=dev-build/automake-1.19:1.19 ) || ( >=dev-build/autoconf-2.73:2.73 >=dev-build/autoconf-2.72-r1:2.72 ) >=dev-build/libtool-2.4.7-r3
+DEFINED_PHASES=configure install prepare
+DEPEND=>=dev-libs/openssl-1.1.0:0=
+DESCRIPTION=Tools to ease the validation of DNSSEC related technologies
+EAPI=8
+HOMEPAGE=https://www.dnssec-tools.org/
+INHERIT=autotools
+IUSE=dlv +nsec3 static-libs +threads
+KEYWORDS=amd64 arm ~arm64 x86
+LICENSE=BSD
+RDEPEND=>=dev-libs/openssl-1.1.0:0=
+RESTRICT=test
+SLOT=0
+SRC_URI=https://github.com/DNSSEC-Tools/DNSSEC-Tools/archive/dnssec-tools-2.2.3.tar.gz
+_eclasses_=gnuconfig	b4fa4889c6f586d6b069215a86dd9e53	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	libtool	6a96cd90e5da8c7c615015479f46f1a4	autotools	0bc520f407fb0152b3e41189803c83f7
+_md5_=4d274d92eb87ba564974811a3e9de4cd
