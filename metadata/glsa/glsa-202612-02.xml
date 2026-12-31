@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glsa SYSTEM "http://www.gentoo.org/dtd/glsa.dtd">
+<!-- Licensed under CC-BY-SA-4.0 -->
+<glsa id="202612-02">
+    <title>Portage: Remote code execution</title>
+    <synopsis>A vulnerability has been discovered in Portage, allowing remote code execution as root.</synopsis>
+    <product type="ebuild">portage</product>
+    <announced>2026-12-31</announced>
+    <revised count="1">2026-12-31</revised>
+    <bug>989643</bug>
+    <access>remote</access>
+    <affected>
+        <package name="sys-apps/portage" auto="yes" arch="*">
+            <unaffected range="ge">3.0.83-r3</unaffected>
+            <vulnerable range="lt">3.0.83-r3</vulnerable>
+        </package>
+    </affected>
+    <background>
+        <p>Portage is the default Gentoo package management system.</p>
+    </background>
+    <description>
+        <p>A vulnerability has been discovered in Portage. Please review the CVE identifier referenced below for details.</p>
+    </description>
+    <impact type="high">
+        <p>A remote attacker could achieve root command execution with a crafted FETCHCOMMAND_SSH or FETCHCOMMAND_SFTP.</p>
+    </impact>
+    <workaround>
+        <p>There is no known workaround at this time.</p>
+    </workaround>
+    <resolution>
+        <p>All Portage users should upgrade to the latest version:</p>
+        
+        <code>
+          # emerge --sync
+          # emerge --ask --oneshot --verbose ">=sys-apps/portage-3.0.83-r3"
+        </code>
+    </resolution>
+    <references>
+    </references>
+    <metadata tag="requester" timestamp="2026-12-31T00:03:04.890465Z">sam</metadata>
+    <metadata tag="submitter" timestamp="2026-12-31T00:03:04.904952Z">sam</metadata>
+</glsa>
