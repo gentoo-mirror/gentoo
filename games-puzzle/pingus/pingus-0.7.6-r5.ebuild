@@ -1,9 +1,9 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit desktop flag-o-matic python-any-r1 scons-utils toolchain-funcs xdg
 
 DESCRIPTION="Free Lemmings clone"
@@ -38,6 +38,7 @@ PATCHES=(
 	"${FILESDIR}"/${P}-ar-detection.patch
 	"${FILESDIR}"/${P}-gcc15.patch
 	"${FILESDIR}"/${P}-clang-pointers.patch
+	"${FILESDIR}"/${P}-gcc17.patch
 )
 
 src_compile() {
