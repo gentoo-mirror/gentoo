@@ -1,9 +1,9 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit cmake desktop flag-o-matic python-any-r1 toolchain-funcs xdg verify-sig virtualx
 
 DESCRIPTION="3D photo-realistic skies in real time"
@@ -37,8 +37,8 @@ SRC_URI="
 
 LICENSE="GPL-2+ SGI-B-2.0"
 SLOT="0"
-KEYWORDS="amd64 ~riscv ~x86"
-IUSE="debug deep-sky doc +gui gps +lens-distortion libcxx media nls +scripting +show-my-sky stars telescope test webengine +xlsx"
+KEYWORDS="~amd64 ~riscv ~x86"
+IUSE="debug deep-sky doc exif +gui gps +lens-distortion libcxx media nls +scripting +show-my-sky stars telescope test webengine +xlsx"
 RESTRICT="!test? ( test )"
 
 # Python interpreter is used while building RemoteControl plugin
@@ -61,6 +61,7 @@ RDEPEND="
 	>=sci-astronomy/calcmysky-0.3.5:=
 	virtual/opengl
 	virtual/zlib:=
+	exif? ( media-gfx/exiv2:= )
 	gps? (
 		dev-qt/qtserialport:6
 		sci-geosciences/gpsd:=[cxx]
@@ -86,10 +87,6 @@ DEPEND="${RDEPEND}
 "
 
 VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/stellarium.asc
-
-PATCHES=(
-	"${FILESDIR}"/stellarium-26.2-link-error.patch
-)
 
 pkg_setup() {
 	if tc-is-clang && ! use libcxx && [[ $(tc-get-cxx-stdlib) == libc++ ]]; then
@@ -120,6 +117,7 @@ src_configure() {
 		-DCPM_LOCAL_PACKAGES_ONLY=yes
 		-DUSE_BUNDLED_QTCOMPRESS=no
 		-DENABLE_CCACHE=no
+		-DENABLE_EXIV2=$(usex exif)
 		-DENABLE_GPS="$(usex gps)"
 		-DENABLE_MEDIA="$(usex media)"
 		-DENABLE_NLS="$(usex nls)"

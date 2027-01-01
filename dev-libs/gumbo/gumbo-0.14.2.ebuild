@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -11,7 +11,7 @@ inherit meson distutils-r1
 
 DESCRIPTION="The HTML5 parsing algorithm implemented as a pure C99 library"
 HOMEPAGE="https://codeberg.org/gumbo-parser/gumbo-parser"
-SRC_URI="https://codeberg.org/grisha/gumbo-parser/archive/${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://codeberg.org/gumbo-parser/gumbo-parser/archive/${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/gumbo-parser"
 
 LICENSE="Apache-2.0"
