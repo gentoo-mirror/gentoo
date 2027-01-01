@@ -1,12 +1,12 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 WX_GTK_VER="3.2-gtk3"
 
-inherit cmake desktop prefix python-any-r1 wxwidgets xdg
+inherit cmake prefix python-any-r1 wxwidgets xdg
 
 DESCRIPTION="Online multiplayer free software engine for DOOM"
 HOMEPAGE="https://odamex.net/"
@@ -27,6 +27,7 @@ RDEPEND="
 	dev-libs/jsoncpp:=
 	client? (
 		dev-cpp/cpptrace
+		dev-libs/libfmt:=
 		media-libs/libpng:0=
 		media-libs/libsdl2[joystick,sound,video]
 		media-libs/sdl2-mixer
@@ -39,6 +40,7 @@ RDEPEND="
 		x11-libs/wxGTK:${WX_GTK_VER}=[curl]
 	)
 	server? (
+		dev-libs/libfmt:=
 		virtual/zlib:=
 		upnp? ( net-libs/miniupnpc:= )
 	)
@@ -48,6 +50,7 @@ DEPEND="
 	test? (
 		dev-cpp/cpptrace
 		dev-cpp/gtest
+		dev-libs/libfmt
 		net-misc/curl
 		virtual/zlib
 	)
@@ -55,6 +58,11 @@ DEPEND="
 BDEPEND="
 	${PYTHON_DEPS}
 "
+
+PATCHES=(
+	"${FILESDIR}"/${PN}-cmake-min.patch
+	"${FILESDIR}"/${PN}-system-fmt.patch
+)
 
 src_prepare() {
 	# All this is unneeded and includes old CMake declarations.
@@ -85,24 +93,6 @@ src_configure() {
 	)
 
 	cmake_src_configure
-}
-
-src_install() {
-	if use client ; then
-		for size in 96 128 256 512; do
-			newicon -s ${size} "${S}/media/icon_${PN}_${size}.png" "${PN}.png"
-		done
-		make_desktop_entry "${PN}" "Odamex"
-
-		if use odalaunch ; then
-			for size in 96 128 256 512; do
-				newicon -s ${size} "${S}/media/icon_odalaunch_${size}.png" "odalaunch.png"
-			done
-			make_desktop_entry odalaunch "Odamex Launcher" odalaunch
-		fi
-	fi
-
-	cmake_src_install
 }
 
 src_test() {
