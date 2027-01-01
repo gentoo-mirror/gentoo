@@ -1,0 +1,13 @@
+DEFINED_PHASES=configure prepare
+DEPEND=>=dev-lang/execline-2.10.0.0:= >=dev-libs/skalibs-2.16.0.0:= >=sys-apps/s6-2.15.1.1:=[execline] >=sys-apps/s6-rc-0.8.0.0:= >=sys-apps/s6-linux-init-1.2.0.2:=
+DESCRIPTION=Frontend to the s6 init system
+EAPI=9
+HOMEPAGE=https://skarnet.org/software/s6-frontend/
+INHERIT=toolchain-funcs
+KEYWORDS=~amd64
+LICENSE=ISC
+RDEPEND=>=dev-lang/execline-2.10.0.0:= >=dev-libs/skalibs-2.16.0.0:= >=sys-apps/s6-2.15.1.1:=[execline] >=sys-apps/s6-rc-0.8.0.0:=
+SLOT=0
+SRC_URI=https://www.skarnet.org/software/s6-frontend/s6-frontend-0.2.0.0.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
+_md5_=e7e994c0a640832744ca4620282f2cec
