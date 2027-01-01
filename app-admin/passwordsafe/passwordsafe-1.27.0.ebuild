@@ -1,4 +1,4 @@
-# Copyright 2021-2025 Gentoo Authors
+# Copyright 2021-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -39,7 +39,7 @@ BDEPEND="
 	virtual/pkgconfig
 	test? ( dev-cpp/gtest )"
 
-PATCHES=( "${FILESDIR}/passwordsafe-1.20.0-CMake.patch" )
+PATCHES=( "${FILESDIR}/${PN}-1.26.1-CMake.patch" )
 
 src_configure() {
 	setup-wxwidgets
