@@ -1,4 +1,4 @@
-# Copyright 2021-2025 Gentoo Authors
+# Copyright 2021-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -11,12 +11,12 @@ SRC_URI="https://git.tvdr.de/?p=vdr.git;a=snapshot;h=refs/tags/${PV};sf=tbz2 -> 
 	menuorg? ( https://github.com/vdr-projects/vdr-plugin-menuorg/raw/master/vdr-patch/vdr-menuorg-2.3.x.diff )
 	naludump? ( https://md11.it.cx/download/${PN}/${P}_naludump.patch )
 	permashift? ( https://md11.it.cx/download/${PN}/${P}_patch-for-permashift.patch )
-	ttxtsubs? ( https://md11.it.cx/download/${PN}/${P}_ttxtsubs_v2.patch )"
+	pinplugin? ( https://md11.it.cx/download/${PN}/${P}_pinplugin.patch )"
 
 LICENSE="GPL-2+"
-SLOT="0/9" # config.h: APIVERSION "9"
-KEYWORDS="amd64 ~arm ~arm64 ~ppc x86"
-IUSE="bidi debug demoplugins keyboard menuorg naludump permashift pinplugin systemd ttxtsubs verbose"
+SLOT="0/14" # config.h: APIVERSION "14"
+KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~x86"
+IUSE="bidi debug demoplugins keyboard menuorg naludump permashift pinplugin systemd verbose"
 
 COMMON_DEPEND="
 	acct-group/vdr
@@ -122,8 +122,7 @@ src_prepare() {
 
 	use naludump && eapply "${DISTDIR}/${P}_naludump.patch"
 	use permashift && eapply "${DISTDIR}/${P}_patch-for-permashift.patch"
-	use pinplugin && eapply "${FILESDIR}/${PN}-2.7.4_pinplugin.patch"
-	use ttxtsubs && eapply "${DISTDIR}/${P}_ttxtsubs_v2.patch"
+	use pinplugin && eapply "${DISTDIR}/${P}_pinplugin.patch"
 	use menuorg && eapply "${DISTDIR}/vdr-menuorg-2.3.x.diff"
 
 	add_cap CAP_UTF8 \

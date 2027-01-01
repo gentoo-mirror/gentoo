@@ -10,11 +10,11 @@ GENTOO_PATCH="${P}-gentoo.patch"
 DESCRIPTION="Tool to locally check for signs of a rootkit"
 HOMEPAGE="https://www.chkrootkit.org/"
 SRC_URI="ftp://ftp.chkrootkit.org/pub/seg/pac/${P}.tar.gz
-	https://md11.it.cx/download/${PN}/${GENTOO_PATCH}.bz2"
+	https://md11.it.cx/download/${PN}/${P}-shellscr.patch.bz2"
 
 LICENSE="BSD-2"
 SLOT="0"
-KEYWORDS="~alpha amd64 arm ~hppa ~mips ppc ppc64 ~s390 ~sparc x86"
+KEYWORDS="~alpha ~amd64 ~arm ~hppa ~mips ~ppc ~ppc64 ~s390 ~sparc ~x86"
 IUSE="+cron selinux"
 
 RDEPEND="
@@ -23,25 +23,24 @@ RDEPEND="
 "
 
 PATCHES=(
-	"${WORKDIR}/${P}-gentoo.patch"
-	"${FILESDIR}/${PN}-0.55-fcntl_h.patch"
-	"${FILESDIR}/${PN}-0.55-limits_h.patch"
-	"${FILESDIR}/${PN}-0.58b-fix_c23.patch"
+	"${WORKDIR}/${P}-shellscr.patch"
+	"${FILESDIR}/${P}-logdirs.patch"
+	"${FILESDIR}/${P}-makefile.patch"
+	"${FILESDIR}/${P}-headers.patch"
+	"${FILESDIR}/${P}-c-sources.patch"
 )
 
 src_prepare() {
 	default
-
-	sed -e 's:/var/adm/:/var/log/:g' \
-		-i chklastlog.c || die
+	emake clean
 }
 
 src_compile() {
-	emake CC="$(tc-getCC)" STRIP=/bin/true sense
+	emake CC="$(tc-getCC)" STRIP=/usr/bin/true sense
 }
 
 src_install() {
-	dosbin chkdirs chklastlog chkproc chkrootkit chkwtmp chkutmp ifpromisc strings-static
+	dosbin check_wtmpx chkdirs chklastlog chkproc chkrootkit chkutmp chkwtmp ifpromisc strings-static
 	dodoc ACKNOWLEDGMENTS README*
 
 	if use cron ; then
