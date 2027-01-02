@@ -23,11 +23,13 @@ RESTRICT="!test? ( test )"
 # compatibility. We could use C++11, but upstream is concerned about using a
 # completely different protobuf version on a multiplayer-focused engine.
 
+LIBFMT=">=dev-libs/libfmt-12.1:="
+
 RDEPEND="
 	dev-libs/jsoncpp:=
 	client? (
+		${LIBFMT}
 		dev-cpp/cpptrace
-		dev-libs/libfmt:=
 		media-libs/libpng:0=
 		media-libs/libsdl2[joystick,sound,video]
 		media-libs/sdl2-mixer
@@ -40,7 +42,7 @@ RDEPEND="
 		x11-libs/wxGTK:${WX_GTK_VER}=[curl]
 	)
 	server? (
-		dev-libs/libfmt:=
+		${LIBFMT}
 		virtual/zlib:=
 		upnp? ( net-libs/miniupnpc:= )
 	)
@@ -48,9 +50,9 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	test? (
+		${LIBFMT%:=}
 		dev-cpp/cpptrace
 		dev-cpp/gtest
-		dev-libs/libfmt
 		net-misc/curl
 		virtual/zlib
 	)
