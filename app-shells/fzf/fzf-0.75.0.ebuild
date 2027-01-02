@@ -1,4 +1,4 @@
-# Copyright 2019-2026 Gentoo Authors
+# Copyright 2019-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=9
@@ -17,7 +17,7 @@ LICENSE="MIT BSD-with-disclosure"
 # Dependent licenses
 LICENSE+=" BSD MIT"
 SLOT="0"
-KEYWORDS="~amd64 ~arm ~arm64 ~ppc64 ~riscv ~x86"
+KEYWORDS="amd64 ~arm ~arm64 ~ppc64 ~riscv ~x86"
 
 src_compile() {
 	local go_ldflags=(
