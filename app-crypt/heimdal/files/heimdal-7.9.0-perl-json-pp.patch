@@ -1,0 +1,38 @@
+Backport of upstream commits:
+https://github.com/heimdal/heimdal/commit/f62e2f278437ff6c03d2d09bd628381c795bba78
+https://github.com/heimdal/heimdal/commit/13d3bcf1d0827d5b560be335ad3173ce1c3b0f77
+
+--- a/cf/make-proto.pl
++++ b/cf/make-proto.pl
+@@ -4,7 +4,6 @@
+ use Getopt::Std;
+ use File::Compare;
+ 
+-use JSON;
+ 
+ my $comment = 0;
+ my $doxygen = 0;
+@@ -67,10 +66,12 @@
+ }
+ 
+ if($opt_x) {
++    require JSON::PP;
++
+     my $EXP;
+     local $/;
+     open(EXP, '<', $opt_x) || die "open ${opt_x}";
+-    my $obj = JSON->new->utf8->decode(<EXP>);
++    my $obj = JSON::PP->new->utf8->decode(<EXP>);
+     close $EXP;
+ 
+     foreach my $x (keys %$obj) {
+--- a/configure.ac
++++ b/configure.ac
+@@ -55,7 +55,6 @@
+     AC_KRB_PROG_PERL
+     AC_KRB_PERL_MOD(Getopt::Std)
+     AC_KRB_PERL_MOD(File::Compare)
+-    AC_KRB_PERL_MOD(JSON)
+ fi
+ 
+ dnl AC_KRB_PROG_YACC

@@ -1,0 +1,13 @@
+https://github.com/heimdal/heimdal/issues/1481
+
+--- a/doc/Makefile.am
++++ b/doc/Makefile.am
+@@ -10,6 +10,8 @@ TEXI2DVI = true # ARGH, make distcheck can't be disabled to not build dvifiles
+ 
+ info_TEXINFOS = heimdal.texi hx509.texi
+ 
++BUILT_SOURCES = vars.texi
++
+ dxy_subst = sed -e 's,[@]srcdir[@],$(srcdir),g' \
+ 	-e 's,[@]objdir[@],.,g' \
+ 	-e 's,[@]PACKAGE_VERSION[@],$(PACKAGE_VERSION),g'
