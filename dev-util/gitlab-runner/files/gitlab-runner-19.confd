@@ -1,0 +1,16 @@
+# config file for /etc/init.d/gitlab-runner
+
+# Run /usr/bin/gitlab-runner run -h to see available options.
+# --config, --user and --working-directory are set by the
+# service script, so do not add them here.
+# RUNNER_OPTS=""
+
+# By default, the runner is started as root and executes the jobs of the
+# shell executor as the gitlab-runner user. Uncomment this to run the
+# runner itself unprivileged. The user needs read access to
+# /etc/gitlab-runner/config.toml, and hence to /etc/gitlab-runner.
+# command_user="gitlab-runner"
+
+# On stop, the runner waits for running jobs after SIGQUIT and aborts them
+# after SIGTERM. Increase the first timeout to give jobs more time.
+# retry="QUIT/60/TERM/60"
