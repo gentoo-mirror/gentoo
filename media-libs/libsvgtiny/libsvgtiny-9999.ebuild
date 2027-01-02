@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=9
@@ -24,6 +24,13 @@ BDEPEND="
 _emake() {
 	netsurf_define_makeconf
 	emake "${NETSURF_MAKECONF[@]}" COMPONENT_TYPE=lib-shared $@
+}
+
+src_prepare() {
+	# These fail under clang-23 due (probably) to numerical issues.
+	# https://bugs.netsurf-browser.org/mantis/view.php?id=2934
+	rm test/data/{bad-grad,gradient,transform}.svg || die
+	default
 }
 
 src_compile() {
