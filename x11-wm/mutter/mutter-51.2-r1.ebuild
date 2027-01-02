@@ -64,7 +64,7 @@ RDEPEND="
 
 	devkit? (
 		>=gui-libs/gtk-4.14.0:4
-		gui-libs/libadwaita
+		gui-libs/libadwaita:1
 	)
 	gnome? ( gnome-base/gnome-desktop:4= )
 
