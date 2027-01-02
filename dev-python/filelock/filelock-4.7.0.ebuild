@@ -37,4 +37,6 @@ EPYTEST_DESELECT=(
 	'tests/identity/test_process.py::test_owner_is_stale_dead_owner_by_start_token_reclaimed[another-boot]'
 	# sandbox issues while arch testing
 	tests/identity/test_process.py::test_owner_is_stale_task_name_shaped_like_a_namespace_line_reclaimed
+	# expects tests being run in /tmp
+	tests/sqlite/test_connection.py::test_read_write_lock_checks_owner_of_reused_probe
 )
