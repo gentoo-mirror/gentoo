@@ -1,13 +1,14 @@
 BDEPEND=virtual/pkgconfig >=dev-vcs/git-1.8.2.1[curl]
-DEFINED_PHASES=compile install unpack
-DEPEND=>=media-libs/jg-2.0.0 media-libs/speexdsp
-DESCRIPTION=Jolly Good SG-1000, SMS, and Game Gear Emulator
+DEFINED_PHASES=compile configure install unpack
+DEPEND=>=media-libs/jg-2.0.0 media-libs/speexdsp chdr? ( media-libs/libchdr:= )
+DESCRIPTION=Jolly Good Sega Game Systems Emulator
 EAPI=8
 HOMEPAGE=https://gitlab.com/jgemu/cega
 INHERIT=toolchain-funcs git-r3
-LICENSE=BSD MIT MPL-2.0 ZLIB
+IUSE=chdr
+LICENSE=BSD MIT ZLIB
 PROPERTIES=live
-RDEPEND=>=media-libs/jg-2.0.0 media-libs/speexdsp games-emulation/jgrf
+RDEPEND=>=media-libs/jg-2.0.0 media-libs/speexdsp chdr? ( media-libs/libchdr:= ) games-emulation/jgrf
 SLOT=1
 _eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	git-r3	989af4eb6ad3debdfcccb7cdedf6fd39
-_md5_=5ba3224454145fd27651ff123445c1ac
+_md5_=17fab588def5f6a885dfe206e94ccace

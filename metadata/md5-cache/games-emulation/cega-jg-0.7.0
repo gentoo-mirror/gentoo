@@ -1,0 +1,15 @@
+BDEPEND=virtual/pkgconfig
+DEFINED_PHASES=compile configure install
+DEPEND=>=media-libs/jg-2.0.0 media-libs/speexdsp chdr? ( media-libs/libchdr:= )
+DESCRIPTION=Jolly Good Sega Game Systems Emulator
+EAPI=8
+HOMEPAGE=https://gitlab.com/jgemu/cega
+INHERIT=toolchain-funcs
+IUSE=chdr
+KEYWORDS=~amd64 ~arm ~arm64 ~ppc ~ppc64 ~x86
+LICENSE=BSD MIT ZLIB
+RDEPEND=>=media-libs/jg-2.0.0 media-libs/speexdsp chdr? ( media-libs/libchdr:= ) games-emulation/jgrf
+SLOT=1
+SRC_URI=https://gitlab.com/jgemu/cega/-/archive/0.7.0/cega-0.7.0.tar.bz2
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
+_md5_=17fab588def5f6a885dfe206e94ccace
