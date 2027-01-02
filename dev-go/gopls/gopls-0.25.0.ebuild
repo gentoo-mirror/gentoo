@@ -1,4 +1,4 @@
-# Copyright 2022-2026 Gentoo Authors
+# Copyright 2022-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=9
@@ -15,7 +15,7 @@ LICENSE="BSD"
 # Dependent licenses
 LICENSE+=" Apache-2.0 BSD MIT"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64 ~x86"
+KEYWORDS="amd64 ~arm64 ~x86"
 
 BDEPEND=">=dev-lang/go-1.27.0"
 

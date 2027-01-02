@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -79,6 +79,10 @@ BDEPEND+="
 	lua? ( ${LUA_DEPS} )
 	nls? ( sys-devel/gettext )
 "
+
+PATCHES=(
+	"${FILESDIR}/${PN}-8.3.1-fix-CVE-2026-160591.patch"
+)
 
 # platform-specific checks (bug #898450 #898452):
 # - acl()     -- Solaris
