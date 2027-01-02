@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -14,8 +14,8 @@ HOMEPAGE="https://simdutf.github.io/simdutf/"
 SRC_URI="https://github.com/${PN}/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="|| ( Apache-2.0 MIT )"
-SLOT="0/37"
-KEYWORDS="amd64 arm arm64 ~loong ppc ppc64 ~riscv ~sparc x86"
+SLOT="0/41"
+KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
 
 IUSE=" test"
 RESTRICT="!test? ( test )"
@@ -39,6 +39,7 @@ src_configure() {
 		-DSIMDUTF_FAST_TESTS=$(usex test)
 		-DSIMDUTF_TESTS=$(usex test)
 		-DSIMDUTF_TOOL_TESTS=$(usex test)
+		-DSIMDUTF_BENCHMARKS=OFF
 	)
 
 	cmake_src_configure
