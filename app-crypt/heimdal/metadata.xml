@@ -6,15 +6,11 @@
 		<name>Kerberos</name>
 	</maintainer>
 	<use>
-		<flag name="otp">
-		Adds support for one-time passwords
-	</flag>
-		<flag name="hdb-ldap">
-		Adds support for LDAP as a database backend
-	</flag>
-		<flag name="lmdb">
-		Add support for using <pkg>dev-db/lmdb</pkg> for lookup tables
-	</flag>
+		<flag name="hdb-ldap">Adds support for LDAP as a database backend</flag>
+		<flag name="http">Build HTTP-based administration and certificate issuance services (httpkadmind, bx509d) using <pkg>net-libs/libmicrohttpd</pkg></flag>
+		<flag name="keyutils">Enable Linux kernel keyring credential cache support via <pkg>sys-apps/keyutils</pkg></flag>
+		<flag name="lmdb">Add support for using <pkg>dev-db/lmdb</pkg> for lookup tables</flag>
+		<flag name="otp">Adds support for one-time passwords</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">heimdal/heimdal</remote-id>

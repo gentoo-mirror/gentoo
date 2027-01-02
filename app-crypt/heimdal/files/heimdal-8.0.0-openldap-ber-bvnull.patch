@@ -1,0 +1,14 @@
+BER_BVNULL is an internal OpenLDAP macro not exposed in public <lber.h>/<ldap.h>.
+Use a standard struct berval initializer instead so building with OpenLDAP succeeds.
+
+--- a/kdc/altsecid_gss_preauth_authorizer.c
++++ b/kdc/altsecid_gss_preauth_authorizer.c
+@@ -287,7 +287,7 @@
+     const char *mech_type_str, *p, *escaped_name_str;
+     char *filter = NULL;
+     gss_buffer_desc initiator_name_buf = GSS_C_EMPTY_BUFFER;
+-    struct berval name, escaped_name = BER_BVNULL;
++    struct berval name, escaped_name = { 0, NULL };
+     LDAPMessage *m = NULL, *m0;
+     char *basedn = NULL;
+     int lret, aret;
