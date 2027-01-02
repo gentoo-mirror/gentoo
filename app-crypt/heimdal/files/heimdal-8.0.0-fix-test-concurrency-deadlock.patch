@@ -1,0 +1,37 @@
+Fix pthread mutex/condition variable deadlock in lib/hdb/test_concurrency.c:
+1. Reset ts.writer_go = 0 after waiting for threaded_reader startup, otherwise
+   the first readers_turn() returns immediately without waiting for the reader
+   and races ahead to deadlock in pthread_join() while the reader waits on rcv
+   (reliably triggered on fast filesystems such as tmpfs).
+2. Lock s->lock before mutating s->writer_go and signalling s->wcv in
+   threaded_reader(), including before the final unlock (which previously
+   unlocked an already-unlocked mutex).
+
+--- a/lib/hdb/test_concurrency.c
++++ b/lib/hdb/test_concurrency.c
+@@ -105,8 +105,8 @@
+ 
+     /* Tell the writer to go ahead and write */
+     printf("Reader thread iterated one entry; telling writer to write more\n");
+-    s->writer_go = 1;
+     (void) pthread_mutex_lock(&s->lock);
++    s->writer_go = 1;
+     (void) pthread_cond_signal(&s->wcv);
+ 
+     /* Wait for the writer to have written one more entry to the HDB */
+@@ -138,6 +138,7 @@
+ 
+     /* Tell the writer we're done */
+     printf("Reader thread telling writer to go\n");
++    (void) pthread_mutex_lock(&s->lock);
+     s->writer_go = 1;
+     (void) pthread_cond_signal(&s->wcv);
+     (void) pthread_mutex_unlock(&s->lock);
+@@ -362,6 +363,7 @@
+         /* Wait for reader */
+         while (!ts.writer_go)
+             (void) pthread_cond_wait(&ts.wcv, &ts.lock);
++        ts.writer_go = 0;
+         (void) pthread_mutex_unlock(&ts.lock);
+     } else {
+         printf("Starting reader process\n");

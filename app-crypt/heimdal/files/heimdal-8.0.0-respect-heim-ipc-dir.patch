@@ -1,0 +1,75 @@
+--- a/tests/kdc/check-bx509.in
++++ b/tests/kdc/check-bx509.in
+@@ -76,7 +76,10 @@
+ klist="${klist} --hidden -v -c $cache"
+ kgetcred="${kgetcred} -c $cache"
+ kdestroy="${kdestroy} -c $cache ${afs_no_unlog}"
+-test_csr_authorizer="$test_csr_authorizer -A $objdir/authz_dir -S $objdir"
++HEIM_IPC_DIR="${HEIM_IPC_DIR:-$objdir}"
++export HEIM_IPC_DIR
++
++test_csr_authorizer="$test_csr_authorizer -A $objdir/authz_dir -S $HEIM_IPC_DIR"
+ kx509="${kx509} -c $cache"
+ 
+ KRB5_CONFIG="${objdir}/krb5-bx509.conf"
+@@ -85,9 +88,6 @@
+ HEIM_PIDFILE_DIR="${objdir}/"
+ export HEIM_PIDFILE_DIR
+ 
+-HEIM_IPC_DIR=$objdir
+-export HEIM_IPC_DIR
+-
+ rsa=yes
+ pkinit=no
+ if ${hxtool} info | grep 'rsa: hx509 null RSA' > /dev/null ; then
+--- a/tests/kdc/check-cc.in
++++ b/tests/kdc/check-cc.in
+@@ -84,13 +84,13 @@
+ ${kdc} --detach --testing || { echo "kdc failed to start"; cat messages.log; exit 1; }
+ kdcpid=`getpid kdc`
+ 
++HEIM_IPC_DIR="${HEIM_IPC_DIR:-${objdir}}"
++export HEIM_IPC_DIR
++
+ echo Starting kcm ; > messages.log
+-${kcm} -s ${objdir} --detach || { echo "kcm failed to start"; cat messages.log; exit 1; }
++${kcm} -s ${HEIM_IPC_DIR} --detach || { echo "kcm failed to start"; cat messages.log; exit 1; }
+ kcmpid=`getpid kcm`
+ 
+-HEIM_IPC_DIR=${objdir}
+-export HEIM_IPC_DIR
+-
+ cleanup() {
+     echo signal killing kdc
+     kill -9 ${kdcpid}
+--- a/tests/kdc/check-httpkadmind.in
++++ b/tests/kdc/check-httpkadmind.in
+@@ -99,7 +99,7 @@
+ export KRB5CCNAME
+ HEIM_PIDFILE_DIR=$objdir
+ export HEIM_PIDFILE_DIR
+-HEIM_IPC_DIR=$objdir
++HEIM_IPC_DIR="${HEIM_IPC_DIR:-$objdir}"
+ export HEIM_IPC_DIR
+ 
+ rm -f current-db*
+@@ -305,7 +305,7 @@
+     { echo "failed to setup kimpersonate credentials"; exit 2; }
+ 
+ echo "Starting test_csr_authorizer"
+-${test_csr_authorizer} -A $objdir/authz_dir -S $objdir --server --daemon ||
++${test_csr_authorizer} -A $objdir/authz_dir -S $HEIM_IPC_DIR --server --daemon ||
+     { echo "test_csr_authorizer failed to start"; exit 2; }
+ test_csr_authorizer_pid=`getpid test_csr_authorizer`
+ ec=0
+--- a/tests/kdc/check-pkinit.in
++++ b/tests/kdc/check-pkinit.in
+@@ -66,7 +66,7 @@
+ export KRB5_CONFIG
+ HEIM_PIDFILE_DIR=$objdir
+ export HEIM_PIDFILE_DIR
+-HEIM_IPC_DIR=$objdir
++HEIM_IPC_DIR="${HEIM_IPC_DIR:-$objdir}"
+ export HEIM_IPC_DIR
+ 
+ 

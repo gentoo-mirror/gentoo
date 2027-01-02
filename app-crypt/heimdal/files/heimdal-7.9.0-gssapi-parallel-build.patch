@@ -1,0 +1,28 @@
+https://bugs.gentoo.org/936277
+https://github.com/heimdal/heimdal/issues/1483
+https://github.com/heimdal/heimdal/commit/c6ff2497fc717aa3cb026cb108f8a0429067ace2
+
+--- a/lib/gssapi/Makefile.am
++++ b/lib/gssapi/Makefile.am
+@@ -207,8 +207,6 @@ dist_libgssapi_la_SOURCES  = \
+ 	$(spnegosrc)
+ 
+ nodist_libgssapi_la_SOURCES  = \
+-	gkrb5_err.c \
+-	gkrb5_err.h \
+ 	$(BUILT_SOURCES)
+ 
+ libgssapi_la_DEPENDENCIES = version-script.map
+@@ -269,7 +267,11 @@ $(test_context_OBJECTS): $(BUILTHEADERS)
+ 
+ $(libgssapi_la_OBJECTS): $(srcdir)/version-script.map
+ 
+-BUILT_SOURCES = $(spnego_files:.x=.c) $(gssapi_files:.x=.c)
++BUILT_SOURCES = \
++	$(spnego_files:.x=.c) \
++	$(gssapi_files:.x=.c) \
++	gkrb5_err.c \
++	gkrb5_err.h
+ 
+ $(libgssapi_la_OBJECTS): gkrb5_err.h
+ gkrb5_err.h: $(srcdir)/krb5/gkrb5_err.et

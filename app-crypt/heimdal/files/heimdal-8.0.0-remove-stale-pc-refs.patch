@@ -1,0 +1,32 @@
+Heimdal 8.0 removed NTLM (libheimntlm) and AFS (libkafs) support, but left
+stale references in pkg-config files and krb5-config.
+
+--- a/tools/heimdal-gssapi.pc.in
++++ b/tools/heimdal-gssapi.pc.in
+@@ -10,5 +10,5 @@
+ URL: http://www.pdc.kth.se/heimdal/
+ Requires.private: heimdal-krb5
+ Libs: -L${libdir} -lgssapi
+-Libs.private: -lheimntlm @LIB_crypt@
++Libs.private: @LIB_crypt@
+ Cflags: -I${includedir}
+--- a/tools/krb5-config.in
++++ b/tools/krb5-config.in
+@@ -211,7 +211,6 @@
+     deplibs=""
+     if test "$lib_gssapi" = yes; then
+ 	lib_flags="$lib_flags -lgssapi"
+-	deplibs="$deplibs -lheimntlm"
+ 	if test X"$do_lib_deps" = Xyes; then
+ 	    lib_krb5=yes
+ 	fi
+--- a/tools/Makefile.am
++++ b/tools/Makefile.am
+@@ -11,7 +11,6 @@
+ 	heimdal-krb5.pc \
+ 	heimdal-kadm-client.pc \
+ 	heimdal-kadm-server.pc \
+-	kafs.pc \
+ 	kadm-client.pc \
+ 	kadm-server.pc \
+ 	krb5.pc \
