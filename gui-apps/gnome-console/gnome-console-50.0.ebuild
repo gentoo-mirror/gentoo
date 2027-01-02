@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -29,6 +29,7 @@ DEPEND="${RDEPEND}"
 BDEPEND="
 	>=dev-build/meson-1.5.0
 	>=dev-util/gdbus-codegen-2.80.5-r1
+	dev-util/glib-utils
 	virtual/pkgconfig
 	test? (
 		dev-util/desktop-file-utils
