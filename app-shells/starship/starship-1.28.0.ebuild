@@ -19,7 +19,7 @@ LICENSE+="
 	MPL-2.0 Unicode-3.0 Unlicense WTFPL-2 ZLIB
 "
 SLOT="0"
-KEYWORDS="amd64 ~arm64"
+KEYWORDS="amd64 arm64"
 
 BDEPEND="dev-build/cmake"
 
