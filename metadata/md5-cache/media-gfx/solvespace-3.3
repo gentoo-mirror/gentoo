@@ -1,0 +1,16 @@
+BDEPEND=virtual/pkgconfig app-alternatives/ninja >=dev-build/cmake-3.28.5
+DEFINED_PHASES=compile configure install postinst postrm preinst prepare pretend setup test
+DEPEND=dev-cpp/eigen:3 media-libs/fontconfig media-libs/freetype:2[X] media-libs/libpng:0= virtual/opengl virtual/zlib:= x11-libs/cairo[X] qt6? ( dev-qt/qtbase:6[gui,opengl,widgets] ) !qt6? ( dev-cpp/atkmm:0 dev-cpp/glibmm:2 dev-cpp/gtkmm:3.0[X] dev-cpp/pangomm:1.4 dev-libs/glib:2 dev-libs/json-c:= dev-libs/libsigc++:2 dev-libs/libspnav[X] x11-libs/gtk+:3[X] ) system-mimalloc? ( dev-libs/mimalloc:= )
+DESCRIPTION=Parametric 2d/3d CAD
+EAPI=8
+HOMEPAGE=https://solvespace.com
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=cmake flag-o-matic toolchain-funcs xdg
+IUSE=openmp qt6 +system-mimalloc
+KEYWORDS=~amd64 ~arm64 ~x86
+LICENSE=BitstreamVera GPL-2+ GPL-3+ !system-mimalloc? ( MIT )
+RDEPEND=dev-cpp/eigen:3 media-libs/fontconfig media-libs/freetype:2[X] media-libs/libpng:0= virtual/opengl virtual/zlib:= x11-libs/cairo[X] qt6? ( dev-qt/qtbase:6[gui,opengl,widgets] ) !qt6? ( dev-cpp/atkmm:0 dev-cpp/glibmm:2 dev-cpp/gtkmm:3.0[X] dev-cpp/pangomm:1.4 dev-libs/glib:2 dev-libs/json-c:= dev-libs/libsigc++:2 dev-libs/libspnav[X] x11-libs/gtk+:3[X] ) system-mimalloc? ( dev-libs/mimalloc:= )
+SLOT=0
+SRC_URI=https://github.com/solvespace/solvespace/archive/v3.3.tar.gz -> solvespace-3.3.tar.gz https://github.com/solvespace/libdxfrw/archive/8359399ff3eb96aec14fb160c9a5bc4796b60717.tar.gz -> libdxfrw-0.6.3-8359399ff3eb96aec14fb160c9a5bc4796b60717.tar.gz !system-mimalloc? ( https://github.com/microsoft/mimalloc/archive/f81bf1b31af819a31195e08f9546dc80f8931587.tar.gz -> mimalloc-2.2.2-f81bf1b31af819a31195e08f9546dc80f8931587.tar.gz )
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6	xdg	3ef49a87c52c8b77c476351195dfe575
+_md5_=3affd34e9d008c51e99b0fe294050678
