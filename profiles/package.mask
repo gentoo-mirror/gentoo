@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 # Uses GLEP 84 format
@@ -35,6 +35,12 @@
 ## app-misc/some-package
 
 #--- END OF EXAMPLES ---
+
+# Eray Aslan <eras@gentoo.org> (2027-01-02)
+# New major release with ABI/SONAME changes, OpenSSL 3+ requirement,
+# stronger cryptographic defaults, and removal of NTLM, OTP, AFS, and
+# libhcrypto. Masked for testing and reverse dependency compatibility.
+>=app-crypt/heimdal-8.0.0
 
 # Pacho Ramos <pacho@gentoo.org> (2026-12-27)
 # Upstream dead for ages, unmaintained, still using the old gtk2 suite
