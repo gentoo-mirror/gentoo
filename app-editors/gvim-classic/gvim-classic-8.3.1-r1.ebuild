@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -100,6 +100,10 @@ RESTRICT="test"
 QA_CONFIG_IMPL_DECL_SKIP=(
 	'acl'
 	'statacl'
+)
+
+PATCHES=(
+	"${FILESDIR}/vim-classic-8.3.1-fix-CVE-2026-160591.patch"
 )
 
 pkg_setup() {
