@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -50,8 +50,9 @@ src_install() {
 	systemd_dounit "${FILESDIR}/${PN}.service"
 	newtmpfiles "${FILESDIR}"/${PN}.tmpfile ${PN}.conf
 	keepdir /etc/${PN}
+	# Must not be owned by the gitlab-runner user: jobs run as that user, and
+	# the runner, which is running as root, reloads its config from here.
 	fperms 0700 /etc/${PN}
-	fowners gitlab-runner:gitlab-runner /etc/${PN}
 }
 
 pkg_postinst() {
@@ -59,6 +60,20 @@ pkg_postinst() {
 	if ver_replacing -lt 18.0.0; then
 		ewarn "The logs are now redirected to syslog instead of being stored in /var/log/gitlab-runner"
 		ewarn
+	fi
+	if ver_replacing -lt 18.8.0-r1; then
+		# Older versions installed this directory owned by gitlab-runner, and
+		# Portage does not change the ownership of existing directories. Only
+		# do this once, to respect a later change by the admin.
+		local confdir="${EROOT}/etc/gitlab-runner"
+		if [[ $(stat -c %u "${confdir}") != 0 ]]; then
+			chown -hR root:root "${confdir}" || die
+			ewarn "The ownership of ${confdir} was changed to root, so that CI jobs"
+			ewarn "can not replace the configuration of the runner. If you run the runner"
+			ewarn "itself as an unprivileged user, then you need to grant that user"
+			ewarn "access to the directory again."
+			ewarn
+		fi
 	fi
 	[[ -f ${EROOT}/etc/gitlab-runner/config.toml ]] && return
 	elog
